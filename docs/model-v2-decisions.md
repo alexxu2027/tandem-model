@@ -13,7 +13,11 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | D3 | How to split training and test data | ✅ Decided |
 | D4 | Docks only, or docks and bikes | ✅ Decided |
 | S1 | How many starting moments become training rows | ✅ Decided |
-| D5–D16 | Time groups, day types, areas, habit, model form, features, scoring, shipping | ⏳ Later tasks |
+| D5 | Time-of-day blocks | ✅ Decided |
+| D6 | Day types | ✅ Decided |
+| D7 | Areas | ✅ Decided |
+| D8 | Station habit | ✅ Decided |
+| D9–D16 | Model form, features, scoring, shipping | ⏳ Later tasks |
 
 ---
 
@@ -54,7 +58,7 @@ weekend    2.3 1.3 0.6 0.7 2.3  4.1 5.0 5.2 5.2 4.5 3.3  2.4
 | ☀️ Daytime | 9 AM – 7 PM | Long plateau (4–5 docks/hour) |
 | 🌃 Evening | 7 PM – 12 AM | Winding down, busier late than weekdays |
 
-That's **8 situations** in total. (The exact block boundaries are confirmed in D5.)
+These first blocks were refined in D5 and D6 below.
 
 ---
 
@@ -148,6 +152,107 @@ comes in" would look like:
 v2 predicts **free docks** at the drop-off dock only, like v1.
 **Bikes at the pick-up dock are planned for v3**, together with the chance model
 ("% chance of a free dock") and expected trip time.
+
+---
+
+## D6: Three day types: Mon–Thu, Friday, Weekend ✅
+
+**What we looked at:** the same activity measure as D1 (average docks changing per station per
+hour), split by day of the week, with Thanksgiving Thursday and Friday left out so the holiday
+doesn't distort the pattern:
+
+```
+hour   12a  3a  6a  7a  8a  9a  12p  3p  4p  5p  6p  7p  9p  11p
+Mon    1.1 0.3 1.9 3.8 5.5 4.4  3.4 4.6 5.4 6.5 6.2 4.9 3.0  1.7
+Tue    1.1 0.3 2.4 4.5 6.5 4.9  3.5 4.7 5.3 6.7 6.3 5.1 3.3  2.0
+Wed    1.3 0.3 2.1 4.1 6.0 5.0  3.8 4.8 5.4 6.6 6.5 5.2 3.5  2.2
+Thu    1.5 0.3 2.4 4.7 7.0 5.5  3.3 4.6 5.2 6.5 6.1 5.0 3.5  2.4
+Fri    1.7 0.4 1.9 3.3 4.3 4.0  3.9 5.0 5.5 6.1 5.8 4.5 3.1  2.6
+Sat    2.1 0.9 0.8 1.5 2.5 3.5  5.1 5.3 5.3 4.9 4.6 4.1 3.0  2.6
+Sun    2.4 0.9 0.7 1.2 2.0 3.0  4.9 5.3 5.2 4.7 4.3 3.6 2.4  1.5
+```
+
+- **Monday to Thursday are almost identical:** strong 8 AM rush (5.5–7.0) and 5 PM rush.
+- **Friday is a hybrid:** its morning rush is about a third weaker (4.3 at 8 AM), the evening
+  rush is normal, and late night is busier, like a weekend (2.6 at 11 PM).
+- **Saturday and Sunday are close:** no rush, a midday plateau, busy after midnight. Sunday night
+  winds down earlier.
+
+**Decided:** three day types: **Mon–Thu**, **Friday**, **Weekend**.
+
+---
+
+## D5: Time-of-day blocks (14 situations) ✅
+
+| Day type | Blocks |
+|---|---|
+| **Mon–Thu** | 🌙 Overnight 12–6 AM · 🌅 Morning rush 6–10 AM · ☀️ Midday 10 AM–4 PM · 🌆 Evening rush 4–8 PM · 🌃 Evening 8 PM–12 AM |
+| **Friday** | The same 5 blocks as Mon–Thu, with their own numbers |
+| **Weekend** | 🌃 Late night 12–4 AM · 🌙 Early morning 4–9 AM · ☀️ Daytime 9 AM–7 PM · 🌆 Evening 7 PM–12 AM |
+
+**5 + 5 + 4 = 14 situations.**
+
+- **Friday shares the weekday hours** but gets its own numbers, so Friday's weaker morning rush and
+  busier evening are learned without inventing new boundaries, and it compares directly with Mon–Thu.
+- **The weekend night is split** because 12–2 AM is busy (2.1–2.4 docks/hour, people heading home)
+  while 4–7 AM is the quietest time of the week (0.6–0.9).
+- **Not chosen:** one group per hour (over 2,000 groups once areas are added, neighbouring hours
+  learn the same thing) and a smooth time-of-day curve (one wave can't make two sharp rush peaks).
+- **Block edges** (9:55 AM is "rush", 10:05 AM is "midday") are softened by the hourly station
+  habit (D8).
+
+---
+
+## D7: Areas: 30 map clusters of nearby stations ✅
+
+**Why not Citi Bike's own regions:** 2,382 of the 2,500 stations are in one region (all of NYC),
+so they can't separate neighbourhoods.
+
+**Decided:** group stations by location into **30 areas** with k-means clustering (fixed seed 42),
+about 80 stations per area. Each area is a "where" group; combined with the 14 time situations
+that makes **420 groups**.
+
+![Model v2 areas](images/v2_areas_map.png)
+
+- 38 to 150 stations per area (median 77). Jersey City and Hoboken form their own areas (3, 18).
+- Even in the first test round (only 3 training weeks), the smallest group still has
+  **5,302 training rows** (Friday rush hours in area 3); the median group has 27,589.
+
+---
+
+## D8: Station habit, hourly, blended toward the area ✅
+
+**What we looked at:** each station's average net change in free docks per hour on Mon–Thu
+(positive = docks freeing up as bikes leave, negative = filling as bikes arrive):
+
+```
+hour                        12a   6a    7a    8a    9a   10a  12p   3p   4p    5p    6p   7p   9p
+E 40 St & 5 Ave (Midtown)   0.7  -3.9 -10.0 -34.6 -25.1  0.0  1.3  2.2 13.9  32.7  16.7  5.9  3.7
+W 106 St & Amsterdam (UWS) -0.1   2.4   4.9   7.3   0.9  1.1  0.3 -1.1 -1.7  -4.0  -4.3 -2.3 -1.9
+```
+
+The Midtown office dock loses about **35 free docks an hour at 8 AM** and frees up about 33 an
+hour at 5 PM. The Upper West Side dock is the mirror image and much milder. Two stations in the
+same part of the city can behave completely differently, and 7 AM differs from 8 AM even inside
+one block.
+
+**Decided:** each station's average change in free docks per minute for every **local hour ×
+day type**, learned **only from each test round's training weeks**, blended toward its area's
+average when it has little history:
+
+> **habit = (station's days × station's average + 3 × area's average) ÷ (station's days + 3)**
+
+| Station's training days for that hour and day type | Own habit | Area average |
+|---|---|---|
+| 0 (brand-new dock) | 0% | 100% |
+| 3 | 50% | 50% |
+| 12 (Mon–Thu, 3 weeks) | 80% | 20% |
+| 24 (Mon–Thu, 6 weeks) | 89% | 11% |
+
+- Busy stations keep their own pattern; Friday, weekends and new docks lean on their area.
+- A station or hour with no data uses the area's average; with neither, the habit is 0
+  (0.1% of rows).
+- Whether to try other blend values (1 and 7 days) is decided with the scoring in D14.
 
 ---
 
