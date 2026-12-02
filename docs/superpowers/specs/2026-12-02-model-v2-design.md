@@ -70,4 +70,4 @@ Each decision and its reason is recorded in the plan's progress ledger and in th
 
 ## Later ideas (not v2)
 
-Chance model and expected trip time (v3), weather, events, neighbouring stations.
+v3 (decided): predicted bikes at the pick-up dock, the chance model and expected trip time. Later: weather, events, neighbouring stations.
