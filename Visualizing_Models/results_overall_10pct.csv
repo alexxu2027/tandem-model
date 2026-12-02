@@ -1,0 +1,9 @@
+period,model,rows,mae,rmse,r2,within_2,minutes_lost
+Normal weeks,Model v2,5707510,0.9137,1.8269,0.9795,0.8735,0.3979
+Normal weeks,Model v1 (as the app uses it),5707510,1.0622,2.0815,0.9734,0.8591,0.3739
+Normal weeks,No change (docks now),5707510,0.8735,2.0665,0.9738,0.9081,0.362
+Normal weeks,Training average,5707510,8.7812,12.7786,-0.0008,0.1523,0.6033
+Thanksgiving week,Model v2,1918325,0.77,1.5929,0.9798,0.9006,0.3706
+Thanksgiving week,Model v1 (as the app uses it),1918325,0.8543,1.6194,0.9791,0.8962,0.3383
+Thanksgiving week,No change (docks now),1918325,0.624,1.5402,0.9811,0.9404,0.3318
+Thanksgiving week,Training average,1918325,7.9944,11.2147,-0.0002,0.1631,0.5127

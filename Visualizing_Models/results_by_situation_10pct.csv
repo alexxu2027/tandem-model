@@ -1,0 +1,29 @@
+situation,model,rows,mae,rmse,r2,within_2,minutes_lost
+Mon-Thu overnight,Model v2,820326,0.346,0.9629,0.9949,0.9747,0.4131
+Mon-Thu morning rush,Model v2,511040,1.2331,2.3798,0.9636,0.8233,0.3697
+Mon-Thu midday,Model v2,793074,0.992,1.8003,0.9797,0.8592,0.409
+Mon-Thu evening rush,Model v2,515234,1.4169,2.5911,0.9535,0.7855,0.3666
+Mon-Thu evening,Model v2,556823,0.8816,1.6416,0.9843,0.8799,0.4068
+Friday overnight,Model v2,210559,0.4032,0.9837,0.9944,0.9664,0.38
+Friday morning rush,Model v2,140509,1.0744,2.0562,0.9745,0.8505,0.3692
+Friday midday,Model v2,210535,1.0639,1.9005,0.9756,0.8427,0.3724
+Friday evening rush,Model v2,140157,1.3593,2.4631,0.9611,0.7939,0.3891
+Friday evening,Model v2,137437,0.9164,1.6479,0.9839,0.872,0.4429
+Weekend late night,Model v2,278959,0.6013,1.2715,0.9902,0.9315,0.3911
+Weekend early morning,Model v2,348007,0.5355,1.1824,0.9915,0.9436,0.3977
+Weekend daytime,Model v2,694764,1.2423,2.1778,0.9708,0.807,0.4067
+Weekend evening,Model v2,350086,0.8562,1.5588,0.9843,0.8817,0.4212
+Mon-Thu overnight,Model v1 (as the app uses it),820326,0.5744,1.1427,0.9928,0.9562,0.3439
+Mon-Thu morning rush,Model v1 (as the app uses it),511040,1.5723,3.3527,0.9278,0.7914,0.3737
+Mon-Thu midday,Model v1 (as the app uses it),793074,1.1247,1.9625,0.9759,0.8381,0.3911
+Mon-Thu evening rush,Model v1 (as the app uses it),515234,1.5449,2.9443,0.9399,0.7791,0.3628
+Mon-Thu evening,Model v1 (as the app uses it),556823,1.0194,1.8041,0.9811,0.8645,0.4146
+Friday overnight,Model v1 (as the app uses it),210559,0.5704,1.0696,0.9934,0.954,0.3295
+Friday morning rush,Model v1 (as the app uses it),140509,1.0936,2.1754,0.9714,0.855,0.3488
+Friday midday,Model v1 (as the app uses it),210535,1.0864,1.8987,0.9756,0.8429,0.3303
+Friday evening rush,Model v1 (as the app uses it),140157,1.3612,2.4907,0.9603,0.7997,0.3778
+Friday evening,Model v1 (as the app uses it),137437,0.9937,1.6935,0.983,0.865,0.4423
+Weekend late night,Model v1 (as the app uses it),278959,0.732,1.3596,0.9888,0.9169,0.331
+Weekend early morning,Model v1 (as the app uses it),348007,0.6809,1.2807,0.99,0.9307,0.3392
+Weekend daytime,Model v1 (as the app uses it),694764,1.3246,2.2819,0.9679,0.7967,0.3903
+Weekend evening,Model v1 (as the app uses it),350086,0.974,1.6447,0.9825,0.8705,0.4279

@@ -1,0 +1,5 @@
+model,rows,mae,rmse,r2,within_2,minutes_lost
+Model v2,491789,1.4559,2.6398,0.9518,0.7791,0.3623
+Model v1 (as the app uses it),491789,1.5621,2.9672,0.939,0.7751,0.3534
+No change (docks now),491789,1.4819,3.0942,0.9337,0.8326,0.3356
+Training average,491789,8.3463,12.0463,-0.0047,0.1611,0.4724
