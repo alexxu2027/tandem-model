@@ -17,7 +17,14 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | D6 | Day types | ✅ Decided |
 | D7 | Areas | ✅ Decided |
 | D8 | Station habit | ✅ Decided |
-| D9–D16 | Model form, features, scoring, shipping | ⏳ Later tasks |
+| D9 | What the regression predicts | ✅ Decided |
+| D10 | How arrival time enters | ✅ Decided |
+| D11 | How the groups enter | ✅ Decided |
+| D12 | Which inputs | ✅ Decided |
+| C1 | Inputs that never vary inside a group | ✅ Decided |
+| D13 | Fitting tool | ✅ Decided |
+| R1 | Weekly retraining after shipping | ✅ Decided (Task 9) |
+| D14–D16 | Scoring, which version to ship, how the app decides | ⏳ Later tasks |
 
 ---
 
@@ -253,6 +260,107 @@ average when it has little history:
 - A station or hour with no data uses the area's average; with neither, the habit is 0
   (0.1% of rows).
 - Whether to try other blend values (1 and 7 days) is decided with the scoring in D14.
+
+---
+
+## D9: Predict the future number of free docks directly ✅
+
+Like v1, the regression learns **"free docks when you arrive"** directly (not the change from now).
+Predictions are kept between 0 and the station's capacity.
+
+---
+
+## D10: Minutes until arrival, with interactions ✅
+
+Minutes until arrival is an input, and the **trend**, **habit** and **docks now** each also enter
+**multiplied by minutes**, so their effect grows with the length of the trip:
+
+> docks at arrival = a + b·(docks now) + … + c·(minutes) + d·(minutes × trend) + e·(minutes × habit) + f·(minutes × docks now)
+
+- **minutes × trend:** a dock losing bikes keeps losing them; the longer the trip, the more.
+- **minutes × habit:** a station's usual pattern adds up over the minutes until you arrive.
+- **minutes × docks now:** nearly-full and nearly-empty docks drift back toward the middle over time.
+
+One formula covers every arrival time (13 or 37 minutes too). If long trips turn out biased in
+Task 5, a curved time term (minutes²) is the planned fix.
+
+---
+
+## D11: An own formula for every group (420) ✅
+
+Your "split first, then a regression in each group" idea: each of the **14 time situations × 30
+areas = 420 groups** gets its own formula with its own numbers, so for example a falling trend
+can count for a lot at Midtown morning rush and for little in Queens overnight.
+
+- **Safety net:** a group whose inputs can't be told apart falls back to its situation's formula
+  (one of 14), and the number of fallbacks is reported.
+- **Comparison:** the 14-formula version (one per situation) is fitted alongside and compared on
+  the weekly test rounds; the final choice is D15.
+
+---
+
+## D12: The inputs (12 numbers per formula) ✅
+
+| Input | Why |
+|---|---|
+| Starting value | Every regression has one |
+| Docks now | The starting point (v1's strongest input) |
+| Capacity | Big stations swing more; v1 used it |
+| 15-minute trend (docks now − 15 min ago) | v1's trend input |
+| 5-minute trend (docks now − 5 min ago) | Catches sudden bursts (a train arriving) |
+| Station habit (D8) | The station's own pattern for this hour and day type |
+| Missing-history flag | "History unknown" isn't mistaken for "no change" |
+| Minutes until arrival | D10 |
+| Minutes × docks now, × 15-min trend, × 5-min trend, × habit | D10: effects grow with trip length |
+
+Left out: **how full** (docks ÷ capacity), because it overlaps with docks now and capacity and
+would make the numbers hard to read.
+
+---
+
+## C1: Inputs that never vary inside a group are skipped ✅
+
+**What we found:** the missing-history flag is 1 in only **0.17%** of rows, and **270 of the 420
+groups never contain one**. In those groups the flag is always 0, so the math can't learn a number
+for it, and the first fit sent all 270 groups to the fallback.
+
+**Decided:** inside a group, an input that never varies is **skipped** (its number is 0 for that
+group) and the group keeps its own formula. A group only falls back when inputs that *do* vary
+still can't be told apart. Result: **all 420 groups have their own formula, 0 fall back**; the
+missing-history flag is skipped in 270 groups and used in the 150 where reopening docks occur.
+
+---
+
+## D13: numpy fits the model, statsmodels makes the tables ✅
+
+All four tools considered (statsmodels, numpy, scikit-learn, or a mix) produce **the same
+model**: they solve the same least-squares problem and give identical coefficients. The choice
+is only about speed and extra statistics.
+
+- **numpy** fits all 434 formulas (420 groups + 14 situations): about 30 seconds per full fit.
+- **statsmodels** then refits chosen groups to print v1-style tables with standard errors and
+  p-values for the slides. A test proves both give the same coefficients.
+
+**First look** (10% sample, all 7 weeks): Midtown area 26, Mon–Thu morning rush (63,938 rows):
+
+| Input | Number | p-value | Plain English |
+|---|---|---|---|
+| Docks now | 0.993 | <0.001 | Start from what's there now |
+| Minutes × habit | 0.927 | <0.001 | The station's usual pattern counts almost fully, scaled by trip length |
+| 15-minute trend | 0.195 | <0.001 | About 20% of the last 15 minutes' change carries straight through |
+| Minutes × docks now | −0.0023 | <0.001 | Drift toward the middle: 40 free docks, 30 minutes out → about 2.8 fewer |
+| Missing-history flag | −2.43 | <0.001 | Docks just reopening have about 2.4 fewer free docks than expected |
+| 5-minute trend | −0.063 | 0.015 | Small once the 15-minute trend is known |
+| Minutes × 5-minute trend | −0.0013 | 0.072 | Not clearly different from 0 here |
+
+These are a first look; the honest scores against v1 come from the weekly test rounds in Task 5.
+
+---
+
+## R1: Retrain once a week after shipping ✅
+
+After v2 ships, it's refit every week on all recordings so far. Where the job runs and what
+happens if a week's model scores worse are decided in Task 9.
 
 ---
 

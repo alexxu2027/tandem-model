@@ -82,22 +82,26 @@ def compute_habits(panel: pd.DataFrame, area_of: dict, train_end: pd.Timestamp,
              "area": Series[(area, day_type, hour) -> rate]}; rates are free docks per minute.
     """
     p = panel[(panel["slot"] < train_end) & (panel["returning"] == 1)]
-    p = p.sort_values(["station_id", "slot"])
-    sid = p["station_id"].astype(str).to_numpy()
-    nxt_same = np.r_[sid[1:] == sid[:-1], False]
-    step = np.r_[(p["slot"].to_numpy()[1:] - p["slot"].to_numpy()[:-1]) == np.timedelta64(5, "m"), False]
-    ok = nxt_same & step
-    chg = np.r_[p["docks"].to_numpy()[1:] - p["docks"].to_numpy()[:-1], 0.0]
-    local = p["slot"].dt.tz_convert(NEW_YORK)
+    ids = p["station_id"].astype("category")
+    code = ids.cat.codes.to_numpy()
+    slot = p["slot"].dt.tz_convert("UTC").dt.tz_localize(None).to_numpy()   # plain UTC times
+    order = np.lexsort((slot, code))                         # by station, then time (no text copies)
+    code, slot = code[order], slot[order]
+    docks = p["docks"].to_numpy("float64")[order]
+    ok = np.r_[(code[1:] == code[:-1]) & ((slot[1:] - slot[:-1]) == np.timedelta64(5, "m")), False]
+    chg = np.r_[docks[1:] - docks[:-1], 0.0]
+    local = pd.DatetimeIndex(slot[ok]).tz_localize("UTC").tz_convert(NEW_YORK)
+    names = np.asarray(ids.cat.categories.astype(str))
     d = pd.DataFrame({
-        "station_id": sid[ok],
-        "day_type": day_type(local.dt.day_of_week.to_numpy()[ok]),
-        "hour": local.dt.hour.to_numpy()[ok].astype("int8"),
-        "date": local.dt.tz_localize(None).dt.normalize().to_numpy()[ok],
-        "chg": chg[ok].astype("float64"),
+        "station_id": pd.Categorical.from_codes(code[ok], categories=names),
+        "day_type": day_type(local.day_of_week.to_numpy()),
+        "hour": local.hour.to_numpy().astype("int8"),
+        "date": local.tz_localize(None).normalize().to_numpy(),
+        "chg": chg[ok],
     })
-    d["area"] = d["station_id"].map(area_of)
-    station = d.groupby(["station_id", "day_type", "hour"]).agg(rate=("chg", "mean"), days=("date", "nunique"))
+    d["area"] = d["station_id"].map(area_of).astype("float64")
+    station = d.groupby(["station_id", "day_type", "hour"], observed=True).agg(rate=("chg", "mean"), days=("date", "nunique"))
+    station.index = station.index.set_levels(station.index.levels[0].astype(str), level=0)
     station["rate"] /= 5
     area = d.dropna(subset=["area"]).groupby(["area", "day_type", "hour"])["chg"].mean() / 5
     area.index = area.index.set_levels(area.index.levels[0].astype(int), level=0)
