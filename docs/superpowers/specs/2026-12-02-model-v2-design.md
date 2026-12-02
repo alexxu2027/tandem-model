@@ -3,114 +3,71 @@
 ## Why
 
 v1 answers one fixed question: "how many free docks will this station have in 30 minutes?", and
-only for weekday 4-7 PM. The app has to fake every other arrival time by scaling that answer, and
-it decides with a fixed rule (fewer than 3 predicted docks → go elsewhere). That rule is wrong at
-the edges: a rider 1 minute from a dock with 2 free spots should go, because almost nothing can
-change in a minute.
+only for weekday 4-7 PM. The app has to fake every other arrival time by scaling that answer.
 
-v2 predicts for the rider's **actual arrival time**, says **how sure** it is, and decides by
-**expected minutes lost**, not by a fixed threshold.
+**v2 is an updated version of the same model:** it still predicts **the number of free docks**, but
+for the rider's **actual arrival time**, and it uses more specific information about **when**
+(time of day, day of week) and **where** (area, the station's own habits).
+
+## Scope (decided by the user, 2026-12-02)
+
+- **v2 = the count model only.** It predicts free docks at arrival.
+- **Later (v3, separate plan):** a chance model ("% chance of a free dock"), expected trip time
+  with the 2-minute tie-breaker, and showing dock count now, % chance and arrival time together.
+- **Model family: linear regression** (agreed by the user).
+- **Every modeling decision is made with the user:** at each decision checkpoint below, Claude
+  stops, explains what is happening, and lists the options with pros and cons and no
+  recommendation, plus "See your suggestion" and "Other".
 
 ## Goals
 
-1. **Arrival-time predictions.** Predict free docks (and, with the same method, available bikes)
-   *h* minutes from now for any *h* from 0 to 45.
-2. **Chance of a free dock.** Turn each prediction into P(at least one free dock on arrival)
-   (or one bike, at the pick-up dock), with uncertainty that grows with *h*.
-3. **Expected-time decisions.** Go to a dock unless the expected minutes lost there
-   (P(full) × the cost of finding the next dock) exceed the cost of heading elsewhere now.
-4. **More of the data.** Use all hours and all days, with time-of-day, weekday/weekend, a
-   5-minute trend and a per-station "habit" (how that station usually changes at that hour).
-5. **Honest testing.** Train on earlier days and test on the most recent 14 days. Report error by
-   horizon, calibration of the probabilities, and minutes lost per trip against v1.
-6. **Shipped in Tandem-App.** The app applies v2 from JSON files (no pandas in the app), the
-   planner and rerouting use probabilities and expected minutes, and the page shows the chance.
+1. Predict free docks *h* minutes from now for the rider's actual arrival time.
+2. Add more specific when/where information (exact form decided at the checkpoints).
+3. Test honestly and compare against v1 on the same test rows.
+4. Ship it in Tandem-App: the planner and rerouting use v2's predicted docks at arrival.
 
 ## Non-goals
 
-- No gradient boosting or neural nets: v2 stays in the regression family so it can be explained
-  in class and applied from a JSON of numbers. (Stretch goal only if regression stops improving.)
-- No weather or neighbouring-station features in this round. They are listed as later ideas.
+- No chance model, logistic regression or expected-trip-time decision in v2 (that's v3).
 - v1 is not changed: `model/dock_regression.py`, `app/model.py`, `app/model_v1.json` and their
   tests stay exactly as they are.
 
 ## Anti-goals
 
-- A model that looks better only because of the split (neighbouring 5-minute rows leaking
-  between train and test). The time-based split is mandatory.
-- Station habits computed from test days (leakage). Habits use training days only.
-- Decisions that flip back and forth mid-ride between two similar docks.
+- A model that looks better only because test rows leak information from training rows.
+- Features computed from test days (for example station habits).
 
 ## Constraints
 
-- Data: `tandem-data` checkout next to `tandem-model` (or `TANDEM_DATA`), files
-  `citibike/station_status/<YYYY-MM-DD>/<HHMMSS>.csv` (each file starts with every station, then
-  only changed rows) and `citibike/stations/<YYYY-MM-DD>.csv`. Times are UTC.
-- Training runs on a laptop: sample rows so a full run stays under ~4 GB RAM and ~10 minutes.
-- The app side must reproduce the features exactly from what `app/live.py` keeps in memory.
+- Data: `tandem-data` next to `tandem-model` (or `TANDEM_DATA`). Already loaded by
+  `model/v2_data.py` (Task 1, committed): 33.7M rows, 2,504 stations, Oct 14 - Dec 2, 2026.
+- Training runs on a laptop: under about 4 GB RAM and about 10 minutes.
+- The app applies the model from a JSON file (no pandas in the app), like v1.
+- The app must be able to compute every feature from what its live feed keeps in memory.
 
-## Approaches considered
+## Open decisions (each asked at its checkpoint)
 
-| | Approach | Trade-off |
+| # | Decision | Asked in |
 |---|---|---|
-| A | **One model with the horizon as an input**, predicting the *change* in docks, with every feature multiplied by *h* | One set of numbers covers every arrival time; prediction is exactly "no change" at h = 0. Needs interaction terms. **Chosen.** |
-| B | One v1-style model per horizon (5, 10, ... 45) and interpolate | Simple to explain, but 9 models to ship and no clean answer between horizons. |
-| C | Keep v1 and scale its 30-minute change (what the app does today) | No retraining, but wrong for short horizons and gives no uncertainty. Kept only as the baseline. |
+| D1 | Which hours and days to train on | Task 2 |
+| D2 | Which arrival times (horizons) to train on | Task 2 |
+| D3 | How to split train and test | Task 2 |
+| D4 | Docks only, or docks and bikes | Task 2 |
+| D5 | How to define time-of-day groups | Task 3 |
+| D6 | How to define day types | Task 3 |
+| D7 | How to define areas | Task 3 |
+| D8 | Whether and how to use a per-station habit | Task 3 |
+| D9 | What the regression predicts (future count, or change from now) | Task 4 |
+| D10 | How arrival time enters the model | Task 4 |
+| D11 | How the groups enter the model | Task 4 |
+| D12 | Which input features to include | Task 4 |
+| D13 | Fitting tool (statsmodels vs numpy) | Task 4 |
+| D14 | Which error measures and comparisons to report | Task 5 |
+| D15 | Which version to ship, after seeing results | Task 6 |
+| D16 | How the app decides with predicted docks (keep the 3-dock rule or change it) | Task 8 |
 
-For uncertainty: a second regression predicts the size of the error (|residual|) from the
-horizon and how volatile the station is, assuming roughly normal errors. Chosen over quantile
-regression because it is one more least-squares fit and easy to apply in the app.
+Each decision and its reason is recorded in the plan's progress ledger and in the README.
 
-## The model (decided)
+## Later ideas (not v2)
 
-Inputs for a station at a moment: count now `n` (docks or bikes), `capacity c`, horizon `h`
-(minutes), `n_5ago`, `n_15ago`, local New York time, the station's habit rate.
-
-Derived values:
-
-- `trend5 = (n - n_5ago) / 5`, `trend15 = (n - n_15ago) / 15` (per minute; 0 when unknown)
-- `habit` = the station's average change per minute for its day type (weekday/weekend) and
-  local hour, from training days; 0 when unknown
-- `fill = n / c`, `hour_sin`, `hour_cos` from local time of day, `weekend` = 1 on Sat/Sun
-
-**Mean model** (target: `n_future - n`, no intercept, every term scales with h):
-`h`, `trend5_x_h`, `trend15_x_h`, `habit_x_h`, `fill_x_h`, `hour_sin_x_h`, `hour_cos_x_h`,
-`weekend_x_h`. Predicted count = clamp(n + predicted change, 0, c).
-
-**Spread model** (target: |actual - predicted change|, no intercept):
-`sqrt_h`, `abs_trend15_x_sqrt_h`, `abs_habit_x_sqrt_h`, `capacity50_x_sqrt_h` (c / 50 × √h).
-σ = √(π/2) × predicted |error|, at least 0.3.
-
-**Chance of at least one:** P = 1 − Φ((0.5 − (n + predicted change)) / σ).
-
-**Decision** (used in evaluation; the app uses real travel times instead of the straight-line
-estimates): with `m` = metres to the nearest other station,
-`full_penalty = m·1.3/230 + 0.5·m·1.3/80 + 1` minutes and `divert_penalty = 0.5·m·1.3/80`.
-Go if P(full) × full_penalty ≤ divert_penalty. Score: average minutes lost per arrival.
-
-Docks and bikes are separate fits of the same design (`target = "docks"` or `"bikes"`).
-
-## Outputs
-
-- `app/model_v2.json`: features, both targets' mean and spread coefficients, training summary
-  and test results.
-- `app/station_habits_v2.json`: per station, per day type, 24 hourly rates for docks and bikes.
-- `model/output/v2_results.csv` and charts: MAE by horizon (v1 vs v2), calibration, minutes lost.
-
-## In Tandem-App
-
-- `app/model_v2.py` applies the JSON files; tests pin it to the exported numbers.
-- `app/live.py` keeps bikes as well as docks in its short history.
-- The planner ranks docks by expected minutes (travel + P(full) × detour to the backup dock using
-  the router's real times) and the pick-up dock by P(bike). Reroute only when the current dock's
-  expected minutes exceed the best alternative's by more than 2 minutes.
-- The page shows "93% chance of a free dock" (and of a bike at the pick-up).
-
-## Left to the builder
-
-Plot styling, exact sampling fraction (as long as the run fits the limits above), file-reading
-speedups, and wording of log messages.
-
-## Later ideas (not this round)
-
-Neighbouring stations filling, weather (Open-Meteo), events, gradient boosting.
+Chance model and expected trip time (v3), weather, events, neighbouring stations.
