@@ -109,6 +109,18 @@ def test_predictions_match_v2(setup):
     np.testing.assert_allclose(got2, want2, rtol=1e-6, atol=1e-6)
 
 
+def test_day_splits_are_seventy_thirty_and_cover_day_types():
+    weeks = np.repeat(np.arange(7), 7)
+    day_types = np.tile([0, 0, 0, 0, 1, 2, 2], 7)
+    splits = v3.day_splits(weeks, day_types, n_splits=10)
+    assert len(splits) == 10
+    for s in splits:
+        assert s["test"].sum() == 14 and not (s["test"] & s["train"]).any()
+        assert set(day_types[s["test"]]) == {0, 1, 2}
+        assert all(s["test"][weeks == w].sum() == 2 for w in range(7))
+    assert len({tuple(s["test"]) for s in splits}) == 10
+
+
 def test_solve_skips_an_input_that_never_varies():
     rng = np.random.default_rng(1)
     X = np.column_stack([np.ones(500), rng.normal(size=(500, 11))])

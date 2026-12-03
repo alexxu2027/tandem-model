@@ -4,6 +4,7 @@ What changes from v2 (model/v2_*.py):
   S1   all data: every 5-minute starting moment, all 12 arrival times. Least squares only needs
        running totals (X'X, X'y), so they are kept per day, per station and local hour; any set of
        training days is then a sum of daily totals.
+  D3   repeated 70/30 splits of whole days (main score) plus the weekly rolling test (check)
 The rows, inputs and formulas are v2's; tests/test_v3.py checks the totals give v2's numbers.
 
 How the habit fits into the totals: a station's habit is one number per day type and local hour,
@@ -256,3 +257,31 @@ def predict(c: np.ndarray, inp: dict, Hs: np.ndarray, h: int) -> np.ndarray:
            + c[..., 5] * Hs + c[..., 6] * inp["miss"]
            + h * (c[..., 7] + c[..., 8] * n + c[..., 9] * t15 + c[..., 10] * t5 + c[..., 11] * Hs))
     return np.clip(raw, 0, inp["cap"])
+
+
+# ---------------------------------------------------------------- splits (D3)
+def weekly_rounds(weeks: np.ndarray, first_test_week: int = 3) -> list[dict]:
+    """Train on every earlier week, test on the next (the check)."""
+    out = []
+    for w in range(first_test_week, int(weeks.max()) + 1):
+        out.append({"name": f"week {w}", "kind": "weekly", "week": w,
+                    "train": weeks < w, "test": weeks == w})
+    return out
+
+
+def day_splits(weeks: np.ndarray, day_types: np.ndarray, n_splits: int = 10, test_per_week: int = 2,
+               seed: int = 42) -> list[dict]:
+    """Repeated 70/30 splits of whole days: inside every week, `test_per_week` random test days.
+
+    A split is redrawn until its test days include every day type (Mon-Thu, Friday, weekend).
+    """
+    rng = np.random.default_rng(seed)
+    out = []
+    while len(out) < n_splits:
+        test = np.zeros(len(weeks), dtype=bool)
+        for w in np.unique(weeks):
+            days = np.flatnonzero(weeks == w)
+            test[rng.choice(days, size=min(test_per_week, len(days)), replace=False)] = True
+        if set(day_types[test]) == {0, 1, 2}:
+            out.append({"name": f"split {len(out) + 1}", "kind": "days", "train": ~test, "test": test})
+    return out
