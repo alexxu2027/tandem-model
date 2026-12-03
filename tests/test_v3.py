@@ -131,6 +131,16 @@ def test_habits_match_v2_on_a_weekly_cutoff(setup):
         assert H[np.searchsorted(P["ids"], sid), dt, hour] == pytest.approx(blended, rel=1e-9, abs=1e-12)
 
 
+def test_traffic_type_grouping_fits_one_formula_per_type(setup):
+    panel, stations, area_of, P, store, rows, area = setup
+    train = P["week"] < 3
+    H = v3.habits(store, train, P["day_type"], area, N_AREAS)
+    types, centers = v3.traffic_types(H, k=2)
+    assert set(types) <= {0, 1} and centers.shape == (2, 72)
+    params, _, _ = v3_round(P, store, area, train, group=types, n_groups=2)
+    assert params["group"].shape == (14, 2, 12)
+
+
 def test_day_splits_are_seventy_thirty_and_cover_day_types():
     weeks = np.repeat(np.arange(7), 7)
     day_types = np.tile([0, 0, 0, 0, 1, 2, 2], 7)

@@ -6,6 +6,7 @@ What changes from v2 (model/v2_*.py):
        training days is then a sum of daily totals.
   D3   repeated 70/30 splits of whole days (main score) plus the weekly rolling test (check)
   D8   station habit learned from each split's training days only (also kept per day)
+  D7b  traffic-type groups (k-means on each station's hourly habit shape) tested against areas
 The rows, inputs and formulas are v2's; tests/test_v3.py checks the totals give v2's numbers.
 
 How the habit fits into the totals: a station's habit is one number per day type and local hour,
@@ -284,6 +285,18 @@ def fit_groups(XtX, Xty, rows, n_groups: int) -> dict:
                 group[s, g], fallback[s, g], skipped[s, g] = coef, False, skip
     return {"features": FEATURES, "situation": sit, "group": group, "fallback": fallback,
             "skipped": skipped, "rows": rows}
+
+
+# ---------------------------------------------------------------- traffic types (D7b)
+def traffic_types(H: np.ndarray, k: int, seed: int = 42):
+    """k-means on each station's hourly habit shape (Mon-Thu, Friday, weekend; scaled to size 1)."""
+    from sklearn.cluster import KMeans
+
+    x = H.reshape(H.shape[0], -1)
+    size = np.sqrt(np.mean(x ** 2, axis=1))
+    x = x / np.where(size > 0, size, 1.0)[:, None]
+    km = KMeans(n_clusters=k, n_init=10, random_state=seed).fit(x)
+    return km.labels_.astype("int64"), km.cluster_centers_
 
 
 # ---------------------------------------------------------------- predicting a day
