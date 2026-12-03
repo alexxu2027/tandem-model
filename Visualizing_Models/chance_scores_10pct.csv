@@ -1,0 +1,17 @@
+period,docks,method,rows,share_free,brier
+Normal weeks,all docks,Logistic regression (v2),5707510,0.9246,0.0278
+Normal weeks,all docks,Bell-curve check,5707510,0.9246,0.031
+Normal weeks,all docks,"Free now = 100%, full now = 0%",5707510,0.9246,0.0323
+Normal weeks,all docks,Same % for every dock,5707510,0.9246,0.0703
+Normal weeks,tight docks (3 or fewer free now),Logistic regression (v2),1292105,0.6769,0.1133
+Normal weeks,tight docks (3 or fewer free now),Bell-curve check,1292105,0.6769,0.127
+Normal weeks,tight docks (3 or fewer free now),"Free now = 100%, full now = 0%",1292105,0.6769,0.1327
+Normal weeks,tight docks (3 or fewer free now),Same % for every dock,1292105,0.6769,0.2683
+Thanksgiving week,all docks,Logistic regression (v2),1918325,0.9359,0.0241
+Thanksgiving week,all docks,Bell-curve check,1918325,0.9359,0.0269
+Thanksgiving week,all docks,"Free now = 100%, full now = 0%",1918325,0.9359,0.025
+Thanksgiving week,all docks,Same % for every dock,1918325,0.9359,0.0607
+Thanksgiving week,tight docks (3 or fewer free now),Logistic regression (v2),401295,0.7005,0.1078
+Thanksgiving week,tight docks (3 or fewer free now),Bell-curve check,401295,0.7005,0.1211
+Thanksgiving week,tight docks (3 or fewer free now),"Free now = 100%, full now = 0%",401295,0.7005,0.1125
+Thanksgiving week,tight docks (3 or fewer free now),Same % for every dock,401295,0.7005,0.2534

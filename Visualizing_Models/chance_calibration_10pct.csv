@@ -1,0 +1,41 @@
+bin,rows,mean_chance,share_free,docks,method
+0-10%,70833,0.0613,0.054,all docks,Logistic regression (v2)
+10-20%,66022,0.1484,0.127,all docks,Logistic regression (v2)
+20-30%,87824,0.2527,0.2073,all docks,Logistic regression (v2)
+30-40%,100761,0.3488,0.2636,all docks,Logistic regression (v2)
+40-50%,79204,0.4481,0.3515,all docks,Logistic regression (v2)
+50-60%,68759,0.5515,0.585,all docks,Logistic regression (v2)
+60-70%,133547,0.6543,0.8145,all docks,Logistic regression (v2)
+70-80%,115190,0.7486,0.8522,all docks,Logistic regression (v2)
+80-90%,170864,0.8565,0.9122,all docks,Logistic regression (v2)
+90-100%,4814506,0.9958,0.9947,all docks,Logistic regression (v2)
+0-10%,0,,,all docks,Bell-curve check
+10-20%,7623,0.1837,0.0165,all docks,Bell-curve check
+20-30%,41095,0.2634,0.0439,all docks,Bell-curve check
+30-40%,169169,0.3574,0.1322,all docks,Bell-curve check
+40-50%,176391,0.4377,0.2934,all docks,Bell-curve check
+50-60%,100712,0.5584,0.6677,all docks,Bell-curve check
+60-70%,182909,0.6501,0.838,all docks,Bell-curve check
+70-80%,167329,0.7497,0.8937,all docks,Bell-curve check
+80-90%,195899,0.8539,0.9339,all docks,Bell-curve check
+90-100%,4666383,0.9957,0.9961,all docks,Bell-curve check
+0-10%,70724,0.0613,0.0534,tight docks,Logistic regression (v2)
+10-20%,65645,0.1483,0.1248,tight docks,Logistic regression (v2)
+20-30%,87247,0.2527,0.2049,tight docks,Logistic regression (v2)
+30-40%,100164,0.3488,0.2612,tight docks,Logistic regression (v2)
+40-50%,78688,0.4481,0.3491,tight docks,Logistic regression (v2)
+50-60%,68124,0.5515,0.5838,tight docks,Logistic regression (v2)
+60-70%,132089,0.6542,0.8143,tight docks,Logistic regression (v2)
+70-80%,112874,0.7485,0.8526,tight docks,Logistic regression (v2)
+80-90%,160849,0.8557,0.9131,tight docks,Logistic regression (v2)
+90-100%,415701,0.968,0.964,tight docks,Logistic regression (v2)
+0-10%,0,,,tight docks,Bell-curve check
+10-20%,7623,0.1837,0.0165,tight docks,Bell-curve check
+20-30%,41095,0.2634,0.0439,tight docks,Bell-curve check
+30-40%,169087,0.3574,0.132,tight docks,Bell-curve check
+40-50%,174740,0.4377,0.2905,tight docks,Bell-curve check
+50-60%,99557,0.5583,0.6659,tight docks,Bell-curve check
+60-70%,181081,0.6501,0.8379,tight docks,Bell-curve check
+70-80%,164168,0.7495,0.8951,tight docks,Bell-curve check
+80-90%,172679,0.8519,0.9332,tight docks,Bell-curve check
+90-100%,282075,0.9611,0.9697,tight docks,Bell-curve check
