@@ -6,16 +6,23 @@ docks a station will have**, but now for the rider's **actual arrival time** (no
 
 Each decision below records what we chose, why, and what we looked at to decide.
 
+> **Version plan (2026-12-03):** the count model as first built here is **v2**. The tweaks decided
+> on 2026-12-03 (all data, 70/30 day splits with a weekly check, habit from training days,
+> traffic-type groups, rounding toward now) make **v3**. **v4** is the simulation that turns the
+> count into a **range and a % chance of an open dock**. Bikes at the pick-up dock, trip time and
+> "just walk" come after v4.
+
 | # | Decision | Status |
 |---|---|---|
 | D1 | Which hours and days to train on | ✅ Decided |
 | D2 | Which arrival times to train on | ✅ Decided |
-| D3 | How to split training and test data | ✅ Decided |
+| D3 | How to split training and test data | ✅ Decided (changed 2026-12-03: 70/30 by day + weekly check) |
 | D4 | Docks only, or docks and bikes | ✅ Decided |
-| S1 | How many starting moments become training rows | ✅ Decided |
+| S1 | How many starting moments become training rows | ✅ Decided (changed 2026-12-03: all data) |
 | D5 | Time-of-day blocks | ✅ Decided |
 | D6 | Day types | ✅ Decided |
 | D7 | Areas | ✅ Decided |
+| D7b | Traffic-type groups as a challenger to areas | ✅ Tested: tie, v3 keeps the 30 areas |
 | D8 | Station habit | ✅ Decided |
 | D9 | What the regression predicts | ✅ Decided |
 | D10 | How arrival time enters | ✅ Decided |
@@ -24,6 +31,8 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | C1 | Inputs that never vary inside a group | ✅ Decided |
 | D13 | Fitting tool | ✅ Decided |
 | R1 | Weekly retraining after shipping | ✅ Decided (Task 9) |
+| D14a | Round predictions toward docks now (v3) | ✅ Decided (2026-12-03) |
+| v3 | Fit and score v3 on all data | ✅ Done (2026-12-03), results below |
 | D14–D16 | Scoring, which version to ship, how the app decides | ⏳ Later tasks |
 
 ---
@@ -130,7 +139,24 @@ asking "how many docks at **5:35 PM**?" A random split puts rows like these on b
 test partly checks answers the model already saw. The score looks better than the model really
 is. Splitting by time stops this: everything tested happens after everything trained on.
 
-**Decided: a weekly rolling (walk-forward) test.** Train on every week before the test week,
+**Decided (2026-12-03): repeated 70/30 splits of whole days as the main score, with the weekly
+rolling test below as a check.**
+
+- **Main score (matches the class's 70/30):** inside every week, about 5 of the 7 days go to
+  training and 2 to testing, picked at random but so that every day type gets tested. Whole days
+  are split, never single rows, so neighbouring rows can't land on both sides. Training rows
+  whose answer falls on a test day are dropped (an 11:30 PM row asking 45 minutes ahead).
+  This is repeated with about **10 different random day splits**, so the result is a range of
+  scores ("v2 beats v1 in 10 of 10 splits"), not one lucky or unlucky number. The splits also
+  feed the significance test of the improvement.
+- **Its weak spot:** the model trains on some days that come *after* test days, which can't
+  happen in real use, and neighbouring days share weather, events and broken stations. So
+  these scores may look slightly too good.
+- **The check:** the weekly rolling test below never uses the future and is exactly how the app
+  will run (retrain weekly, predict the next week). If v2 also wins there, the result holds.
+- **Station habit (D8)** is always rebuilt from each split's training days only.
+
+**The weekly rolling (walk-forward) check.** Train on every week before the test week,
 test on the next week, and repeat. Each round is exactly what "retrain every week as new data
 comes in" would look like:
 
@@ -148,7 +174,11 @@ comes in" would look like:
 - At each boundary, training rows whose answer falls inside the test week are dropped (a 5:30 PM
   row asking about 45 minutes ahead would otherwise "see" 6:15 PM in the test week).
 
-**Ruled out:** a single "last 14 days" test (one score, and it mixes Thanksgiving into it),
+**Also considered on 2026-12-03:** a single 70/30 split by time (first ~34 days train, last ~15
+test): honest, but only one score and half of the test is Thanksgiving week.
+
+**Ruled out:** a random 70/30 split of rows (the leak above), a single "last 14 days" test (one
+score, and it mixes Thanksgiving into it),
 14-day rolling blocks (only two scores), and 14-day blocks with a random 70/30 inside each
 (the leak above happens inside each block).
 
@@ -157,8 +187,8 @@ comes in" would look like:
 ## D4: Docks only ✅
 
 v2 predicts **free docks** at the drop-off dock only, like v1.
-**Bikes at the pick-up dock are planned for v3**, together with the chance model
-("% chance of a free dock") and expected trip time.
+**Bikes at the pick-up dock are planned for v3**, together with the chance of a bike and
+expected trip time. The **% chance of a free dock** was moved into v2 on 2026-12-02.
 
 ---
 
@@ -227,6 +257,44 @@ that makes **420 groups**.
 
 ---
 
+## D7b: Traffic-type groups, tested against areas ✅ (2026-12-03)
+
+**The problem with areas:** one area can mix an office dock that fills up in the morning with a
+residential dock next door that empties. Station habit (D8) already gives each station its own
+*average* direction, but the groups decide **how much the other inputs count** (how far a
+15-minute trend carries, how strongly a dock drifts toward the middle). Those effects likely
+depend more on what kind of dock it is than on where it is on the map.
+
+**Decided:** build a second grouping by **traffic shape** and compare it with the 30 areas.
+
+- **How:** k-means on each station's habit pattern hour by hour for Mon–Thu, Friday and
+  weekend, scaled so busy and quiet docks with the same *shape* land together.
+- **How many:** about **6–10 traffic types**, chosen by how well the clusters separate, each
+  nameable (for example "morning-filling office docks", "morning-emptying home docks",
+  "weekend/park docks", "quiet docks"). With the 14 situations that is about 110 groups, each
+  with more rows than the area groups.
+- **No peeking:** the traffic types are learned from each split's training days only, like habit.
+- **Comparison:** areas vs traffic types on the 70/30 day splits and the weekly check (D3);
+  keep whichever has lower error and fewer minutes lost.
+
+| Option considered | Why chosen / not |
+|---|---|
+| **Traffic shape** ✅ | Docks that behave alike share a formula; fixes the office-vs-home mix |
+| Traffic volume tiers (busy/medium/quiet) | Puts docks that move in opposite directions in one group |
+| Area × traffic type | Twice the complexity before knowing traffic grouping helps; try only if traffic types win and errors still show a pattern by location |
+| Keep areas only | Stays if it wins the comparison |
+
+**Result (v3 run, 2026-12-03): areas kept.** On the 10 day splits (rounded toward now), 10 traffic
+types were 0.0007 docks better than the 30 areas (0.867 vs 0.868), with a 95% range of −0.0016 to
++0.0001 (not significant); 6, 8 and 10 types were within 0.0005 of each other. The types also
+shifted between splits (adjusted Rand index about 0.5, where 1 = the same types every time), so a
+station could change formula after each weekly retrain. The types themselves are meaningful (for
+slides): about 230 "office" docks lose ~5 free docks an hour 7–10 AM and regain ~4 an hour
+4–7 PM, about 250 "home" docks do the reverse, and about 450 are quiet. Station habit already
+carries each station's own pattern, so grouping by traffic adds nothing over grouping by area.
+
+---
+
 ## D8: Station habit, hourly, blended toward the area ✅
 
 **What we looked at:** each station's average net change in free docks per hour on Mon–Thu
@@ -260,6 +328,10 @@ average when it has little history:
 - A station or hour with no data uses the area's average; with neither, the habit is 0
   (0.1% of rows).
 - Whether to try other blend values (1 and 7 days) is decided with the scoring in D14.
+- **With the day splits (D3, 2026-12-03):** the habit is learned from each split's *training
+  days*, not from "everything before a cut-off date". Today's code (`compute_habits` in
+  `model/v2_situation.py`) only supports a cut-off date (`train_end`), so it must take a set of
+  training days instead.
 
 ---
 
@@ -357,6 +429,22 @@ These are a first look; the honest scores against v1 come from the weekly test r
 
 ---
 
+## D14a: Round predictions toward docks now ✅ (2026-12-03, v3)
+
+The app shows whole docks. Rounding toward the current count (for example 6.6 predicted with 8
+free now → 7; with 5 free now → 6) scored best of the rounding rules on the 10% sample, normal
+weeks:
+
+| | Avg docks off | Within 2 docks | Minutes lost |
+|---|---|---|---|
+| v2 unrounded | 0.914 | 87.4% | 0.398 |
+| **v2 rounded toward now** | **0.832** | **91.1%** | **0.354** |
+| Docks now | 0.874 | 90.8% | 0.362 |
+
+With it, v2 beats "docks now" overall. The % chance (v4) still uses the **unrounded** prediction.
+
+---
+
 ## R1: Retrain once a week after shipping ✅
 
 After v2 ships, it's refit every week on all recordings so far. Where the job runs and what
@@ -371,7 +459,16 @@ happens if a week's model scores worse are decided in Task 9.
 8.6 GB laptop, and snapshots 5 minutes apart are near-duplicates anyway. So we keep a subset of
 "starting moments", and each kept moment gets all 12 arrival times.
 
-**Decided: every 15 minutes, a random 25% of moments, fixed seed 42** (about 33 million rows,
+**Changed (2026-12-03): train and score on all the data.** A regression doesn't need every row
+in memory: least squares only needs running totals (X′X and X′y) per group. The data is read in
+chunks and the totals are kept **per day**, so any training set (a 70/30 day split, a weekly
+round, or the final model) is just a sum of daily totals and takes seconds. The slow pass over
+all the data (estimated 10–20 minutes) runs once per set of inputs. Station habit changes with
+every split, so the daily totals also keep the sums the habit terms need (per station, day type
+and hour) and the habit parts are added once each split's habits are known. Same coefficients as
+fitting everything at once. The 10% sample can still be used for quick experiments.
+
+**Previously decided: every 15 minutes, a random 25% of moments, fixed seed 42** (about 33 million rows,
 1.4 GB, about 1 minute to build). For quick experiments while comparing variants we use a
 **10%** sample (about 13 million rows); the final model and every reported score use **25%**.
 
@@ -383,10 +480,92 @@ happens if a week's model scores worse are decided in Task 9.
 
 ---
 
+## v3 results (2026-12-03) ✅
+
+`model/run_v3.py`, all **396 million rows** (every 5-minute starting moment, Oct 14 – Dec 1),
+code in `model/v3.py`, tests in `tests/test_v3.py` (the running totals reproduce v2's coefficients,
+predictions, habits and standard errors exactly). Tables and charts: `Visualizing_Models/v3_*`.
+Final model (30 areas × 14 situations = 420 formulas, no fallbacks, smallest group 151,498 rows):
+`model/output/v3_params.npz`.
+
+**Main score: 10 day splits** (Thanksgiving Thu/Fri reported apart):
+
+| | Avg docks off | Within 2 docks | Minutes lost |
+|---|---|---|---|
+| **v3 (30 areas, rounded toward now)** | **0.868** | **90.7%** | **0.384** |
+| v3 unrounded | 0.932 | 87.0% | 0.422 |
+| v2 setup (10% sample, rounded) | 0.870 | 90.6% | 0.384 |
+| Docks now | 0.904 | 90.4% | 0.390 |
+| v1 (as the app uses it) | 1.096 | 85.3% | 0.403 |
+
+**Weekly check, normal weeks:** v3 0.830 docks off (minutes lost 0.356), docks now 0.872 (0.363),
+v1 1.061 (0.376). v3 wins weeks 3, 4 and 5; docks now wins Thanksgiving week (0.621 vs 0.658).
+
+**Is the improvement real? (bootstrap over 44 whole test days, 5,000 resamples)**
+
+| v3 compared with | Difference in avg docks off | 95% range | Splits won (error / minutes lost) |
+|---|---|---|---|
+| v1 | −0.229 | −0.241 to −0.216 | 10/10 · 10/10 |
+| Docks now | −0.036 | −0.052 to −0.021 | 9/10 · 10/10 |
+| v2 setup (10% sample) | −0.0015 | −0.0027 to −0.0004 | 9/10 · 7/10 |
+
+**What v3 taught us**
+1. v3 beats v1 by a lot and is the **first version that clearly beats "docks now"**.
+2. **Rounding toward now is the biggest single gain** (0.932 → 0.868). Unrounded, v3 loses to docks now.
+3. **All data barely helps** (0.0015 docks over the 10% sample: real but tiny): snapshots 5 minutes
+   apart are near-duplicates. The gain is no sample to defend and bigger groups.
+4. **Traffic types tie with areas** (D7b above).
+5. **The gain is in rush hours:** vs docks now, Mon–Thu morning rush 0.30 docks closer, evening
+   rush 0.16; overnight and weekends tie or lose by up to 0.03.
+6. **Short trips:** docks now is slightly better at 5 and 10 minutes (0.266 vs 0.281 at 5); v3
+   wins from 20 minutes and by 0.10 at 60.
+7. **Nearly all minutes lost come from tight docks** (3 or fewer free now): 1.46 per trip there vs
+   0.03 elsewhere (v3 still best: docks now 1.49, v1 1.54). This is what v4's % chance is for.
+8. **The day splits were not optimistic:** they scored harder than the weekly check (0.868 vs 0.830).
+9. **Holidays break the patterns:** on Thanksgiving Thu/Fri docks now wins (0.37 vs 0.52).
+10. **With 396M rows nearly every coefficient has p < 0.001**, so coefficient p-values can't tell
+    inputs apart; the bootstrap of the improvement is the meaningful significance test.
+
+---
+
+## v4 plan: the simulation (decided 2026-12-03)
+
+v4 turns v3's count into a **% chance of an open dock and a range**, then uses them to decide
+(simulation feeding an optimization). Choices made by the user, factor by factor:
+
+| # | Factor | Choice |
+|---|---|---|
+| 1 | Simulation method | **D: build both A (re-use v3's real errors) and C (v3 center + Poisson spread, Skellam formula) and compare.** It's a one-off test, so the extra time is fine; ship whichever scores better. C needs Citi Bike's monthly trip files (bikes in and out per station and hour), which are not downloaded yet. |
+| 2 | Number of runs | **D: exact calculation for the app (every error in the bucket, no random wobble) plus a 1,000-draw Monte Carlo demo showing they agree** |
+| 3 | Errors measured from | **A: v3's unrounded prediction** |
+| 4 | Where errors come from | **A: out-of-sample errors from the 10 day splits** (~115M) |
+| 5 | Keeping the test honest | **B: when scoring a day, leave that day's whole week out of the error pool** (neighbouring days share weather and events) |
+| 6 | Holidays in the pool | **B: exclude Thanksgiving Thu/Fri** (holidays handled later with the holiday flag) |
+| 7 | Recency | **A: all weeks equal, and test B (recent weeks weighted more) as a variant; keep the better one** |
+| 8 | Bucket | **C: situation × trip length × docks-now band × station busyness tier** (quiet / medium / busy) |
+| 9 | Docks-now bands | **B: 0, 1–2, 3–5, 6–10, 11+** |
+| 10 | Trip lengths in between | **B: blend the two neighbouring trained lengths** (13 min = mix of 10 and 15) |
+| 11 | Minimum bucket size | **A: at least 1,000 errors, else merge into the broader bucket** (drop busyness, then the band) |
+| 12 | How errors are applied | **A: added as-is** |
+| 13 | Full / empty limits | **A: keep each result between 0 and capacity** |
+| 14 | "Open dock" means | **A: at least 1 free dock** |
+| 15 | Range shown | **A: 80% range (10th–90th percentile)** |
+| 16 | Calibration fix | **B: isotonic recalibration on a held-out week, only if the calibration chart shows it's off** |
+| 17 | Compared against | **C: logistic, recalibrated logistic, and "free now = 100%, full now = 0%"** |
+| 18 | Scores | **C: Brier, calibration chart, range coverage and width, minutes lost, tight docks separately** |
+| 19 | Test design | **A: the same 10 day splits + weekly check as v3** |
+| 20 | How the app gets the % | **A: precomputed lookup table per bucket, rebuilt at each weekly retrain** |
+| 21 | How the % is shown | **D: nearest 5% plus a word** ("85%, likely") |
+| 22 | Go/reroute rule (the optimization) | **C: now, reroute below a % cutoff chosen to minimize minutes lost; later, lowest expected trip time** |
+| 23 | Minutes-lost costs | **B: keep 8 and 3, and show the chosen cutoff holds when they vary** (e.g. 5–12 and 2–5) |
+
+---
+
 ## Ideas noted along the way (not model v2)
 
 | Idea | Where it belongs | Why |
 |---|---|---|
 | **"Just walk" option.** If walking the whole way is about as fast as walk → bike → walk (for example 6 minutes on foot vs 2 + 3 + 2), suggest walking instead. 21% of rides are under 5 minutes, so this comes up a lot. | The app's trip planner (v3) | It's a routing choice, not a dock prediction: the planner compares Google's walking time against the bike trip's total. Today the planner always plans walk → bike → walk. |
-| **Bikes at the pick-up dock** | Model v3 | Decided at D4. |
-| **% chance of a free dock and expected trip time** | Model v3 | Decided when v2 was scoped to the count model. |
+| **Bikes at the pick-up dock** | After v4 | Decided at D4. |
+| **Weather (rain, temperature) and a holiday flag as inputs** | A later version (after v4) | Decided 2026-12-03. Needs historical weather to train on and a forecast at ride time; 7 weeks of data has few rainy days and one holiday, so more history is needed. |
+| **Expected trip time** | Model v3 | Decided when v2 was scoped to the count model. (The % chance of a free dock moved into v2 on 2026-12-02.) |

@@ -1,4 +1,4 @@
-"""Model v3: running totals must give exactly v2's formulas and predictions."""
+"""Model v3: running totals must give exactly v2's formulas and predictions (S1, D3, D8, D7b)."""
 
 import numpy as np
 import pandas as pd

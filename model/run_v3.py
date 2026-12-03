@@ -9,6 +9,8 @@
    v2 setup (10% sample, 15-minute starts, areas).
 4. Scoring pass over every test day: v3 variants (unrounded and rounded toward now), v2 setup,
    v1 (as Tandem-App uses it), docks now, training average.
+5. Final model: FINAL_GROUPING (D7b, decided 2026-12-03: 30 areas), fit on all days
+   -> model/output/v3_params.npz.
 """
 
 from __future__ import annotations
@@ -342,12 +344,29 @@ def report(P, splits, fits, acc, store, area):
         G = int(best.replace("types", ""))
     XtX, Xty, yy, rows = v3.group_equations(C, H, group, G)
     params = v3.fit_groups(XtX, Xty, rows, G)
+    np.savez(OUTPUT / "v3_params.npz", group_coef=params["group"], situation_coef=params["situation"],
+             fallback=params["fallback"], rows=params["rows"], station_ids=P["ids"], station_group=group,
+             habit=H, features=np.array(params["features"]), situations=np.array(SITUATIONS))
+    summary["final"] = {"grouping": best, "groups": int(len(SITUATIONS) * G),
+                        "fallbacks": int(params["fallback"].sum()), "training_rows": int(rows.sum()),
+                        "min_group_rows": int(params["rows"][~params["fallback"]].min()),
+                        "median_group_rows": float(np.median(params["rows"][~params["fallback"]]))}
+    if best != "areas":
+        describe_types(H, group, G).round(3).to_csv(OUT / "v3_traffic_types.csv", index=False)
+    tt_k = int(best_types.replace("types", ""))
+    tgroup, _ = v3.traffic_types(H, tt_k)
+    describe_types(H, tgroup, tt_k).round(3).to_csv(OUT / f"v3_traffic_types_{tt_k}.csv", index=False)
     # Coefficient table for the largest group (v1-style, for the slides)
     s_big, g_big = np.unravel_index(np.argmax(np.where(params["fallback"], 0, params["rows"])), params["rows"].shape)
     i = s_big * G + g_big
     tab = v3.coefficient_table(XtX[i], Xty[i], yy[i], rows[i], params["group"][s_big, g_big], params["skipped"][s_big, g_big])
     tab.to_csv(OUT / "v3_coefficients_largest_group.csv")
     summary["largest_group"] = {"situation": SITUATIONS[s_big], "group": int(g_big), "rows": int(rows[i])}
+    # Same-situation coefficients across groups: how much do formulas differ?
+    summary["coef_spread_mon_thu_morning_rush"] = {
+        f: [float(np.percentile(params["group"][1, ~params["fallback"][1], j], q)) for q in (10, 50, 90)]
+        for j, f in enumerate(params["features"])}
+
     best_rounded_h = by_h[by_h["model"] == f"{best}_rounded"].assign(model="best_rounded")
     chart_trip_length(pd.concat([by_h, best_rounded_h]), OUT / "v3_error_by_trip_length.png")
     cc = agg[agg["model"].isin([f"{c}_rounded" for c in CONFIGS])].copy()
