@@ -59,26 +59,18 @@ def v2_round(panel, area_of, rows, test_week):
     return fit(train, n_areas=N_AREAS), test
 
 
-def v2_habit_array(panel, area_of, P, train_end):
-    """v2's habits (compute_habits, habit_for) as an array (station, day type, hour)."""
-    habits = compute_habits(panel, area_of, train_end=train_end)
-    grid = pd.DataFrame({"station_id": np.repeat(P["ids"], 72),
-                         "day_of_week": np.tile(np.repeat(v3.DAY_TYPE_DOW, 24), len(P["ids"])),
-                         "hour_local": np.tile(np.arange(24), 3 * len(P["ids"])).astype("float64")})
-    return habit_for(grid, habits, area_of).reshape(len(P["ids"]), 3, 24)
-
-
-def v3_round(P, store, area, train, H):
+def v3_round(P, store, area, train, group=None, n_groups=N_AREAS):
     C = v3.train_totals(store, train, P["day_type"])
-    XtX, Xty, yy, n = v3.group_equations(C, H, area, N_AREAS)
-    return v3.fit_groups(XtX, Xty, n, N_AREAS), H, (XtX, Xty, yy, n)
+    H = v3.habits(store, train, P["day_type"], area, N_AREAS)
+    group = area if group is None else group
+    XtX, Xty, yy, n = v3.group_equations(C, H, group, n_groups)
+    return v3.fit_groups(XtX, Xty, n, n_groups), H, (XtX, Xty, yy, n)
 
 
 def test_totals_reproduce_v2_formulas_on_a_weekly_round(setup):
     panel, stations, area_of, P, store, rows, area = setup
     params2, _ = v2_round(panel, area_of, rows, test_week=3)
-    start = week_start(min(rows["local_date"]), 3)
-    params3, _, _ = v3_round(P, store, area, P["week"] < 3, v2_habit_array(panel, area_of, P, start))
+    params3, _, _ = v3_round(P, store, area, P["week"] < 3)
     np.testing.assert_array_equal(params3["rows"], params2["rows"])
     np.testing.assert_array_equal(params3["fallback"], params2["fallback"])
     np.testing.assert_allclose(params3["situation"], params2["situation"], rtol=1e-6, atol=1e-8)
@@ -88,8 +80,7 @@ def test_totals_reproduce_v2_formulas_on_a_weekly_round(setup):
 def test_predictions_match_v2(setup):
     panel, stations, area_of, P, store, rows, area = setup
     params2, test = v2_round(panel, area_of, rows, test_week=3)
-    H = v2_habit_array(panel, area_of, P, week_start(min(rows["local_date"]), 3))
-    params3, H, _ = v3_round(P, store, area, P["week"] < 3, H)
+    params3, H, _ = v3_round(P, store, area, P["week"] < 3)
     t0 = panel["slot"].min()
     want2 = predict(params2, test)
     st = np.searchsorted(P["ids"], test["station_id"].astype(str).to_numpy())
@@ -107,6 +98,37 @@ def test_predictions_match_v2(setup):
             got2[sel] = pr[st[sel], j]
     assert not np.isnan(got2).any()
     np.testing.assert_allclose(got2, want2, rtol=1e-6, atol=1e-6)
+
+
+def test_day_split_drops_training_answers_on_test_days(setup):
+    panel, stations, area_of, P, store, rows, area = setup
+    test_days = np.zeros(len(P["days"]), dtype=bool)
+    test_days[[3, 10, 17]] = True
+    train = ~test_days
+    params3, _, _ = v3_round(P, store, area, train)
+    # v2-style rows: training days only, answer not on a test day
+    day_of = pd.Series(np.arange(len(P["days"])), index=P["days"])
+    anchor_day = day_of.reindex(pd.DatetimeIndex(rows["local_date"])).to_numpy()
+    answer = (rows["anchor"] + pd.to_timedelta(rows["h"], unit="min")).dt.tz_convert("America/New_York")
+    answer_day = day_of.reindex(answer.dt.tz_localize(None).dt.normalize()).to_numpy()
+    keep = train[anchor_day] & train[answer_day]
+    tr = rows[keep].copy()
+    H = v3.habits(store, train, P["day_type"], area, N_AREAS)
+    st = np.searchsorted(P["ids"], tr["station_id"].astype(str).to_numpy())
+    dt = P["day_type"][anchor_day[keep]]
+    tr["habit"] = H[st, dt, np.floor(tr["hour_local"].to_numpy()).astype(int)]
+    params2 = fit(tr, n_areas=N_AREAS)
+    np.testing.assert_allclose(params3["group"], params2["group"], rtol=1e-6, atol=1e-8)
+
+
+def test_habits_match_v2_on_a_weekly_cutoff(setup):
+    panel, stations, area_of, P, store, rows, area = setup
+    start = week_start(min(rows["local_date"]), 3)
+    h2 = compute_habits(panel, area_of, train_end=start)
+    H = v3.habits(store, P["week"] < 3, P["day_type"], area, N_AREAS)
+    st = h2["station"]
+    for (sid, dt, hour), blended in st["blended"].items():
+        assert H[np.searchsorted(P["ids"], sid), dt, hour] == pytest.approx(blended, rel=1e-9, abs=1e-12)
 
 
 def test_day_splits_are_seventy_thirty_and_cover_day_types():

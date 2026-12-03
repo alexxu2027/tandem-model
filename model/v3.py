@@ -5,6 +5,7 @@ What changes from v2 (model/v2_*.py):
        running totals (X'X, X'y), so they are kept per day, per station and local hour; any set of
        training days is then a sum of daily totals.
   D3   repeated 70/30 splits of whole days (main score) plus the weekly rolling test (check)
+  D8   station habit learned from each split's training days only (also kept per day)
 The rows, inputs and formulas are v2's; tests/test_v3.py checks the totals give v2's numbers.
 
 How the habit fits into the totals: a station's habit is one number per day type and local hour,
@@ -21,7 +22,7 @@ import pandas as pd
 
 from model.v2_model import FEATURES, NO_CHANGE
 from model.v2_rows import HORIZONS, NEW_YORK
-from model.v2_situation import SITUATIONS, day_type, situation
+from model.v2_situation import BLEND_DAYS, SITUATIONS, day_type, situation
 
 N_BASES = 6                                     # 1, n, capacity, trend15, trend5, missing
 PAIRS = [(i, j) for i in range(N_BASES) for j in range(i, N_BASES)]
@@ -131,13 +132,16 @@ def _accumulate(part, u, y, m, H, h):
 
 
 def day_totals(P: dict, d: int) -> dict:
-    """Running totals for day d.
+    """Running totals for day d, plus the habit sums.
 
     tot_all   (stations, 24 local hours, K): rows whose answer is on the same local day
     cross_all (stations, K): rows whose answer falls on the next day (starting hour 23); used only
               when the next day is also a training day, so no training answer comes from a test day
+    chg, cnt (stations, 24): sum and number of 5-minute changes in free docks (D8 habit);
+            *_cross: the change ending after midnight, used like cross_all above
     """
     inp = day_inputs(P, d)
+    A = inp["A"]
     N, S = inp["n"].shape
     H = np.zeros((S, 24))
     H[np.arange(S), inp["hour"]] = 1.0
@@ -154,10 +158,19 @@ def day_totals(P: dict, d: int) -> dict:
             _accumulate(out["tot_all"], [b[:, keep] for b in u], y[:, keep], same[:, keep], H[keep], h)
         if len(cols) and valid[:, cols].any():
             _accumulate(out["cross_all"], [b[:, cols] for b in u], y[:, cols], valid[:, cols], None, h)
+    T = P["docks"].shape[1]
+    nxt = np.clip(A + 1, 0, T - 1)
+    both = (P["ret"][:, A] == 1) & (P["ret"][:, nxt] == 1) & (A + 1 < T)[None, :]
+    chg = np.where(both, P["docks"][:, nxt].astype("float64") - P["docks"][:, A], 0.0)
+    over = P["day"][nxt] != d                 # the 23:55 -> 00:00 change ends on the next day
+    out["chg"] = chg[:, ~over] @ H[~over]
+    out["cnt"] = both[:, ~over].astype("float64") @ H[~over]
+    out["chg_cross"] = chg[:, over].sum(axis=1)
+    out["cnt_cross"] = both[:, over].sum(axis=1).astype("float64")
     return out
 
 
-# ---------------------------------------------------------------- one split's formulas
+# ---------------------------------------------------------------- one split's habits and formulas
 def train_totals(store: dict, train: np.ndarray, day_types: np.ndarray, which: str = "all") -> np.ndarray:
     """Sum of daily totals over the training days -> (stations, 3 day types, 24 hours, K)."""
     tot, cross = store[f"tot_{which}"], store[f"cross_{which}"]
@@ -169,6 +182,35 @@ def train_totals(store: dict, train: np.ndarray, day_types: np.ndarray, which: s
         if d + 1 < D and train[d + 1]:
             C[:, t, 23] += cross[d]
     return C
+
+
+def habits(store: dict, train: np.ndarray, day_types: np.ndarray, area: np.ndarray, n_areas: int,
+           blend: float = BLEND_DAYS) -> np.ndarray:
+    """D8 habit per (station, day type, hour) from the training days only, blended toward the area."""
+    N = store["chg"].shape[1]
+    chg, cnt, days = (np.zeros((N, 3, 24)) for _ in range(3))
+    D = len(train)
+    for d in np.flatnonzero(train):
+        t = day_types[d]
+        c_chg, c_cnt = store["chg"][d].copy(), store["cnt"][d].copy()
+        if d + 1 < D and train[d + 1]:          # same rule as training answers: none from a test day
+            c_chg[:, 23] += store["chg_cross"][d]
+            c_cnt[:, 23] += store["cnt_cross"][d]
+        chg[:, t] += c_chg
+        cnt[:, t] += c_cnt
+        days[:, t] += c_cnt > 0
+    with np.errstate(invalid="ignore", divide="ignore"):
+        own = chg / cnt / 5
+    has = area >= 0
+    ach, acnt = np.zeros((n_areas, 3, 24)), np.zeros((n_areas, 3, 24))
+    np.add.at(ach, area[has], chg[has])
+    np.add.at(acnt, area[has], cnt[has])
+    with np.errstate(invalid="ignore", divide="ignore"):
+        arate = np.where(acnt > 0, ach / acnt / 5, 0.0)
+    ar = np.zeros((N, 3, 24))
+    ar[has] = arate[area[has]]
+    blended = (days * np.nan_to_num(own) + blend * ar) / (days + blend)
+    return np.where(cnt > 0, blended, ar)
 
 
 def cell_situations() -> np.ndarray:
