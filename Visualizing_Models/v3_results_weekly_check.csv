@@ -1,0 +1,53 @@
+week,model,rows,mae,rmse,r2,within_2,minutes_lost,label
+3,areas,55671606.0,0.9543,1.9058,0.98,0.8659,0.4269,"v3, 30 areas"
+3,areas_rounded,55671606.0,0.8774,1.9041,0.98,0.9047,0.3821,"v3, 30 areas rounded"
+3,types6,55671606.0,0.9611,1.904,0.98,0.8659,0.4213,"v3, 6 traffic types"
+3,types6_rounded,55671606.0,0.8767,1.9017,0.9801,0.905,0.3813,"v3, 6 traffic types rounded"
+3,types8,55671606.0,0.9604,1.9026,0.9801,0.866,0.4214,"v3, 8 traffic types"
+3,types8_rounded,55671606.0,0.8762,1.9005,0.9801,0.9051,0.3813,"v3, 8 traffic types rounded"
+3,types10,55671606.0,0.9603,1.9025,0.9801,0.866,0.4211,"v3, 10 traffic types"
+3,types10_rounded,55671606.0,0.8762,1.9003,0.9801,0.9051,0.3813,"v3, 10 traffic types rounded"
+3,v2_setup,55671606.0,0.9608,1.913,0.9798,0.8651,0.428,"v2 setup (10% sample, areas)"
+3,v2_setup_rounded,55671606.0,0.8796,1.9079,0.98,0.9045,0.3823,"v2 setup (10% sample, areas) rounded"
+3,v1,55671606.0,1.1068,2.1836,0.9737,0.8518,0.4045,v1 (as the app uses it)
+3,no_change,55671606.0,0.9237,2.1734,0.974,0.9013,0.3901,Docks now
+3,train_average,55671606.0,9.1119,13.4782,-0.0005,0.1491,0.6578,Training average
+4,areas,56651657.0,0.8444,1.7441,0.9798,0.8873,0.3883,"v3, 30 areas"
+4,areas_rounded,56651657.0,0.7541,1.727,0.9802,0.923,0.3456,"v3, 30 areas rounded"
+4,types6,56651657.0,0.8557,1.7459,0.9797,0.887,0.3821,"v3, 6 traffic types"
+4,types6_rounded,56651657.0,0.7554,1.7275,0.9802,0.923,0.3445,"v3, 6 traffic types rounded"
+4,types8,56651657.0,0.854,1.7448,0.9798,0.8871,0.3831,"v3, 8 traffic types"
+4,types8_rounded,56651657.0,0.7549,1.7268,0.9802,0.923,0.3445,"v3, 8 traffic types rounded"
+4,types10,56651657.0,0.853,1.7385,0.9799,0.8871,0.3833,"v3, 10 traffic types"
+4,types10_rounded,56651657.0,0.7542,1.7203,0.9803,0.923,0.3445,"v3, 10 traffic types rounded"
+4,v2_setup,56651657.0,0.8484,1.7455,0.9798,0.887,0.3905,"v2 setup (10% sample, areas)"
+4,v2_setup_rounded,56651657.0,0.7545,1.7265,0.9802,0.923,0.3456,"v2 setup (10% sample, areas) rounded"
+4,v1,56651657.0,0.9752,1.9315,0.9752,0.8757,0.3651,v1 (as the app uses it)
+4,no_change,56651657.0,0.7681,1.8843,0.9764,0.9227,0.3523,Docks now
+4,train_average,56651657.0,8.5977,12.271,-0.0004,0.1532,0.5828,Training average
+5,areas,58878979.0,0.923,1.8369,0.9784,0.8703,0.3778,"v3, 30 areas"
+5,areas_rounded,58878979.0,0.8587,1.8442,0.9783,0.9074,0.34,"v3, 30 areas rounded"
+5,types6,58878979.0,0.934,1.8367,0.9784,0.8699,0.3717,"v3, 6 traffic types"
+5,types6_rounded,58878979.0,0.8591,1.8424,0.9783,0.9075,0.3393,"v3, 6 traffic types rounded"
+5,types8,58878979.0,0.9318,1.8355,0.9785,0.8699,0.3727,"v3, 8 traffic types"
+5,types8_rounded,58878979.0,0.8589,1.8416,0.9783,0.9075,0.3392,"v3, 8 traffic types rounded"
+5,types10,58878979.0,0.9307,1.8348,0.9785,0.87,0.3729,"v3, 10 traffic types"
+5,types10_rounded,58878979.0,0.8587,1.841,0.9783,0.9075,0.3393,"v3, 10 traffic types rounded"
+5,v2_setup,58878979.0,0.9268,1.8408,0.9783,0.8699,0.3796,"v2 setup (10% sample, areas)"
+5,v2_setup_rounded,58878979.0,0.8593,1.8458,0.9782,0.9073,0.3402,"v2 setup (10% sample, areas) rounded"
+5,v1,58878979.0,1.1,2.1299,0.971,0.8513,0.3593,v1 (as the app uses it)
+5,no_change,58878979.0,0.9219,2.1385,0.9708,0.9015,0.3488,Docks now
+5,train_average,58878979.0,8.6395,12.5163,-0.0017,0.1547,0.5698,Training average
+6,areas,57462892.0,0.7646,1.5927,0.98,0.9011,0.3629,"v3, 30 areas"
+6,areas_rounded,57462892.0,0.6579,1.5546,0.9809,0.9352,0.3227,"v3, 30 areas rounded"
+6,types6,57462892.0,0.7782,1.5924,0.98,0.9002,0.3565,"v3, 6 traffic types"
+6,types6_rounded,57462892.0,0.6602,1.5513,0.981,0.9349,0.3219,"v3, 6 traffic types rounded"
+6,types8,57462892.0,0.7766,1.5919,0.98,0.9003,0.3566,"v3, 8 traffic types"
+6,types8_rounded,57462892.0,0.6599,1.5513,0.981,0.9349,0.3219,"v3, 8 traffic types rounded"
+6,types10,57462892.0,0.7767,1.5934,0.98,0.9001,0.3575,"v3, 10 traffic types"
+6,types10_rounded,57462892.0,0.6604,1.5525,0.981,0.9348,0.3219,"v3, 10 traffic types rounded"
+6,v2_setup,57462892.0,0.7685,1.5973,0.9799,0.9007,0.3649,"v2 setup (10% sample, areas)"
+6,v2_setup_rounded,57462892.0,0.6589,1.5574,0.9809,0.9351,0.323,"v2 setup (10% sample, areas) rounded"
+6,v1,57462892.0,0.8513,1.6174,0.9794,0.8967,0.3348,v1 (as the app uses it)
+6,no_change,57462892.0,0.6213,1.5358,0.9814,0.9405,0.3285,Docks now
+6,train_average,57462892.0,8.0107,11.2607,-0.0001,0.1627,0.5163,Training average

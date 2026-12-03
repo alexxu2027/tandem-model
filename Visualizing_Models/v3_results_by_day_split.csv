@@ -1,0 +1,131 @@
+split,model,rows,mae,rmse,r2,within_2,minutes_lost,label
+split 1,areas,109176239.0,0.922,1.871,0.9796,0.8708,0.4208,"v3, 30 areas"
+split 1,areas_rounded,109176239.0,0.86,1.8814,0.9793,0.9074,0.3819,"v3, 30 areas rounded"
+split 1,types6,109176239.0,0.9309,1.8731,0.9795,0.8708,0.4154,"v3, 6 traffic types"
+split 1,types6_rounded,109176239.0,0.86,1.8824,0.9793,0.9075,0.3816,"v3, 6 traffic types rounded"
+split 1,types8,109176239.0,0.9296,1.8725,0.9795,0.8709,0.4161,"v3, 8 traffic types"
+split 1,types8_rounded,109176239.0,0.8599,1.882,0.9793,0.9075,0.3817,"v3, 8 traffic types rounded"
+split 1,types10,109176239.0,0.9297,1.8712,0.9795,0.8708,0.4157,"v3, 10 traffic types"
+split 1,types10_rounded,109176239.0,0.8597,1.8806,0.9793,0.9075,0.3816,"v3, 10 traffic types rounded"
+split 1,v2_setup,109176239.0,0.9279,1.8757,0.9794,0.87,0.4233,"v2 setup (10% sample, areas)"
+split 1,v2_setup_rounded,109176239.0,0.8612,1.8827,0.9793,0.9072,0.382,"v2 setup (10% sample, areas) rounded"
+split 1,v1,109176239.0,1.0844,2.0832,0.9747,0.8533,0.4007,v1 (as the app uses it)
+split 1,no_change,109176239.0,0.886,2.0164,0.9763,0.9048,0.387,Docks now
+split 1,train_average,109176239.0,8.9792,13.0844,-0.0,0.1489,0.6994,Training average
+split 2,areas,107765177.0,0.9235,1.889,0.9792,0.8714,0.4262,"v3, 30 areas"
+split 2,areas_rounded,107765177.0,0.8624,1.9006,0.9789,0.9076,0.3875,"v3, 30 areas rounded"
+split 2,types6,107765177.0,0.9317,1.8921,0.9791,0.8713,0.4212,"v3, 6 traffic types"
+split 2,types6_rounded,107765177.0,0.8629,1.9025,0.9789,0.9076,0.3872,"v3, 6 traffic types rounded"
+split 2,types8,107765177.0,0.9315,1.8901,0.9792,0.8713,0.4212,"v3, 8 traffic types"
+split 2,types8_rounded,107765177.0,0.8625,1.9004,0.9789,0.9077,0.387,"v3, 8 traffic types rounded"
+split 2,types10,107765177.0,0.93,1.8892,0.9792,0.8714,0.4218,"v3, 10 traffic types"
+split 2,types10_rounded,107765177.0,0.8622,1.8997,0.979,0.9078,0.3871,"v3, 10 traffic types rounded"
+split 2,v2_setup,107765177.0,0.9279,1.8927,0.9791,0.8709,0.4274,"v2 setup (10% sample, areas)"
+split 2,v2_setup_rounded,107765177.0,0.8632,1.9015,0.9789,0.9075,0.3875,"v2 setup (10% sample, areas) rounded"
+split 2,v1,107765177.0,1.0967,2.1538,0.973,0.8535,0.4066,v1 (as the app uses it)
+split 2,no_change,107765177.0,0.9057,2.1175,0.9739,0.9035,0.3939,Docks now
+split 2,train_average,107765177.0,9.0166,13.0988,-0.0,0.1498,0.7057,Training average
+split 3,areas,111402177.0,0.9054,1.8593,0.9802,0.8745,0.4166,"v3, 30 areas"
+split 3,areas_rounded,111402177.0,0.8405,1.8672,0.98,0.9104,0.3789,"v3, 30 areas rounded"
+split 3,types6,111402177.0,0.9149,1.8627,0.9801,0.8742,0.4117,"v3, 6 traffic types"
+split 3,types6_rounded,111402177.0,0.8416,1.8692,0.9799,0.9103,0.3785,"v3, 6 traffic types rounded"
+split 3,types8,111402177.0,0.9147,1.8638,0.9801,0.8742,0.4116,"v3, 8 traffic types"
+split 3,types8_rounded,111402177.0,0.8416,1.8701,0.9799,0.9104,0.3783,"v3, 8 traffic types rounded"
+split 3,types10,111402177.0,0.9133,1.8601,0.9801,0.8743,0.4122,"v3, 10 traffic types"
+split 3,types10_rounded,111402177.0,0.8409,1.8666,0.98,0.9104,0.3785,"v3, 10 traffic types rounded"
+split 3,v2_setup,111402177.0,0.9102,1.8627,0.9801,0.874,0.4188,"v2 setup (10% sample, areas)"
+split 3,v2_setup_rounded,111402177.0,0.8414,1.8682,0.98,0.9103,0.3791,"v2 setup (10% sample, areas) rounded"
+split 3,v1,111402177.0,1.0746,2.1142,0.9743,0.8575,0.3975,v1 (as the app uses it)
+split 3,no_change,111402177.0,0.8799,2.076,0.9753,0.907,0.3857,Docks now
+split 3,train_average,111402177.0,9.0557,13.1986,-0.0,0.149,0.7177,Training average
+split 4,areas,96954859.0,1.0153,2.0201,0.9768,0.8559,0.4268,"v3, 30 areas"
+split 4,areas_rounded,96954859.0,0.9181,1.9949,0.9774,0.899,0.3842,"v3, 30 areas rounded"
+split 4,types6,96954859.0,1.0094,1.9962,0.9773,0.8584,0.419,"v3, 6 traffic types"
+split 4,types6_rounded,96954859.0,0.9085,1.9755,0.9778,0.9007,0.383,"v3, 6 traffic types rounded"
+split 4,types8,96954859.0,1.0089,1.9962,0.9773,0.8582,0.42,"v3, 8 traffic types"
+split 4,types8_rounded,96954859.0,0.9087,1.9752,0.9778,0.9006,0.383,"v3, 8 traffic types rounded"
+split 4,types10,96954859.0,1.0096,1.9972,0.9773,0.8582,0.4193,"v3, 10 traffic types"
+split 4,types10_rounded,96954859.0,0.9091,1.9759,0.9778,0.9005,0.3829,"v3, 10 traffic types rounded"
+split 4,v2_setup,96954859.0,1.0326,2.0437,0.9763,0.853,0.4302,"v2 setup (10% sample, areas)"
+split 4,v2_setup_rounded,96954859.0,0.9293,2.0125,0.977,0.8973,0.3855,"v2 setup (10% sample, areas) rounded"
+split 4,v1,96954859.0,1.1005,2.1415,0.9739,0.8519,0.4036,v1 (as the app uses it)
+split 4,no_change,96954859.0,0.9078,2.088,0.9752,0.9028,0.3895,Docks now
+split 4,train_average,96954859.0,9.1159,13.2634,-0.0,0.1469,0.7256,Training average
+split 5,areas,115751650.0,0.8954,1.8369,0.9801,0.8766,0.414,"v3, 30 areas"
+split 5,areas_rounded,115751650.0,0.8308,1.8455,0.9799,0.9121,0.3755,"v3, 30 areas rounded"
+split 5,types6,115751650.0,0.9041,1.8395,0.98,0.8763,0.4093,"v3, 6 traffic types"
+split 5,types6_rounded,115751650.0,0.8314,1.8468,0.9799,0.9121,0.375,"v3, 6 traffic types rounded"
+split 5,types8,115751650.0,0.9036,1.8382,0.9801,0.8763,0.4092,"v3, 8 traffic types"
+split 5,types8_rounded,115751650.0,0.8312,1.8453,0.9799,0.9122,0.3749,"v3, 8 traffic types rounded"
+split 5,types10,115751650.0,0.9042,1.8378,0.9801,0.8764,0.4087,"v3, 10 traffic types"
+split 5,types10_rounded,115751650.0,0.831,1.845,0.9799,0.9122,0.3749,"v3, 10 traffic types rounded"
+split 5,v2_setup,115751650.0,0.8998,1.8405,0.98,0.8762,0.4153,"v2 setup (10% sample, areas)"
+split 5,v2_setup_rounded,115751650.0,0.8313,1.847,0.9799,0.9121,0.3755,"v2 setup (10% sample, areas) rounded"
+split 5,v1,115751650.0,1.0653,2.0983,0.974,0.8594,0.3946,v1 (as the app uses it)
+split 5,no_change,115751650.0,0.8689,2.0613,0.9749,0.9089,0.3824,Docks now
+split 5,train_average,115751650.0,8.9714,13.0158,-0.0,0.1488,0.698,Training average
+split 6,areas,107391811.0,0.9239,1.8814,0.9799,0.8706,0.4283,"v3, 30 areas"
+split 6,areas_rounded,107391811.0,0.8621,1.8919,0.9796,0.9067,0.3894,"v3, 30 areas rounded"
+split 6,types6,107391811.0,0.9345,1.8873,0.9797,0.8704,0.4229,"v3, 6 traffic types"
+split 6,types6_rounded,107391811.0,0.8634,1.8964,0.9795,0.9067,0.3891,"v3, 6 traffic types rounded"
+split 6,types8,107391811.0,0.9324,1.8831,0.9798,0.8704,0.4231,"v3, 8 traffic types"
+split 6,types8_rounded,107391811.0,0.8627,1.8925,0.9796,0.9067,0.389,"v3, 8 traffic types rounded"
+split 6,types10,107391811.0,0.9314,1.8845,0.9798,0.8705,0.4233,"v3, 10 traffic types"
+split 6,types10_rounded,107391811.0,0.8628,1.894,0.9796,0.9067,0.389,"v3, 10 traffic types rounded"
+split 6,v2_setup,107391811.0,0.9285,1.8853,0.9798,0.87,0.4297,"v2 setup (10% sample, areas)"
+split 6,v2_setup_rounded,107391811.0,0.8627,1.893,0.9796,0.9066,0.3893,"v2 setup (10% sample, areas) rounded"
+split 6,v1,107391811.0,1.0864,2.0999,0.9749,0.8538,0.4077,v1 (as the app uses it)
+split 6,no_change,107391811.0,0.8918,2.0488,0.9761,0.9038,0.3951,Docks now
+split 6,train_average,107391811.0,9.0818,13.261,-0.0,0.1475,0.7172,Training average
+split 7,areas,108727395.0,0.9151,1.882,0.9791,0.8728,0.417,"v3, 30 areas"
+split 7,areas_rounded,108727395.0,0.8581,1.8994,0.9788,0.9079,0.3802,"v3, 30 areas rounded"
+split 7,types6,108727395.0,0.9246,1.8862,0.979,0.8725,0.4119,"v3, 6 traffic types"
+split 7,types6_rounded,108727395.0,0.859,1.902,0.9787,0.9079,0.3797,"v3, 6 traffic types rounded"
+split 7,types8,108727395.0,0.9238,1.8839,0.9791,0.8726,0.4121,"v3, 8 traffic types"
+split 7,types8_rounded,108727395.0,0.8586,1.8998,0.9787,0.908,0.3797,"v3, 8 traffic types rounded"
+split 7,types10,108727395.0,0.9236,1.8835,0.9791,0.8725,0.4118,"v3, 10 traffic types"
+split 7,types10_rounded,108727395.0,0.8585,1.8992,0.9788,0.9079,0.3796,"v3, 10 traffic types rounded"
+split 7,v2_setup,108727395.0,0.9182,1.8836,0.9791,0.8726,0.419,"v2 setup (10% sample, areas)"
+split 7,v2_setup_rounded,108727395.0,0.8582,1.899,0.9788,0.9079,0.3803,"v2 setup (10% sample, areas) rounded"
+split 7,v1,108727395.0,1.1024,2.1852,0.9719,0.8531,0.3991,v1 (as the app uses it)
+split 7,no_change,108727395.0,0.9133,2.1645,0.9724,0.9028,0.3874,Docks now
+split 7,train_average,108727395.0,8.9583,13.0303,-0.0,0.1505,0.7005,Training average
+split 8,areas,105338150.0,0.9435,1.9253,0.9785,0.8673,0.4242,"v3, 30 areas"
+split 8,areas_rounded,105338150.0,0.8914,1.9472,0.978,0.9034,0.3867,"v3, 30 areas rounded"
+split 8,types6,105338150.0,0.9517,1.9277,0.9785,0.8673,0.4194,"v3, 6 traffic types"
+split 8,types6_rounded,105338150.0,0.8914,1.9487,0.978,0.9035,0.3862,"v3, 6 traffic types rounded"
+split 8,types8,105338150.0,0.9512,1.9257,0.9785,0.8673,0.4193,"v3, 8 traffic types"
+split 8,types8_rounded,105338150.0,0.891,1.9465,0.978,0.9036,0.3863,"v3, 8 traffic types rounded"
+split 8,types10,105338150.0,0.9506,1.9251,0.9785,0.8673,0.4189,"v3, 10 traffic types"
+split 8,types10_rounded,105338150.0,0.8909,1.9461,0.978,0.9035,0.3863,"v3, 10 traffic types rounded"
+split 8,v2_setup,105338150.0,0.9474,1.9274,0.9785,0.8669,0.4255,"v2 setup (10% sample, areas)"
+split 8,v2_setup_rounded,105338150.0,0.8916,1.9465,0.978,0.9033,0.3866,"v2 setup (10% sample, areas) rounded"
+split 8,v1,105338150.0,1.1358,2.2354,0.971,0.8468,0.4062,v1 (as the app uses it)
+split 8,no_change,105338150.0,0.9468,2.2051,0.9718,0.8984,0.3933,Docks now
+split 8,train_average,105338150.0,9.0304,13.1341,-0.0,0.1482,0.709,Training average
+split 9,areas,99190063.0,0.9312,1.9028,0.979,0.87,0.4224,"v3, 30 areas"
+split 9,areas_rounded,99190063.0,0.8721,1.9146,0.9787,0.9061,0.3831,"v3, 30 areas rounded"
+split 9,types6,99190063.0,0.9419,1.9086,0.9788,0.8697,0.4163,"v3, 6 traffic types"
+split 9,types6_rounded,99190063.0,0.8741,1.919,0.9786,0.906,0.3825,"v3, 6 traffic types rounded"
+split 9,types8,99190063.0,0.9411,1.9055,0.9789,0.8696,0.4165,"v3, 8 traffic types"
+split 9,types8_rounded,99190063.0,0.8736,1.916,0.9787,0.906,0.3824,"v3, 8 traffic types rounded"
+split 9,types10,99190063.0,0.9406,1.9049,0.9789,0.8696,0.4167,"v3, 10 traffic types"
+split 9,types10_rounded,99190063.0,0.8735,1.9153,0.9787,0.906,0.3825,"v3, 10 traffic types rounded"
+split 9,v2_setup,99190063.0,0.9341,1.9008,0.979,0.8697,0.4236,"v2 setup (10% sample, areas)"
+split 9,v2_setup_rounded,99190063.0,0.8714,1.9106,0.9788,0.9062,0.383,"v2 setup (10% sample, areas) rounded"
+split 9,v1,99190063.0,1.0974,2.1398,0.9734,0.8528,0.404,v1 (as the app uses it)
+split 9,no_change,99190063.0,0.9049,2.0991,0.9744,0.9034,0.3889,Docks now
+split 9,train_average,99190063.0,9.0123,13.1178,-0.0,0.1483,0.6987,Training average
+split 10,areas,108821193.0,0.9443,1.9393,0.9786,0.8679,0.4247,"v3, 30 areas"
+split 10,areas_rounded,108821193.0,0.8865,1.956,0.9782,0.9042,0.387,"v3, 30 areas rounded"
+split 10,types6,108821193.0,0.9516,1.9386,0.9786,0.868,0.4198,"v3, 6 traffic types"
+split 10,types6_rounded,108821193.0,0.8862,1.9547,0.9782,0.9044,0.3865,"v3, 6 traffic types rounded"
+split 10,types8,108821193.0,0.9503,1.9371,0.9786,0.8681,0.4203,"v3, 8 traffic types"
+split 10,types8_rounded,108821193.0,0.8857,1.9532,0.9783,0.9044,0.3863,"v3, 8 traffic types rounded"
+split 10,types10,108821193.0,0.9494,1.9365,0.9786,0.8681,0.4205,"v3, 10 traffic types"
+split 10,types10_rounded,108821193.0,0.8855,1.9527,0.9783,0.9045,0.3864,"v3, 10 traffic types rounded"
+split 10,v2_setup,108821193.0,0.9499,1.9441,0.9785,0.8673,0.4263,"v2 setup (10% sample, areas)"
+split 10,v2_setup_rounded,108821193.0,0.8874,1.9566,0.9782,0.9041,0.387,"v2 setup (10% sample, areas) rounded"
+split 10,v1,108821193.0,1.1193,2.1995,0.9724,0.8496,0.4054,v1 (as the app uses it)
+split 10,no_change,108821193.0,0.9309,2.1704,0.9731,0.9001,0.3932,Docks now
+split 10,train_average,108821193.0,9.1009,13.2443,-0.0,0.1481,0.7321,Training average

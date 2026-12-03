@@ -1,0 +1,14 @@
+model,mae_mean,mae_min,mae_max,rmse,within_2,minutes_lost,r2,label
+areas,0.932,0.8954,1.0153,1.9007,0.8698,0.4221,0.9791,"v3, 30 areas"
+areas_rounded,0.8682,0.8308,0.9181,1.9099,0.9065,0.3835,0.9789,"v3, 30 areas rounded"
+types6,0.9395,0.9041,1.0094,1.9012,0.8699,0.4167,0.9791,"v3, 6 traffic types"
+types6_rounded,0.8679,0.8314,0.9085,1.9097,0.9067,0.3829,0.9789,"v3, 6 traffic types rounded"
+types8,0.9387,0.9036,1.0089,1.8996,0.8699,0.4169,0.9791,"v3, 8 traffic types"
+types8_rounded,0.8676,0.8312,0.9087,1.9081,0.9067,0.3829,0.9789,"v3, 8 traffic types rounded"
+types10,0.9382,0.9042,1.0096,1.899,0.8699,0.4169,0.9791,"v3, 10 traffic types"
+types10_rounded,0.8674,0.831,0.9091,1.9075,0.9067,0.3829,0.9789,"v3, 10 traffic types rounded"
+v2_setup,0.9376,0.8998,1.0326,1.9056,0.8691,0.4239,0.979,"v2 setup (10% sample, areas)"
+v2_setup_rounded,0.8698,0.8313,0.9293,1.9117,0.9062,0.3836,0.9788,"v2 setup (10% sample, areas) rounded"
+v1,1.0963,1.0653,1.1358,2.1451,0.8532,0.4025,0.9734,v1 (as the app uses it)
+no_change,0.9036,0.8689,0.9468,2.1047,0.9036,0.3896,0.9743,Docks now
+train_average,9.0322,8.9583,9.1159,13.1449,0.1486,0.7104,-0.0,Training average

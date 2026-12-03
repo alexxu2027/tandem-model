@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from model.v2_model import FEATURES, NO_CHANGE
-from model.v2_rows import HORIZONS, NEW_YORK
+from model.v2_rows import HORIZONS, NEW_YORK, SEED
 from model.v2_situation import BLEND_DAYS, SITUATIONS, day_type, situation
 
 N_BASES = 6                                     # 1, n, capacity, trend15, trend5, missing
@@ -37,6 +37,9 @@ F_BASE = np.array([0, 1, 2, 3, 4, 0, 5, 0, 1, 3, 4, 0])
 F_POW = np.array([0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1])
 F_HAB = np.array([0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1])
 DAY_TYPE_DOW = [0, 4, 5]                        # a weekday standing for each day type
+SAMPLE_EVERY_MIN, SAMPLE_SHARE = 15, 0.10       # the v2 experiment setup, kept for comparison
+LOW_DOCKS, MINUTES_LOST_FULL, MINUTES_LOST_DETOUR = 3, 8, 3
+METRICS = ["rows", "abs", "sq", "within_2", "lost", "y", "y2"]
 
 assert [FEATURES[i] for i in range(12)] == ["const", "n", "capacity", "trend15", "trend5", "habit",
                                              "missing_history", "h", "h_x_n", "h_x_trend15",
@@ -133,14 +136,14 @@ def _accumulate(part, u, y, m, H, h):
     part[..., IDX_YY] += agg(w * y * y)
 
 
-def day_totals(P: dict, d: int) -> dict:
-    """Running totals for day d, plus the habit sums.
+def day_totals(P: dict, d: int, seed: int = SEED) -> dict:
+    """Running totals for day d: all data and the v2-style sample, plus the habit sums.
 
-    tot_all   (stations, 24 local hours, K): rows whose answer is on the same local day
-    cross_all (stations, K): rows whose answer falls on the next day (starting hour 23); used only
-              when the next day is also a training day, so no training answer comes from a test day
+    tot_*   (stations, 24 local hours, K): rows whose answer is on the same local day
+    cross_* (stations, K): rows whose answer falls on the next day (starting hour 23); used only
+            when the next day is also a training day, so no training answer comes from a test day
     chg, cnt (stations, 24): sum and number of 5-minute changes in free docks (D8 habit);
-            *_cross: the change ending after midnight, used like cross_all above
+            *_cross: the change ending after midnight, used like cross_* above
     """
     inp = day_inputs(P, d)
     A = inp["A"]
@@ -148,18 +151,22 @@ def day_totals(P: dict, d: int) -> dict:
     H = np.zeros((S, 24))
     H[np.arange(S), inp["hour"]] = 1.0
     u = bases(inp)
-    out = {"tot_all": np.zeros((N, 24, K)), "cross_all": np.zeros((N, K))}
+    rng = np.random.default_rng([seed, d])
+    sample = (inp["minute"] % SAMPLE_EVERY_MIN == 0)[None, :] & (rng.random((N, S)) < SAMPLE_SHARE)
+    out = {"tot_all": np.zeros((N, 24, K)), "tot_sample": np.zeros((N, 24, K)),
+           "cross_all": np.zeros((N, K)), "cross_sample": np.zeros((N, K))}
     for h in HORIZONS:
         y, valid, cross = horizon(P, inp, h)
         cols = np.flatnonzero(cross)
         if valid[:, cols].any():
             assert (inp["hour"][cols[valid[:, cols].any(axis=0)]] == 23).all()
-        same = valid & ~cross[None, :]
-        keep = np.flatnonzero(same.any(axis=0))
-        if len(keep):
-            _accumulate(out["tot_all"], [b[:, keep] for b in u], y[:, keep], same[:, keep], H[keep], h)
-        if len(cols) and valid[:, cols].any():
-            _accumulate(out["cross_all"], [b[:, cols] for b in u], y[:, cols], valid[:, cols], None, h)
+        for name, m in (("all", valid), ("sample", valid & sample)):
+            same = m & ~cross[None, :]
+            keep = np.flatnonzero(same.any(axis=0))
+            if len(keep):
+                _accumulate(out[f"tot_{name}"], [b[:, keep] for b in u], y[:, keep], same[:, keep], H[keep], h)
+            if len(cols) and m[:, cols].any():
+                _accumulate(out[f"cross_{name}"], [b[:, cols] for b in u], y[:, cols], m[:, cols], None, h)
     T = P["docks"].shape[1]
     nxt = np.clip(A + 1, 0, T - 1)
     both = (P["ret"][:, A] == 1) & (P["ret"][:, nxt] == 1) & (A + 1 < T)[None, :]
@@ -315,8 +322,31 @@ def predict(c: np.ndarray, inp: dict, Hs: np.ndarray, h: int) -> np.ndarray:
     return np.clip(raw, 0, inp["cap"])
 
 
+def v1_day(inp: dict, h: int, v1: dict) -> np.ndarray:
+    """model/v2_evaluate.py v1_predict on the dense arrays."""
+    c = v1["coefficients"]
+    start, end = v1["rush_hours_new_york"]
+    n, cap = inp["n"], inp["cap"]
+    change15 = np.nan_to_num(n - inp["n15"])
+    minutes = np.clip((inp["hour_dec"] - start) * 60, 0, (end - start) * 60)[None, :]
+    pred30 = np.clip(v1["intercept"] + c["docks_now"] * n + c["docks_change_15"] * change15
+                     + c["capacity"] * cap + c["minutes_after_4pm"] * minutes, 0, cap)
+    share = min(h, v1["minutes_ahead"]) / v1["minutes_ahead"]
+    return np.clip(n + (pred30 - n) * share, 0, cap)
+
+
 def round_toward_now(pred: np.ndarray, n: np.ndarray) -> np.ndarray:
     return n + np.trunc(pred - n)
+
+
+def metric_sums(actual: np.ndarray, pred: np.ndarray) -> np.ndarray:
+    """Per-row values that add up to the METRICS (rows, |error|, error^2, within 2, minutes lost, y, y^2)."""
+    err = pred - actual
+    divert = pred < LOW_DOCKS
+    full = actual < 0.5
+    lost = np.where(~divert & full, MINUTES_LOST_FULL, 0) + np.where(divert & ~full, MINUTES_LOST_DETOUR, 0)
+    return np.stack([np.ones_like(err), np.abs(err), err ** 2, (np.abs(err) <= 2).astype("float64"),
+                     lost.astype("float64"), actual, actual ** 2])
 
 
 # ---------------------------------------------------------------- splits (D3)

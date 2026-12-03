@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from model.v2_evaluate import V1, v1_predict
 from model.v2_model import fit, predict
 from model.v2_rows import build_rows, week_start, weekly_folds
 from model.v2_situation import compute_habits, habit_for, situation
@@ -77,27 +78,28 @@ def test_totals_reproduce_v2_formulas_on_a_weekly_round(setup):
     np.testing.assert_allclose(params3["group"], params2["group"], rtol=1e-6, atol=1e-8)
 
 
-def test_predictions_match_v2(setup):
+def test_predictions_match_v2_and_v1(setup):
     panel, stations, area_of, P, store, rows, area = setup
     params2, test = v2_round(panel, area_of, rows, test_week=3)
     params3, H, _ = v3_round(P, store, area, P["week"] < 3)
     t0 = panel["slot"].min()
-    want2 = predict(params2, test)
+    want2, want1 = predict(params2, test), v1_predict(test)
     st = np.searchsorted(P["ids"], test["station_id"].astype(str).to_numpy())
     slot = ((test["anchor"] - t0) // pd.Timedelta(minutes=5)).to_numpy()
-    got2 = np.full(len(test), np.nan)
+    got2, got1 = np.full(len(test), np.nan), np.full(len(test), np.nan)
     for d in np.flatnonzero(P["week"] == 3):
         inp = v3.day_inputs(P, d)
         c = v3.gather(params3["group"], inp, area)
         Hs = H[:, inp["day_type"], inp["hour"]]
         col = {s: j for j, s in enumerate(inp["A"])}
         for h in sorted(test["h"].unique()):
-            pr = v3.predict(c, inp, Hs, int(h))
+            pr, p1 = v3.predict(c, inp, Hs, int(h)), v3.v1_day(inp, int(h), V1)
             sel = np.flatnonzero((test["h"].to_numpy() == h) & np.isin(slot, inp["A"]))
             j = np.array([col[s] for s in slot[sel]])
-            got2[sel] = pr[st[sel], j]
+            got2[sel], got1[sel] = pr[st[sel], j], p1[st[sel], j]
     assert not np.isnan(got2).any()
     np.testing.assert_allclose(got2, want2, rtol=1e-6, atol=1e-6)
+    np.testing.assert_allclose(got1, want1, rtol=1e-6, atol=1e-6)
 
 
 def test_day_split_drops_training_answers_on_test_days(setup):
