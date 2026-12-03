@@ -81,3 +81,20 @@ def breakdown(rows: pd.DataFrame, preds: dict[str, np.ndarray], by: str | list[s
             value = value if isinstance(value, tuple) else (value,)
             out.append({**dict(zip(keys, value)), "model": name, **score(actual[idx], np.asarray(pred)[idx])})
     return pd.DataFrame(out)
+
+
+# Turning a predicted count like 9.4 into whole docks (tested on all four weeks, user's request).
+def round_nearest(pred: np.ndarray) -> np.ndarray:
+    """9.4 -> 9, 9.5 -> 10 (halves round up)."""
+    return np.floor(np.asarray(pred, "float64") + 0.5)
+
+
+def round_down(pred: np.ndarray) -> np.ndarray:
+    """Never promise more than expected: 9.9 -> 9."""
+    return np.floor(np.asarray(pred, "float64"))
+
+
+def round_toward_now(pred: np.ndarray, now: np.ndarray) -> np.ndarray:
+    """Keep only the whole docks of predicted change from now: 9 -> 9.6 shows 9, 9 -> 11.7 shows 11."""
+    now = np.asarray(now, "float64")
+    return now + np.trunc(np.asarray(pred, "float64") - now)

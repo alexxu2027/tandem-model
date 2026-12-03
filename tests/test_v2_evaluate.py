@@ -66,3 +66,13 @@ def test_breakdown_scores_each_group():
     assert list(out["h"]) == [5, 60]
     assert out.set_index("h").loc[5, "mae"] == 0 and out.set_index("h").loc[60, "mae"] == 1.0
     assert set(out["model"]) == {"v2"}
+
+
+def test_three_rounding_rules():
+    from model.v2_evaluate import round_down, round_nearest, round_toward_now
+    now = np.array([9.0, 9.0, 9.0, 9.0, 3.0])
+    pred = np.array([9.4, 9.6, 8.6, 11.7, 0.2])
+    np.testing.assert_array_equal(round_nearest(pred), [9, 10, 9, 12, 0])
+    np.testing.assert_array_equal(round_down(pred), [9, 9, 8, 11, 0])
+    # toward now: keep only the whole docks of predicted change (9 -> 9.6 is "no change", 9 -> 11.7 is +2)
+    np.testing.assert_array_equal(round_toward_now(pred, now), [9, 9, 9, 11, 1])
