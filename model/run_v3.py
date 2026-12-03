@@ -331,6 +331,23 @@ def report(P, splits, fits, acc, store, area):
         stability[k] = {"mean_ARI": float(np.mean(aris)), "min_ARI": float(np.min(aris))}
     summary["type_stability"] = stability
 
+    # Final model: winning grouping, all days
+    all_days = np.ones(len(days), dtype=bool)
+    H = v3.habits(store, all_days, P["day_type"], area, N_AREAS)
+    C = v3.train_totals(store, all_days, P["day_type"], "all")
+    if best == "areas":
+        group, G = area, N_AREAS
+    else:
+        group, _ = v3.traffic_types(H, int(best.replace("types", "")))
+        G = int(best.replace("types", ""))
+    XtX, Xty, yy, rows = v3.group_equations(C, H, group, G)
+    params = v3.fit_groups(XtX, Xty, rows, G)
+    # Coefficient table for the largest group (v1-style, for the slides)
+    s_big, g_big = np.unravel_index(np.argmax(np.where(params["fallback"], 0, params["rows"])), params["rows"].shape)
+    i = s_big * G + g_big
+    tab = v3.coefficient_table(XtX[i], Xty[i], yy[i], rows[i], params["group"][s_big, g_big], params["skipped"][s_big, g_big])
+    tab.to_csv(OUT / "v3_coefficients_largest_group.csv")
+    summary["largest_group"] = {"situation": SITUATIONS[s_big], "group": int(g_big), "rows": int(rows[i])}
     best_rounded_h = by_h[by_h["model"] == f"{best}_rounded"].assign(model="best_rounded")
     chart_trip_length(pd.concat([by_h, best_rounded_h]), OUT / "v3_error_by_trip_length.png")
     cc = agg[agg["model"].isin([f"{c}_rounded" for c in CONFIGS])].copy()

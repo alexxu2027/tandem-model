@@ -295,6 +295,23 @@ def fit_groups(XtX, Xty, rows, n_groups: int) -> dict:
             "skipped": skipped, "rows": rows}
 
 
+def coefficient_table(XtX, Xty, yy, rows, coef, skipped) -> pd.DataFrame:
+    """v1-style table (estimate, standard error, t, p-value) from one group's totals."""
+    from scipy import stats
+
+    keep = ~skipped
+    A, b, beta = XtX[np.ix_(keep, keep)], Xty[keep], coef[keep]
+    rss = yy - 2 * beta @ b + beta @ A @ beta
+    dof = rows - keep.sum()
+    cov = rss / dof * np.linalg.inv(A)
+    se = np.sqrt(np.diag(cov))
+    t = beta / se
+    out = pd.DataFrame({"coef": coef, "std_err": np.nan, "t": np.nan, "p_value": np.nan}, index=FEATURES)
+    out.loc[keep, "std_err"], out.loc[keep, "t"] = se, t
+    out.loc[keep, "p_value"] = 2 * stats.t.sf(np.abs(t), dof)
+    return out
+
+
 # ---------------------------------------------------------------- traffic types (D7b)
 def traffic_types(H: np.ndarray, k: int, seed: int = 42):
     """k-means on each station's hourly habit shape (Mon-Thu, Friday, weekend; scaled to size 1)."""

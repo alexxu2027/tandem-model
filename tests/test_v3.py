@@ -143,6 +143,24 @@ def test_traffic_type_grouping_fits_one_formula_per_type(setup):
     assert params["group"].shape == (14, 2, 12)
 
 
+def test_coefficient_table_matches_statsmodels(setup):
+    panel, stations, area_of, P, store, rows, area = setup
+    from model.v2_model import statsmodels_table
+    params2, _ = v2_round(panel, area_of, rows, test_week=3)
+    params3, H, (XtX, Xty, yy, n) = v3_round(P, store, area, P["week"] < 3)
+    s, g = 2, 0                                     # Mon-Thu midday, area 0
+    fold = next(f for f in weekly_folds(rows) if f["test_week"] == 3)
+    habits = compute_habits(panel, area_of, train_end=week_start(min(rows["local_date"]), 3))
+    tr = rows.loc[fold["train"]].copy()
+    tr["habit"] = habit_for(tr, habits, area_of)
+    tr = tr[(tr["situation"] == s) & (tr["area"] == g)]
+    want = statsmodels_table(tr)
+    i = s * N_AREAS + g
+    got = v3.coefficient_table(XtX[i], Xty[i], yy[i], n[i], params3["group"][s, g], params3["skipped"][s, g])
+    np.testing.assert_allclose(got["coef"], want["coef"], rtol=1e-6, atol=1e-8)
+    np.testing.assert_allclose(got["std_err"], want["std_err"], rtol=1e-5)
+
+
 def test_day_splits_are_seventy_thirty_and_cover_day_types():
     weeks = np.repeat(np.arange(7), 7)
     day_types = np.tile([0, 0, 0, 0, 1, 2, 2], 7)
