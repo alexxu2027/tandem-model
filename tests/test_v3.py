@@ -153,6 +153,12 @@ def test_day_splits_are_seventy_thirty_and_cover_day_types():
     assert len({tuple(s["test"]) for s in splits}) == 10
 
 
+def test_round_toward_now_keeps_only_whole_docks_of_change():
+    n = np.array([8.0, 5.0, 9.0, 9.0])
+    pred = np.array([6.6, 6.6, 9.6, 11.7])
+    np.testing.assert_array_equal(v3.round_toward_now(pred, n), [7, 6, 9, 11])
+
+
 def test_solve_skips_an_input_that_never_varies():
     rng = np.random.default_rng(1)
     X = np.column_stack([np.ones(500), rng.normal(size=(500, 11))])

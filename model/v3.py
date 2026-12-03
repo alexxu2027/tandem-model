@@ -7,6 +7,7 @@ What changes from v2 (model/v2_*.py):
   D3   repeated 70/30 splits of whole days (main score) plus the weekly rolling test (check)
   D8   station habit learned from each split's training days only (also kept per day)
   D7b  traffic-type groups (k-means on each station's hourly habit shape) tested against areas
+  D14a the count shown is rounded toward docks now
 The rows, inputs and formulas are v2's; tests/test_v3.py checks the totals give v2's numbers.
 
 How the habit fits into the totals: a station's habit is one number per day type and local hour,
@@ -312,6 +313,10 @@ def predict(c: np.ndarray, inp: dict, Hs: np.ndarray, h: int) -> np.ndarray:
            + c[..., 5] * Hs + c[..., 6] * inp["miss"]
            + h * (c[..., 7] + c[..., 8] * n + c[..., 9] * t15 + c[..., 10] * t5 + c[..., 11] * Hs))
     return np.clip(raw, 0, inp["cap"])
+
+
+def round_toward_now(pred: np.ndarray, n: np.ndarray) -> np.ndarray:
+    return n + np.trunc(pred - n)
 
 
 # ---------------------------------------------------------------- splits (D3)
