@@ -168,6 +168,23 @@ def table(acc_sel: np.ndarray, sum_axes: tuple, index: dict) -> pd.DataFrame:
     return out
 
 
+def bootstrap_days(acc_days: np.ndarray, a: int, b: int, n_boot: int = 5000, seed: int = 0) -> dict:
+    """Difference in average error (model a - model b) with a 95% interval from resampling whole days.
+
+    acc_days: (models, days, METRICS) summed over the day splits where each day was a test day.
+    """
+    rows, ab_a, ab_b = acc_days[a, :, 0], acc_days[a, :, 1], acc_days[b, :, 1]
+    keep = rows > 0
+    rows, ab_a, ab_b = rows[keep], ab_a[keep], ab_b[keep]
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(rows), size=(n_boot, len(rows)))
+    diff = (ab_a[idx].sum(1) - ab_b[idx].sum(1)) / rows[idx].sum(1)
+    point = (ab_a.sum() - ab_b.sum()) / rows.sum()
+    lo, hi = np.percentile(diff, [2.5, 97.5])
+    return {"difference": point, "low": lo, "high": hi, "share_of_resamples_below_0": float((diff < 0).mean()),
+            "days": int(len(rows))}
+
+
 def describe_types(H: np.ndarray, types: np.ndarray, k: int) -> pd.DataFrame:
     """Each traffic type's average habit (free docks per hour) at key times, to name it."""
     out = []
@@ -297,6 +314,13 @@ def report(P, splits, fits, acc, store, area):
     by_sit.round(4).to_csv(OUT / "v3_results_by_situation.csv", index=False)
     by_tight = table(pooled, (1, 2, 3), {"model": MODELS, "tight (3 or fewer free now)": [False, True]})
     by_tight.round(4).to_csv(OUT / "v3_results_tight_docks.csv", index=False)
+
+    # Significance of the improvement: bootstrap over whole test days
+    per_day = normal.sum(axis=(0, 3, 4, 5))                      # (models, days, M)
+    bi = MODELS.index(f"{best}_rounded")
+    summary["bootstrap_mae_difference"] = {other: bootstrap_days(per_day, bi, MODELS.index(other))
+                                           for other in ["v1", "no_change", "v2_setup_rounded"]}
+    summary["bootstrap_types_minus_areas"] = bootstrap_days(per_day, MODELS.index(f"{best_types}_rounded"), bi)
 
     # Traffic types: stability across splits, and what each type is
     from sklearn.metrics import adjusted_rand_score
