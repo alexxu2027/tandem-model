@@ -98,3 +98,23 @@ def test_early_stopping_never_holds_out_excluded_days(setup, monkeypatch):
     week1 = v4_gbt.train_rows(R, P["week"] == 1)
     assert info["valid_rows"] <= week1.sum()
     assert seen["valid"] == info["valid_rows"]
+
+
+def test_fixed_rounds_fit_uses_every_training_day(setup, monkeypatch):
+    import lightgbm as lgb
+    P, store, area, R = setup
+    seen = []
+    real = lgb.Dataset
+
+    def spy(data, *a, **k):
+        seen.append(len(data))
+        return real(data, *a, **k)
+
+    monkeypatch.setattr(lgb, "Dataset", spy)
+    every = np.ones(len(P["days"]), dtype=bool)
+    H = v3.habits(store, every, P["day_type"], area, N_AREAS)
+    model = v4_gbt.fit_fixed(R, H, every, rounds=5)
+    assert model.num_trees() == 5
+    assert seen == [int(v4_gbt.train_rows(R, every).sum())]       # one dataset, no held-out days
+    p = v4_gbt.predict(model, R, H, slice(0, 100))
+    assert ((p >= 0) & (p <= R["cap"][:100])).all()

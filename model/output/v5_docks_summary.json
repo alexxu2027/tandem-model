@@ -1,0 +1,93 @@
+{
+  "trips": 171489,
+  "tight_share": 0.16627888669244092,
+  "strategies": {
+    "ev_trees": {
+      "label": "Expected time, trees' %",
+      "minutes": 11.598859908257104,
+      "first_choice_full": 0.041279615602166905,
+      "picked_nearest": 0.9679163095009009,
+      "tight_minutes": 13.186898482738826,
+      "tight_first_choice_full": 0.22307557425916186
+    },
+    "ev_v3": {
+      "label": "Expected time, v3's %",
+      "minutes": 11.604111870731945,
+      "first_choice_full": 0.04135542221366968,
+      "picked_nearest": 0.964125978925762,
+      "tight_minutes": 13.217045144634808,
+      "tight_first_choice_full": 0.22346133613887428
+    },
+    "nearest": {
+      "label": "Always the nearest dock",
+      "minutes": 11.599059395691588,
+      "first_choice_full": 0.04101137682300322,
+      "picked_nearest": 1.0,
+      "tight_minutes": 13.186153192934368,
+      "tight_first_choice_full": 0.2216026652638962
+    },
+    "nearest_free_now": {
+      "label": "Nearest dock with a free space now",
+      "minutes": 11.644530186418818,
+      "first_choice_full": 0.03070750893643324,
+      "picked_nearest": 0.9612220025774247,
+      "tight_minutes": 13.460524652239359,
+      "tight_first_choice_full": 0.1596352796773628
+    },
+    "highest_chance": {
+      "label": "Highest % (trees), ignoring time",
+      "minutes": 13.36419442791897,
+      "first_choice_full": 0.020596073217524154,
+      "picked_nearest": 0.4658141338511508,
+      "tight_minutes": 15.303455286535621,
+      "tight_first_choice_full": 0.11155532176047694
+    },
+    "fastest_if_open": {
+      "label": "Fastest if open (extra check)",
+      "minutes": 11.603222428355242,
+      "first_choice_full": 0.04101137682300322,
+      "picked_nearest": 1.0,
+      "tight_minutes": 13.207501640230099,
+      "tight_first_choice_full": 0.2216026652638962
+    }
+  },
+  "bootstrap_minutes": {
+    "ev_trees - nearest": {
+      "difference": -0.00019948743448301885,
+      "low": -0.0029194081533218293,
+      "high": 0.0027269617898573665,
+      "days": 17
+    },
+    "ev_trees - nearest_free_now": {
+      "difference": -0.0456702781617141,
+      "low": -0.050839519778484096,
+      "high": -0.040815811026133464,
+      "days": 17
+    },
+    "ev_trees - ev_v3": {
+      "difference": -0.005251962474841605,
+      "low": -0.006992855278488985,
+      "high": -0.0035804827312767647,
+      "days": 17
+    },
+    "ev_trees - highest_chance": {
+      "difference": -1.765334519661868,
+      "low": -1.7936016847584757,
+      "high": -1.7366744306525541,
+      "days": 17
+    },
+    "ev_trees - fastest_if_open": {
+      "difference": -0.0043625200981386196,
+      "low": -0.007067278134268599,
+      "high": -0.0015467713698977556,
+      "days": 17
+    },
+    "nearest_free_now - nearest": {
+      "difference": 0.045470790727231085,
+      "low": 0.038724308250293826,
+      "high": 0.05268879507566402,
+      "days": 17
+    }
+  },
+  "best_of_these_in_hindsight": 11.53185483322793
+}

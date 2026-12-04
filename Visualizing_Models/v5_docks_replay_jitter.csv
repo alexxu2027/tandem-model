@@ -1,0 +1,7 @@
+strategy,minutes,first_choice_full,picked_nearest,tight_minutes,tight_first_choice_full
+"Expected time, trees' %",13.4913,0.0542,0.7205,14.568,0.2236
+"Expected time, v3's %",13.4933,0.0533,0.7179,14.576,0.2201
+Always the nearest dock,13.7144,0.0744,1.0,15.0476,0.3434
+Nearest dock with a free space now,13.6827,0.0413,0.936,14.8928,0.1815
+"Highest % (trees), ignoring time",14.4434,0.0233,0.4471,15.6231,0.1047
+Fastest if open (extra check),13.5415,0.0743,0.7641,14.7973,0.3099

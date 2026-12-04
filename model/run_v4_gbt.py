@@ -57,7 +57,8 @@ def rows(P):
     return R
 
 
-def run_split(P, area, store, R, s, seed, not_valid):
+def fit_split_models(P, area, store, R, s, seed, not_valid):
+    """v3's formulas, the habits and the trees, fitted on a split's training days."""
     dts = P["day_type"]
     H = v3.habits(store, s["train"], dts, area, N_AREAS)
     C = v3.train_totals(store, s["train"], dts, "all")
@@ -67,10 +68,23 @@ def run_split(P, area, store, R, s, seed, not_valid):
     t = time.time()
     model, info = v4_gbt.fit(R, H, s["train"], seed=seed, not_valid=not_valid)
     info["fit_seconds"] = round(time.time() - t)
+    return params, H, model, info
+
+
+def split_predictions(P, area, store, R, s, seed, not_valid):
+    """Fit v3 and the trees on a split's training days; unrounded predictions for its test rows."""
+    params, H, model, info = fit_split_models(P, area, store, R, s, seed, not_valid)
     test = np.flatnonzero(s["test"][R["day"]])
-    y, n = R["y"][test].astype("float64"), R["n"][test].astype("float64")
     pv3 = v4_gbt.v3_predict(params["group"], area, R, H, test)
     pg = v4_gbt.predict(model, R, H, test).astype("float64")
+    imp = dict(zip(v4_gbt.FEATURES, model.feature_importance("gain").tolist()))
+    info.update({"test_rows": int(len(test)), "importance_gain": imp})
+    return test, pv3, pg, info
+
+
+def run_split(P, area, store, R, s, seed, not_valid):
+    test, pv3, pg, info = split_predictions(P, area, store, R, s, seed, not_valid)
+    y, n = R["y"][test].astype("float64"), R["n"][test].astype("float64")
     preds = {"v3": pv3, "v3_rounded": v3.round_toward_now(pv3, n), "gbt": pg,
              "gbt_rounded": v3.round_toward_now(pg, n), "no_change": n}
     D = len(P["days"])
@@ -81,8 +95,6 @@ def run_split(P, area, store, R, s, seed, not_valid):
         sums = v3.metric_sums(y, preds[m])
         for k in range(len(v3.METRICS)):
             acc[mi, ..., k] = np.bincount(key, sums[k], minlength=D * len(HORIZONS) * 2).reshape(D, -1, 2)
-    imp = dict(zip(v4_gbt.FEATURES, model.feature_importance("gain").tolist()))
-    info.update({"test_rows": int(len(test)), "importance_gain": imp})
     return acc, info
 
 

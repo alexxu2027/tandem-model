@@ -35,6 +35,8 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | D14a | Round predictions toward docks now (v3) | ✅ Decided (2026-12-03) |
 | v3 | Fit and score v3 on all data | ✅ Done (2026-12-03), results below |
 | v4 | Gradient boosted trees vs v3 | ✅ Done (2026-12-03): trees win on error, tie on minutes lost; both go into v5 |
+| v5 dock | How the app picks the drop-off dock | ✅ Decided (2026-12-03): expected time with the trees' % |
+| v5 app | Trees + % table in Tandem-App | ✅ Built (2026-12-03), not committed or deployed |
 | D14–D16 | Scoring, which version to ship, how the app decides | ⏳ Later tasks |
 
 ---
@@ -624,9 +626,160 @@ v5 turns v3's count into a **% chance of an open dock and a range**, then uses t
 | 18 | Scores | **C: Brier, calibration chart, range coverage and width, minutes lost, tight docks separately** |
 | 19 | Test design | **A: the same 10 day splits + weekly check as v3** |
 | 20 | How the app gets the % | **A: precomputed lookup table per bucket, rebuilt at each weekly retrain** |
-| 21 | How the % is shown | **D: nearest 5% plus a word** ("85%, likely") |
+| 21 | How the % is shown | **Nearest 5%, no word** ("85%"; changed 2026-12-04, was D: plus a word) |
 | 22 | Go/reroute rule (the optimization) | **C: now, reroute below a % cutoff chosen to minimize minutes lost; later, lowest expected trip time** |
 | 23 | Minutes-lost costs | **B: keep 8 and 3, and show the chosen cutoff holds when they vary** (e.g. 5–12 and 2–5) |
+
+---
+
+## v5 results, method A (2026-12-03)
+
+**Choices for this run (2026-12-03):** error pools and scoring on v3's 10% sample for both count models
+(35.7M out-of-sample errors per model); busyness tiers = thirds of stations by average docks changing per
+hour on each split's training days; method A first, method C after the trip files are downloaded;
+logistic rival = v2's logistic (per situation: count, minutes, count x minutes, capacity) fed each count.
+"Open" = the simulated count rounds to at least 1 (prediction + error >= 0.5). Every row got its full
+bucket (no merging needed). Code: `model/v5_sim.py`, `model/run_v5.py`, tests in `tests/test_v5_sim.py`;
+results in `model/output/v5_summary.json`, `Visualizing_Models/v5_day_splits.csv` and `v5_calibration.csv`.
+
+| 10 day splits, normal days | Brier (lower = better) | Minutes lost | Tight docks: Brier | Tight: minutes lost |
+|---|---|---|---|---|
+| **Simulation on trees** | **0.0281** | 0.2098 | **0.1040** | 0.766 |
+| Simulation on v3 | 0.0284 | 0.2094 | 0.1051 | 0.763 |
+| Recalibrated logistic on v3 | 0.0303 | 0.2058 | 0.1122 | 0.750 |
+| Logistic on v3 | 0.0317 | 0.2060 | 0.1180 | 0.750 |
+| **Free now = 100%, full now = 0%** | 0.0375 | **0.2057** | 0.1409 | **0.748** |
+| Today's rule (v3 count >= 3) | 0.1206 | 0.3840 | 0.4739 | 1.463 |
+
+- **Best % chance: the simulation on the trees.** It beats the simulation on v3 on Brier in 10 of 10 splits
+  (−0.00033, 95% range −0.00050 to −0.00018) and both logistic rivals. It is also the best calibrated: every
+  10-point band is within 2 points of what happened. The simulation on v3 is a little too cautious from 30
+  to 60% (says 36%, 42% were open), so isotonic recalibration (factor 16) would only matter for v3.
+- **80% range:** covers 80.1% (v3) / 80.1% (trees) of answers, about 2.8 docks wide on average.
+- **Minutes lost: the big gain is from changing the rule, not from the simulation.** Going when the chance is
+  at least about 73% (the cutoff chosen on other weeks: 0.72–0.74 every week, matching 8 / (8 + 3) = 0.727)
+  cuts minutes lost from 0.384 to 0.209, −0.175 (95% range −0.179 to −0.170). But **"go if any dock is free
+  now" does as well (0.206)**, and in the weekly check it is best (0.176 vs 0.186). Today's rule (reroute
+  when fewer than 3 are predicted) sends riders away from docks that would have had room.
+- **Why:** 92% of rows have a chance above 90%, and over most trips a dock that has room now still has
+  room on arrival. The % is most useful as information shown to the rider; for the go/reroute call it
+  doesn't yet beat the simple rule.
+- **The cutoff moves with the costs** (factor 23): 0.43 to 0.88 across full-dock costs of 5–12 and detour
+  costs of 2–5 minutes, so the costs need defending.
+- Thanksgiving Thu/Fri: free-now has the best Brier (0.014), then the simulation on trees (0.016).
+**By trip length (2026-12-03):** minutes lost per trip, cutoffs chosen on the other weeks for each trip
+length (`model/output/v5_by_trip_length.json`, `Visualizing_Models/v5_minutes_lost_by_trip_length.csv`):
+
+| Minutes until arrival | 5 | 10 | 20 | 30 | 45 | 60 |
+|---|---|---|---|---|---|---|
+| Free now = 100%, full now = 0% | **0.079** | 0.121 | 0.175 | 0.210 | **0.252** | **0.283** |
+| Simulation on trees | 0.081 | **0.120** | 0.175 | 0.216 | 0.259 | 0.289 |
+| Simulation on v3 | 0.083 | 0.123 | 0.176 | 0.214 | 0.256 | 0.288 |
+| Recalibrated logistic on v3 | 0.080 | 0.121 | 0.174 | **0.209** | 0.253 | 0.286 |
+| Today's rule (v3 count >= 3) | 0.350 | 0.359 | 0.372 | 0.384 | 0.398 | 0.408 |
+
+- **"Free now" ties or wins at every trip length, long trips included.** The simulation is only ahead at
+  10–15 minutes, by about 0.001. Picking the better rule per trip length (simulation on trees or free
+  now, chosen on the other weeks) gives 0.2058, the same as free now alone (0.2057).
+- A separate cutoff per trip length doesn't help either: the best cutoffs are 0.70–0.75 at every length.
+- So under the 8 / 3 minute costs, the % chance **does not improve the go/reroute call** over "go if any
+  dock is free now". Its value is the information shown to the rider, and later (factor 22's second step)
+  comparing nearby docks by expected trip time.
+
+- Not done yet: recency weighting (factor 7, variant B), method C, and the lookup table for the app.
+
+---
+
+## v5 step 2: choosing the drop-off dock by expected time (first replay, 2026-12-03)
+
+**The user's idea:** compare docks by expected trip time, so a dock 1 minute further that's surely open can beat
+a closer one that may be full: expected time = ride + walk + (1 − chance open) × extra time if full.
+**Choices (user):** extra time if full = ride on to the best other candidate + change in walking + that dock's
+own risk × 3 minutes; candidates = the 3 docks nearest the destination; travel times from Tandem-App's formula
+(straight line × 1.3, bike 230 m/min, walk 80 m/min) checked against Google; riders from Citi Bike's October
+trips; rivals: always the nearest dock, the nearest with a free space now, the highest %.
+Code: `model/v5_docks.py`, `model/run_v5_docks.py`, tests `tests/test_v5_docks.py`; results
+`model/output/v5_docks_summary.json`, `v5_google_check.json`, `Visualizing_Models/v5_docks_replay.csv`.
+
+**Replay:** 171,489 real trips (Oct 14–31, random 200,000, those with every dock's data), destination = the
+trip's end dock, out-of-sample chances (models from a day split holding the day out, pool without its week).
+
+| Strategy | Minutes per trip | First choice full | Picks the nearest |
+|---|---|---|---|
+| Expected time, trees' % | 11.599 | 4.1% | 96.8% |
+| Always the nearest dock | 11.599 | 4.1% | 100% |
+| Expected time, v3's % | 11.604 | 4.1% | 96.4% |
+| Nearest with a free space now | 11.645 | 3.1% | 96.1% |
+| Highest % (trees), ignoring time | 13.364 | 2.1% | 46.6% |
+
+- Expected time **ties "always the nearest"** (−0.0002 min, 95% range −0.003 to +0.003). Even picking the best
+  strategy for each trip in hindsight only reaches 11.53, so there is at most 0.07 min per trip to win.
+- Why: only 4% of first choices are full, and a full dock's backup is usually a 1–2 minute ride away, while
+  the 2nd and 3rd nearest docks are a 3–4 minute walk from the destination. Skipping the nearest dock rarely pays.
+- "Free now" and "highest %" are worse: they send riders to further docks that didn't need avoiding.
+- **Google check (3,000 lookups, inside the free monthly allowance):** Google's times are 8% (bike) and 9% (walk)
+  longer than the formula at the median; walks are within 1 minute 87% of the time, rides only 33% (mean gap
+  2.3 min). Rerunning with times scaled by Google's medians gives the same result (expected time − nearest
+  = +0.001, 95% range −0.002 to +0.005).
+- **Flaw:** the destination is where each rider actually docked, so the nearest candidate is a dock that
+  really had room for that rider. That favours "always the nearest". Needs a rerun with destinations not tied
+  to where riders docked.
+
+**Rerun with random destinations (2026-12-03):** each destination is a random point within 400 m of the
+trip's end dock (uniform over the disc); candidates = the 3 docks nearest that point. 169,839 trips
+(`model/output/v5_docks_summary_jitter.json`, `Visualizing_Models/v5_docks_replay_jitter.csv`).
+
+| Strategy | Minutes per trip | First choice full | Tight docks*: minutes | Tight: first choice full |
+|---|---|---|---|---|
+| **Expected time, trees' %** | **13.491** | 5.4% | **14.568** | 22.4% |
+| Expected time, v3's % | 13.493 | 5.3% | 14.576 | 22.0% |
+| Fastest if open (ride + walk, no %) | 13.542 | 7.4% | 14.797 | 31.0% |
+| Nearest dock with a free space now | 13.683 | 4.1% | 14.893 | 18.2% |
+| Always the nearest dock | 13.714 | 7.4% | 15.048 | 34.3% |
+| Highest % (trees), ignoring time | 14.443 | 2.3% | 15.623 | 10.5% |
+
+\*Tight: 3 or fewer free docks at the dock nearest the destination when the rider leaves (20% of trips).
+
+- **Expected time with the trees' % wins**, 95% ranges from bootstrapping the 17 days: −0.223 min vs always the
+  nearest (−0.227 to −0.219), −0.191 vs the nearest free now, **−0.050 vs fastest if open (−0.053 to −0.047)**,
+  −0.002 vs the same with v3's % (−0.003 to −0.001).
+- Most of the gain over "nearest" (0.17 of 0.22 min) comes from weighing ride + walk time together. **The %
+  adds 0.05 min (3 seconds) per trip on top**, and 0.23 min on tight trips, where first-choice-full drops from
+  31% to 22%. Picking the best strategy per trip in hindsight reaches 13.43, so expected time gets about half
+  of what was left over fastest-if-open.
+- The first replay's tie came from its bias: the end dock was always where the rider found room.
+
+**Decision (user, 2026-12-03): adopt expected time with the trees' % as v5's dock chooser.** ✅
+- Why: best on every measure (average, tight trips, first-choice-full), and the trees also lead on Brier and
+  calibration, so the trees are the count model that ships.
+- Accepted costs: the % adds only ~3 seconds on an average trip (most of the gain is weighing ride + walk), and
+  the app needs LightGBM, the % lookup and travel times for 3 candidate docks per ride.
+- Fallbacks if shipping the trees proves hard: the same formula with v3's % (−0.002 min behind), or
+  fastest-if-open (no model, ~3/4 of the gain).
+
+## v5 step 3: the app (2026-12-03)
+
+**Choices (user):** the app runs LightGBM itself; the shipped trees are fitted on all 49 days with a fixed
+143 trees (the median the 10 day splits stopped at); the table holds the % per bucket at predicted counts
+0 to 20 in steps of 0.05, plus the 10th/90th error for the 80% range; expected time picks the end dock
+and drives mid-ride reroutes.
+
+- Export: `model/export_v5_app.py` writes `trees.txt`, `tables.npz` (station habit, busyness tier,
+  % table, ranges), `meta.json`, `check.json` to `model/output/app_v5/`, copied to
+  `Tandem-App/app/model_v5/` (2.8 MB). The table comes from every day split's out-of-sample errors
+  (35.7M, Thanksgiving Thu/Fri out); all 2,520 cells had 1,000+ errors, so none were merged.
+- App: `app/model_v5.py` (inputs from the live feed, trees, lookup, blend between trip lengths) and
+  `app/planner.py` (expected time over the 3 docks nearest the destination). A parity test checks 300
+  exported rows give the same prediction and % in the app. Live smoke test: 2,476 of 2,477 reporting
+  stations are in the export.
+- **% shown as the number only (user, 2026-12-04):** "85% chance of room", to the nearest 5%, no word
+  (changes factor 21, which was "nearest 5% plus a word").
+- Kept as built: warn the rider when every candidate is under 50%; 2 start docks
+  shortlisted for Google (~11 elements a trip, was ~15); reroute when another dock saves 0.5+ minutes,
+  or saves anything while the rider's dock is under 50% (the margin alone kept riders heading to a 0%
+  dock when a sure one was next door); stations newer than the export get no habit and the middle tier.
+- Not done: the Docker image wasn't built locally (no Docker here); `/api/check` still uses model v1;
+  rebuilding at each weekly retrain (factor 20) is a manual rerun of the export for now.
 
 ---
 

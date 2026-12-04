@@ -96,6 +96,17 @@ def fit(R: dict, H: np.ndarray, train_days: np.ndarray, seed: int = SEED, max_ro
                    "valid_rows": int(val_m.sum()), "valid_days": int(val_days.sum())}
 
 
+def fit_fixed(R: dict, H: np.ndarray, train_days: np.ndarray, rounds: int, seed: int = SEED):
+    """The shipped trees (user, 2026-12-03): every training day, a fixed number of trees (the median
+    the 10 day splits stopped at), no days held out for early stopping."""
+    import lightgbm as lgb
+
+    m = train_rows(R, train_days)
+    ds = lgb.Dataset(matrix(R, H, m), (R["y"] - R["n"])[m], feature_name=FEATURES,
+                     categorical_feature=["day_type"], free_raw_data=True)
+    return lgb.train({**PARAMS, "seed": seed}, ds, num_boost_round=rounds)
+
+
 def predict(model, R: dict, H: np.ndarray, m) -> np.ndarray:
     change = model.predict(matrix(R, H, m), num_iteration=model.best_iteration or None)
     return np.clip(R["n"][m] + change, 0, R["cap"][m])

@@ -1,0 +1,15 @@
+{
+  "bike": {
+    "pairs": 1488,
+    "median_google_over_formula": 1.083877031304116,
+    "mean_abs_diff_min": 2.301048736100271,
+    "within_1_min": 0.3346774193548387
+  },
+  "walk": {
+    "pairs": 997,
+    "median_google_over_formula": 1.0923893169577852,
+    "mean_abs_diff_min": 0.5643307729080129,
+    "within_1_min": 0.8686058174523571
+  },
+  "elements_used": 3000
+}

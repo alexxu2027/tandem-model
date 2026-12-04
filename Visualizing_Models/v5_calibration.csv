@@ -1,0 +1,91 @@
+method,band,rows,mean_chance,share_open
+Simulation on v3,0-10%,1150099,0.0498,0.0512
+Simulation on v3,10-20%,822209,0.1469,0.1476
+Simulation on v3,20-30%,378998,0.2456,0.2641
+Simulation on v3,30-40%,317737,0.3556,0.422
+Simulation on v3,40-50%,295908,0.4435,0.517
+Simulation on v3,50-60%,177085,0.5546,0.6175
+Simulation on v3,60-70%,372341,0.6541,0.6664
+Simulation on v3,70-80%,618983,0.7539,0.748
+Simulation on v3,80-90%,1173888,0.8537,0.8374
+Simulation on v3,90-100%,30370696,0.9947,0.992
+Simulation on trees,0-10%,1167813,0.0497,0.05
+Simulation on trees,10-20%,791481,0.1453,0.1415
+Simulation on trees,20-30%,305651,0.2438,0.2459
+Simulation on trees,30-40%,246869,0.3499,0.3605
+Simulation on trees,40-50%,214405,0.4483,0.4425
+Simulation on trees,50-60%,305849,0.5554,0.57
+Simulation on trees,60-70%,480941,0.6498,0.6693
+Simulation on trees,70-80%,652211,0.7543,0.7519
+Simulation on trees,80-90%,1156130,0.8528,0.8367
+Simulation on trees,90-100%,30356592,0.9948,0.9921
+Logistic on v3,0-10%,459237,0.0633,0.0498
+Logistic on v3,10-20%,501340,0.1487,0.1095
+Logistic on v3,20-30%,631992,0.2506,0.1858
+Logistic on v3,30-40%,716145,0.3489,0.2461
+Logistic on v3,40-50%,591406,0.4477,0.3317
+Logistic on v3,50-60%,476757,0.5488,0.5163
+Logistic on v3,60-70%,982954,0.6572,0.7985
+Logistic on v3,70-80%,814588,0.7465,0.8396
+Logistic on v3,80-90%,1142249,0.8561,0.9048
+Logistic on v3,90-100%,29361274,0.9955,0.9939
+Logistic on trees,0-10%,495527,0.0599,0.044
+Logistic on trees,10-20%,529600,0.1498,0.0904
+Logistic on trees,20-30%,586120,0.251,0.1395
+Logistic on trees,30-40%,603773,0.3487,0.2204
+Logistic on trees,40-50%,549068,0.4489,0.3304
+Logistic on trees,50-60%,594294,0.5548,0.5916
+Logistic on trees,60-70%,1124343,0.648,0.7928
+Logistic on trees,70-80%,782244,0.749,0.8337
+Logistic on trees,80-90%,1057793,0.8548,0.899
+Logistic on trees,90-100%,29355176,0.9961,0.9943
+Recalibrated logistic on v3,0-10%,666311,0.0591,0.0623
+Recalibrated logistic on v3,10-20%,696719,0.1522,0.1543
+Recalibrated logistic on v3,20-30%,1046919,0.2462,0.2419
+Recalibrated logistic on v3,30-40%,533233,0.3484,0.3428
+Recalibrated logistic on v3,40-50%,204391,0.4428,0.4434
+Recalibrated logistic on v3,50-60%,105066,0.5482,0.5502
+Recalibrated logistic on v3,60-70%,177337,0.6609,0.6632
+Recalibrated logistic on v3,70-80%,329364,0.7589,0.7565
+Recalibrated logistic on v3,80-90%,1847427,0.8478,0.8469
+Recalibrated logistic on v3,90-100%,30071176,0.9924,0.9921
+Recalibrated logistic on trees,0-10%,867951,0.0589,0.0616
+Recalibrated logistic on trees,10-20%,914425,0.1441,0.1425
+Recalibrated logistic on trees,20-30%,577148,0.2489,0.2483
+Recalibrated logistic on trees,30-40%,387712,0.3458,0.3444
+Recalibrated logistic on trees,40-50%,154529,0.4495,0.4438
+Recalibrated logistic on trees,50-60%,151649,0.5552,0.5585
+Recalibrated logistic on trees,60-70%,243979,0.6603,0.6553
+Recalibrated logistic on trees,70-80%,699755,0.7635,0.7661
+Recalibrated logistic on trees,80-90%,1731843,0.8453,0.8431
+Recalibrated logistic on trees,90-100%,29948952,0.993,0.9927
+Today's rule on v3 (count >= 3),0-10%,7166891,0.0,0.5785
+Today's rule on v3 (count >= 3),10-20%,0,,
+Today's rule on v3 (count >= 3),20-30%,0,,
+Today's rule on v3 (count >= 3),30-40%,0,,
+Today's rule on v3 (count >= 3),40-50%,0,,
+Today's rule on v3 (count >= 3),50-60%,0,,
+Today's rule on v3 (count >= 3),60-70%,0,,
+Today's rule on v3 (count >= 3),70-80%,0,,
+Today's rule on v3 (count >= 3),80-90%,0,,
+Today's rule on v3 (count >= 3),90-100%,28511048,1.0,0.9945
+Count rule on trees (count >= 3),0-10%,7185318,0.0,0.5791
+Count rule on trees (count >= 3),10-20%,0,,
+Count rule on trees (count >= 3),20-30%,0,,
+Count rule on trees (count >= 3),30-40%,0,,
+Count rule on trees (count >= 3),40-50%,0,,
+Count rule on trees (count >= 3),50-60%,0,,
+Count rule on trees (count >= 3),60-70%,0,,
+Count rule on trees (count >= 3),70-80%,0,,
+Count rule on trees (count >= 3),80-90%,0,,
+Count rule on trees (count >= 3),90-100%,28492628,1.0,0.9946
+"Free now = 100%, full now = 0%",0-10%,3184486,0.0,0.2109
+"Free now = 100%, full now = 0%",10-20%,0,,
+"Free now = 100%, full now = 0%",20-30%,0,,
+"Free now = 100%, full now = 0%",30-40%,0,,
+"Free now = 100%, full now = 0%",40-50%,0,,
+"Free now = 100%, full now = 0%",50-60%,0,,
+"Free now = 100%, full now = 0%",60-70%,0,,
+"Free now = 100%, full now = 0%",70-80%,0,,
+"Free now = 100%, full now = 0%",80-90%,0,,
+"Free now = 100%, full now = 0%",90-100%,32493452,1.0,0.9795

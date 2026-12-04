@@ -67,7 +67,7 @@ def dense_panel(panel: pd.DataFrame, stations: pd.DataFrame) -> dict:
     local_date = local.tz_localize(None).normalize()
     days = pd.DatetimeIndex(np.unique(local_date))
     return {
-        "ids": ids, "capacity": caps.reindex(ids).to_numpy("float64"), "docks": docks, "ret": ret,
+        "ids": ids, "capacity": caps.reindex(ids).to_numpy("float64"), "docks": docks, "ret": ret, "t0": t0,
         "day": np.searchsorted(days, local_date).astype("int32"), "days": days,
         "day_type": day_type(days.day_of_week.to_numpy()),
         "week": ((days - days[0]).days // 7).to_numpy().astype("int16"),
