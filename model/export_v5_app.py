@@ -41,6 +41,7 @@ REPO = Path(__file__).resolve().parents[1]
 OUT = REPO / "model" / "output" / "app_v5"
 FITS = REPO / "model" / "cache" / "v4" / "fits.json"
 CHECK_ROWS = 300
+APP_FILES = ("trees.txt", "tables.npz", "meta.json", "check.json")
 
 
 def shipped_rounds() -> int:
@@ -63,25 +64,28 @@ def app_chance(table, low_high, sit, hi, bnd, tier, pred):
     return float(p), float(lo), float(hi_)
 
 
-def main(to: Path | None):
+def build(P, area, store, R, splits, out: Path, rounds: int | None = None) -> dict:
+    """Fit the shipped trees, build the table, write the app's files to `out`.
+
+    Returns what the weekly retrain reuses: the trees' error pool, split predictions and tiers.
+    """
     t = time.time()
-    P, area = load()
-    store = build_store(P)
-    R = rows(P)
-    splits = v3.day_splits(P["week"], P["day_type"]) + v3.weekly_rounds(P["week"])
     holiday = np.isin(P["days"], THANKSGIVING)
     every = np.ones(len(P["days"]), dtype=bool)
-    print(f"loaded ({time.time() - t:.0f}s)", flush=True)
 
-    # 1. the shipped trees and habits, from every day
-    rounds = shipped_rounds()
+    # 1. the day splits' predictions (their errors fill the table; their tree counts set the final fit)
+    preds = predictions(P, area, store, R, splits)
+    if rounds is None:
+        split_rounds = [int(p["rounds"]) for p, s in zip(preds, splits) if s["kind"] == "days" and "rounds" in p]
+        rounds = int(np.median(split_rounds)) if split_rounds else shipped_rounds()
+
+    # 2. the shipped trees and habits, from every day
     H = v3.habits(store, every, P["day_type"], area, N_AREAS)
     model = v4_gbt.fit_fixed(R, H, every, rounds)
     print(f"trees: {rounds} on all {len(P['days'])} days ({time.time() - t:.0f}s)", flush=True)
 
-    # 2. busyness from every day; the table from the day splits' out-of-sample errors
+    # 3. busyness from every day; the table from the day splits' out-of-sample errors
     tier = v5_sim.tiers(v5_sim.activity(P, every))
-    preds = predictions(P, area, store, R, splits)
     split_tiers = [v5_sim.tiers(v5_sim.activity(P, s["train"])) for s in splits]
     pools = build_pools(P, R, splits, preds, split_tiers, holiday)
     pt = pools["trees"]
@@ -97,10 +101,10 @@ def main(to: Path | None):
     low_high = low_high.reshape(shape + (2,))
     print(f"table: {len(bucket)} cells, merged {merged} ({time.time() - t:.0f}s)", flush=True)
 
-    # 3. write
-    OUT.mkdir(parents=True, exist_ok=True)
-    model.save_model(str(OUT / "trees.txt"))
-    np.savez_compressed(OUT / "tables.npz", station_id=P["ids"].astype("U"), habit=H.astype("float32"),
+    # 4. write
+    out.mkdir(parents=True, exist_ok=True)
+    model.save_model(str(out / "trees.txt"))
+    np.savez_compressed(out / "tables.npz", station_id=P["ids"].astype("U"), habit=H.astype("float32"),
                         tier=tier.astype("int8"), chance=chance_u16, low_high=low_high)
     meta = {
         "built": date.today().isoformat(),
@@ -113,9 +117,9 @@ def main(to: Path | None):
         "cells_by_merge_level": {"full": merged[0], "busyness_dropped": merged[1], "band_dropped": merged[2]},
         "stations": int(len(P["ids"])),
     }
-    (OUT / "meta.json").write_text(json.dumps(meta, indent=1))
+    (out / "meta.json").write_text(json.dumps(meta, indent=1))
 
-    # 4. parity rows: the app must give the same prediction and % for these inputs
+    # 5. parity rows: the app must give the same prediction and % for these inputs
     rng = np.random.default_rng(3)
     pick = rng.choice(len(R["y"]), CHECK_ROWS, replace=False)
     pred = v4_gbt.predict(model, R, H, pick)
@@ -131,14 +135,28 @@ def main(to: Path | None):
             "h": int(R["h"][k]), "hour_dec": float(R["hour_dec"][k]), "day_type": int(R["day_type"][k]),
             "situation": int(R["sit"][k]), "habit": float(hab[j]),
             "pred": float(pred[j]), "chance": p, "err_low": lo, "err_high": up})
-    (OUT / "check.json").write_text(json.dumps(checks))
-    print(f"wrote {OUT} ({time.time() - t:.0f}s)", flush=True)
+    (out / "check.json").write_text(json.dumps(checks))
+    print(f"wrote {out} ({time.time() - t:.0f}s)", flush=True)
+    return {"meta": meta, "pool": pool, "pools": pools, "preds": preds, "split_tiers": split_tiers}
 
+
+def copy_to(out: Path, to: Path) -> None:
+    to.mkdir(parents=True, exist_ok=True)
+    for f in APP_FILES:
+        shutil.copy2(out / f, to / f)
+    print(f"copied to {to}")
+
+
+def main(to: Path | None):
+    t = time.time()
+    P, area = load()
+    store = build_store(P)
+    R = rows(P)
+    splits = v3.day_splits(P["week"], P["day_type"]) + v3.weekly_rounds(P["week"])
+    print(f"loaded ({time.time() - t:.0f}s)", flush=True)
+    build(P, area, store, R, splits, OUT, rounds=shipped_rounds())
     if to is not None:
-        to.mkdir(parents=True, exist_ok=True)
-        for f in ("trees.txt", "tables.npz", "meta.json", "check.json"):
-            shutil.copy2(OUT / f, to / f)
-        print(f"copied to {to}")
+        copy_to(OUT, to)
 
 
 if __name__ == "__main__":

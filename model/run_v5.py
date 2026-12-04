@@ -54,7 +54,8 @@ def predictions(P, area, store, R, splits):
         if not path.exists():
             t = time.time()
             test, pv3, pg, info = split_predictions(P, area, store, R, s, seed=i, not_valid=holiday_week)
-            np.savez(path, test=test.astype("int64"), v3=pv3.astype("float32"), trees=pg.astype("float32"))
+            np.savez(path, test=test.astype("int64"), v3=pv3.astype("float32"), trees=pg.astype("float32"),
+                     rounds=np.int64(info["rounds"]))
             print(f"  predictions {s['name']}: {info['rounds']} trees ({time.time() - t:.0f}s)", flush=True)
         z = np.load(path)
         out.append({k: z[k] for k in z.files})

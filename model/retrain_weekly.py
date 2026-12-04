@@ -1,0 +1,186 @@
+"""R1, the weekly retrain: rebuild v5 on every recorded day, check it, and write the app's files.
+
+    .venv/bin/python model/retrain_weekly.py --data ../tandem-data --work /tmp/retrain --out /tmp/retrain/app_v5
+
+Choices (user, 2026-12-04):
+  runs      GitHub Actions in tandem-model, weekly (.github/workflows/weekly-retrain.yml)
+  ships     a pull request on Tandem-App that the user merges; merging deploys on Railway
+  rebuild   everything: the 10 day splits (whose errors fill the % table), the trees on all days, the table
+  check     ship only if the app's tests and parity check pass AND the newest week, trained on the weeks
+            before it, scores within TOLERANCE of the usual: docks error, Brier and minutes lost each at most
+            (1 + TOLERANCE) x the median of the earlier weekly rounds
+
+Data: every recorded day before `--until` (default: today's New York midnight, so only whole days count).
+Weeks start on the first recorded day (a Wednesday), so a Wednesday-morning run ends on a whole week.
+Thanksgiving Thu/Fri stay out of the scores and the error pool, as in v5.
+
+Writes to --out: trees.txt, tables.npz, meta.json, check.json (the app's files) and report.json, report.md.
+Exit code 0 when the check passes, CHECK_FAILED (3) when it doesn't (the files are still written, for a
+look); any other non-zero code means the run itself broke.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from model import export_v5_app, run_v3, run_v4_gbt, run_v5, v3, v4_gbt, v5_sim  # noqa: E402
+from model.run_v3 import THANKSGIVING  # noqa: E402
+from model.v2_data import load_panel, load_stations  # noqa: E402
+from model.v2_rows import HORIZONS  # noqa: E402
+from model.v2_situation import N_AREAS, NEW_YORK, assign_areas, fit_areas  # noqa: E402
+
+TOLERANCE = 0.15
+CHECK_FAILED = 3
+BASELINE_WEEKS = 6          # at most this many earlier weekly rounds make "the usual" (bounds the run time)
+GO_AT = 8 / 11              # minutes-lost cutoff: go when the % is at least 8 / (8 + 3)
+METRICS = ["docks_error", "brier", "minutes_lost"]
+
+
+def new_york_midnight(day: pd.Timestamp | None = None) -> pd.Timestamp:
+    day = pd.Timestamp.now(tz=NEW_YORK) if day is None else pd.Timestamp(day, tz=NEW_YORK)
+    return day.normalize().tz_convert("UTC")
+
+
+def whole_days(panel: pd.DataFrame, until: pd.Timestamp) -> pd.DataFrame:
+    """Only snapshots before `until` (a UTC time), so a half-recorded last day is left out."""
+    return panel[panel["slot"] < until].reset_index(drop=True)
+
+
+def point_caches(work: Path) -> None:
+    """Send every cache the pipeline writes to `work` (a fresh folder each week on GitHub Actions)."""
+    run_v3.CACHE = work / "v3"
+    run_v4_gbt.CACHE = work / "v4"
+    run_v5.CACHE = work / "v5"
+
+
+def areas(stations: pd.DataFrame, ids: np.ndarray) -> np.ndarray:
+    st = stations[stations["capacity"] > 0].copy()
+    st["area"] = assign_areas(st["lat"], st["lon"], fit_areas(st, k=N_AREAS))
+    area_of = dict(zip(st["station_id"].astype(str), st["area"].astype(int)))
+    return np.array([area_of.get(s, -1) for s in ids])
+
+
+# ---------------------------------------------------------------- the check
+def week_scores(P, area, store, R, pool, pool_levels, rounds_cap: int | None = None) -> list[dict]:
+    """Each weekly round (train on earlier weeks, test the next): docks error of the rounded trees,
+    and Brier and minutes lost of the % (pool errors from the weeks before the tested one only)."""
+    holiday = np.isin(P["days"], THANKSGIVING)
+    holiday_week = np.isin(P["week"], P["week"][holiday])
+    rounds = v3.weekly_rounds(P["week"])
+    if rounds_cap is not None:
+        rounds = rounds[-(rounds_cap + 1):]
+    out = []
+    for s in rounds:
+        t = time.time()
+        _, H, model, _ = run_v4_gbt.fit_split_models(P, area, store, R, s, seed=100 + s["week"],
+                                                      not_valid=holiday_week)
+        idx = np.flatnonzero(s["test"][R["day"]] & ~holiday[R["day"]])
+        pred = v4_gbt.predict(model, R, H, idx).astype("float64")
+        n, y = R["n"][idx].astype("float64"), R["y"][idx].astype("float64")
+        tier = v5_sim.tiers(v5_sim.activity(P, s["train"]))
+        lv = run_v5.row_levels(R, idx, tier)
+        allowed = np.zeros((len(idx), pool.W), dtype=bool)
+        allowed[:, :s["week"]] = True
+        chance, _ = pool.chance(v5_sim.choose(pool_levels, lv), pred, allowed)
+        opened = (y >= v5_sim.OPEN_AT).astype("float64")
+        ok = ~np.isnan(chance)
+        out.append({
+            "week": int(s["week"]),
+            "first_day": str(P["days"][P["week"] == s["week"]][0].date()),
+            "rows": int(len(idx)),
+            "docks_error": float(np.mean(np.abs(v3.round_toward_now(pred, n) - y))),
+            "brier": float(np.mean((chance[ok] - opened[ok]) ** 2)),
+            "minutes_lost": float(np.mean(v5_sim.minutes_lost(chance[ok] >= GO_AT, y[ok]))),
+            "holiday_week": bool(holiday_week[P["week"] == s["week"]].any()),
+        })
+        print(f"  check {s['name']}: {out[-1]} ({time.time() - t:.0f}s)", flush=True)
+    return out
+
+
+def check(scores: list[dict], tolerance: float = TOLERANCE) -> dict:
+    """Newest week vs the median of the earlier ones (holiday weeks left out of the median)."""
+    if len(scores) < 2:
+        return {"passed": True, "reason": "not enough weeks yet to compare", "limits": {}, "newest": None}
+    newest, earlier = scores[-1], [s for s in scores[:-1] if not s["holiday_week"]] or scores[:-1]
+    limits, failed = {}, []
+    for m in METRICS:
+        usual = float(np.median([s[m] for s in earlier]))
+        limits[m] = {"usual": usual, "limit": usual * (1 + tolerance), "newest": newest[m]}
+        if newest[m] > usual * (1 + tolerance):
+            failed.append(m)
+    reason = ("newest week within the usual range" if not failed
+              else "newest week worse than usual on " + ", ".join(failed))
+    return {"passed": not failed, "reason": reason, "limits": limits, "newest": newest["week"],
+            "failed": failed}
+
+
+def report_md(meta: dict, scores: list[dict], verdict: dict, minutes: float) -> str:
+    lines = [f"## Weekly retrain: data {meta['data'][0]} to {meta['data'][1]}", "",
+             f"**Check: {'passed' if verdict['passed'] else 'FAILED'}** ({verdict['reason']}).", "",
+             f"- Trees: {meta['trees']} on {meta['stations']} stations; % table from "
+             f"{meta['pool_errors']:,} out-of-sample errors",
+             f"- Run time: {minutes:.0f} min", ""]
+    if verdict["limits"]:
+        lines += ["| Newest week vs usual | Usual (median) | Limit | Newest |", "|---|---|---|---|"]
+        names = {"docks_error": "Docks error", "brier": "Brier", "minutes_lost": "Minutes lost"}
+        for m, v in verdict["limits"].items():
+            lines.append(f"| {names[m]} | {v['usual']:.4f} | {v['limit']:.4f} | {v['newest']:.4f} |")
+        lines.append("")
+    lines += ["| Week starting | Rows | Docks error | Brier | Minutes lost |", "|---|---|---|---|---|"]
+    for s in scores:
+        flag = " (holiday)" if s["holiday_week"] else ""
+        lines.append(f"| {s['first_day']}{flag} | {s['rows']:,} | {s['docks_error']:.4f} | {s['brier']:.4f} "
+                     f"| {s['minutes_lost']:.4f} |")
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- the run
+def run(panel: pd.DataFrame, stations: pd.DataFrame, work: Path, out: Path, area: np.ndarray | None = None,
+        baseline_weeks: int = BASELINE_WEEKS) -> dict:
+    t = time.time()
+    work.mkdir(parents=True, exist_ok=True)
+    point_caches(work)
+    P = v3.dense_panel(panel, stations)
+    if area is None:
+        area = areas(stations, P["ids"])
+    run_v3.PANEL = work / f"panel-{P['days'][0].date()}-{P['days'][-1].date()}.parquet"   # names the cache
+    store = run_v3.build_store(P)
+    R = run_v4_gbt.rows(P)
+    splits = v3.day_splits(P["week"], P["day_type"])
+    print(f"data: {len(P['days'])} days, {len(P['ids'])} stations, {len(R['y']):,} rows "
+          f"({time.time() - t:.0f}s)", flush=True)
+    built = export_v5_app.build(P, area, store, R, splits, out)
+    scores = week_scores(P, area, store, R, built["pool"], built["pools"]["trees"]["levels"],
+                         rounds_cap=baseline_weeks)
+    verdict = check(scores)
+    minutes = (time.time() - t) / 60
+    report = {"meta": built["meta"], "scores": scores, "check": verdict, "minutes": round(minutes, 1)}
+    (out / "report.json").write_text(json.dumps(report, indent=1))
+    (out / "report.md").write_text(report_md(built["meta"], scores, verdict, minutes))
+    print(f"check: {'passed' if verdict['passed'] else 'FAILED'} - {verdict['reason']} ({minutes:.0f} min)")
+    return report
+
+
+def main(argv=None) -> int:
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("--data", type=Path, required=True, help="tandem-data checkout")
+    a.add_argument("--work", type=Path, required=True, help="scratch folder for caches")
+    a.add_argument("--out", type=Path, required=True, help="where the app's files and the report go")
+    a.add_argument("--until", help="first New York day NOT used (YYYY-MM-DD); default today")
+    args = a.parse_args(argv)
+    until = new_york_midnight(args.until)
+    panel = whole_days(load_panel(args.data, cache_dir=args.work), until)
+    report = run(panel, load_stations(args.data), args.work, args.out)
+    return 0 if report["check"]["passed"] else CHECK_FAILED
+
+
+if __name__ == "__main__":
+    sys.exit(main())

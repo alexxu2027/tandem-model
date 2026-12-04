@@ -31,7 +31,7 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | D12 | Which inputs | ✅ Decided |
 | C1 | Inputs that never vary inside a group | ✅ Decided |
 | D13 | Fitting tool | ✅ Decided |
-| R1 | Weekly retraining after shipping | ✅ Decided (Task 9) |
+| R1 | Weekly retraining after shipping | ✅ Automated (2026-12-04): GitHub Actions, pull request on Tandem-App |
 | D14a | Round predictions toward docks now (v3) | ✅ Decided (2026-12-03) |
 | v3 | Fit and score v3 on all data | ✅ Done (2026-12-03), results below |
 | v4 | Gradient boosted trees vs v3 | ✅ Done (2026-12-03): trees win on error, tie on minutes lost; both go into v5 |
@@ -453,6 +453,23 @@ With it, v2 beats "docks now" overall. The % chance (v5) still uses the **unroun
 
 After v2 ships, it's refit every week on all recordings so far. Where the job runs and what
 happens if a week's model scores worse are decided in Task 9.
+
+**Automated (user, 2026-12-04), for v5:**
+- **Runs on** GitHub Actions in tandem-model (`.github/workflows/weekly-retrain.yml`), Wednesdays 10:00 UTC
+  (weeks start on the first recorded day, a Wednesday, so the newest week is whole), or by hand.
+  tandem-model is public, so the 16 GB runner is free. Data: a fresh copy of `alexxu2027/tandem-data`.
+- **Rebuilds everything** (`model/retrain_weekly.py`): every whole New York day so far, the 10 day splits
+  (their errors fill the % table), the trees on all days, the table, the parity rows.
+- **Check:** ship only if the model and app tests pass and the newest week (trained on the weeks before it)
+  is within 15% of the median of up to 6 earlier weekly rounds on docks error, Brier and minutes lost
+  (go at a % of 8/11 or more). Holiday weeks are left out of the median. A failed check opens no pull request;
+  the report and files stay on the run for 30 days.
+- **Ships** as a pull request on Tandem-App with the week's report; merging deploys on Railway (keeps the
+  user's approve-every-push rule). An older unmerged retrain pull request is closed when a new one opens.
+- Needs the `TANDEM_APP_TOKEN` secret: a fine-grained token for Tandem-App with Contents and Pull requests
+  read/write.
+- Known gaps: only Thanksgiving is treated as a holiday (Christmas week may fail the check, which the
+  report will show); tandem-model's own `model/output/app_v5/` is not updated by the job.
 
 ---
 

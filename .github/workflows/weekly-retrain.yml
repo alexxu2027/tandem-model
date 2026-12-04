@@ -1,0 +1,123 @@
+# R1, the weekly retrain (decided 2026-12-04): rebuild model v5 on every recorded day, check it, and open a
+# pull request on Tandem-App with the new files. Merging that pull request deploys it on Railway.
+#
+# Needs one secret in this repo: TANDEM_APP_TOKEN, a fine-grained GitHub token for maxsondcook/Tandem-App
+# with "Contents: read and write" and "Pull requests: read and write".
+name: Weekly retrain
+
+on:
+  schedule:
+    # Wednesdays 10:00 UTC (5-6 AM in New York). Weeks start on the first recorded day, a Wednesday,
+    # so by then the newest week is whole.
+    - cron: "0 10 * * 3"
+  workflow_dispatch:
+    inputs:
+      until:
+        description: "First New York day NOT used (YYYY-MM-DD). Empty = today."
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-retrain
+  cancel-in-progress: false
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - name: Check out tandem-model
+        uses: actions/checkout@v4
+
+      - name: Check out the recorded Citi Bike data
+        uses: actions/checkout@v4
+        with:
+          repository: alexxu2027/tandem-data
+          path: tandem-data
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-v2.txt
+
+      - name: Install
+        run: pip install -r requirements-v2.txt
+
+      - name: Model tests
+        run: python -m pytest -q tests
+
+      - name: Retrain and check
+        id: retrain
+        env:
+          UNTIL: ${{ inputs.until }}
+        run: |
+          set +e
+          python model/retrain_weekly.py --data tandem-data --work "$RUNNER_TEMP/work" \
+            --out "$RUNNER_TEMP/app_v5" ${UNTIL:+--until "$UNTIL"}
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then exit "$code"; fi
+
+      - name: Report
+        if: always() && steps.retrain.outputs.code != ''
+        run: cat "$RUNNER_TEMP/app_v5/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the files
+        if: always() && steps.retrain.outputs.code != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: app_v5
+          path: ${{ runner.temp }}/app_v5
+          retention-days: 30
+
+      - name: Stop if the check failed
+        if: steps.retrain.outputs.code == '3'
+        run: |
+          echo "::error::The newest week scored outside the usual range, so no pull request was opened. See the report above."
+          exit 1
+
+      - name: Check out Tandem-App
+        uses: actions/checkout@v4
+        with:
+          repository: maxsondcook/Tandem-App
+          path: app
+          token: ${{ secrets.TANDEM_APP_TOKEN }}
+
+      - name: App tests with the new files
+        working-directory: app
+        run: |
+          cp "$RUNNER_TEMP"/app_v5/{trees.txt,tables.npz,meta.json,check.json} app/model_v5/
+          pip install -r requirements.txt pytest
+          python -m pytest -q
+
+      - name: Open the pull request
+        working-directory: app
+        env:
+          GH_TOKEN: ${{ secrets.TANDEM_APP_TOKEN }}
+        run: |
+          data_to=$(python -c "import json; print(json.load(open('app/model_v5/meta.json'))['data'][1])")
+          branch="retrain/${data_to}-run${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add app/model_v5
+          if git diff --cached --quiet; then echo "Nothing changed; no pull request."; exit 0; fi
+          git commit -q -m "Weekly retrain: model v5 on data through ${data_to}" \
+            -m "Built by tandem-model's weekly-retrain workflow, run ${GITHUB_RUN_ID}."
+          git push -q origin "$branch"
+          {
+            cat "$RUNNER_TEMP/app_v5/report.md"
+            echo
+            echo "Merging deploys this model on Railway. Built by [run ${GITHUB_RUN_NUMBER}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+          } > "$RUNNER_TEMP/pr.md"
+          url=$(gh pr create --base main --head "$branch" \
+            --title "Weekly retrain: data through ${data_to}" --body-file "$RUNNER_TEMP/pr.md")
+          echo "Opened $url" >> "$GITHUB_STEP_SUMMARY"
+          # An older retrain that was never merged is out of date now: close it.
+          gh pr list --state open --json number,headRefName \
+            --jq ".[] | select(.headRefName | startswith(\"retrain/\")) | select(.headRefName != \"$branch\") | .number" |
+            while read -r n; do gh pr close "$n" --delete-branch --comment "Replaced by $url"; done
