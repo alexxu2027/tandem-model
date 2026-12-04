@@ -7,7 +7,7 @@ Choices (user, 2026-12-03):
   the app runs LightGBM itself (model file + lightgbm in the image)
   trees fitted on every day with a fixed number of trees: the median the 10 day splits stopped at
   table = % open per bucket at predicted counts 0 to 20 in steps of 0.05, plus the 10th / 90th error
-          for the 80% range; built from every day split's out-of-sample errors (Thanksgiving Thu/Fri out)
+          for the 80% range; built from every day split's out-of-sample errors (holidays out: run_v3.HOLIDAYS)
   the dock chooser is expected trip time (model/v5_docks.py), used for the end dock and for reroutes
 
 Files:
@@ -31,7 +31,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import v3, v4_gbt, v5_sim  # noqa: E402
-from model.run_v3 import THANKSGIVING, build_store  # noqa: E402
+from model.run_v3 import HOLIDAYS, build_store  # noqa: E402
 from model.run_v4_gbt import load, rows  # noqa: E402
 from model.run_v5 import build_pools, predictions  # noqa: E402
 from model.v2_rows import HORIZONS  # noqa: E402
@@ -64,13 +64,13 @@ def app_chance(table, low_high, sit, hi, bnd, tier, pred):
     return float(p), float(lo), float(hi_)
 
 
-def build(P, area, store, R, splits, out: Path, rounds: int | None = None) -> dict:
+def build(P, area, store, R, splits, out: Path, rounds: int | None = None, count: str = "docks") -> dict:
     """Fit the shipped trees, build the table, write the app's files to `out`.
 
     Returns what the weekly retrain reuses: the trees' error pool, split predictions and tiers.
     """
     t = time.time()
-    holiday = np.isin(P["days"], THANKSGIVING)
+    holiday = np.isin(P["days"], HOLIDAYS)
     every = np.ones(len(P["days"]), dtype=bool)
 
     # 1. the day splits' predictions (their errors fill the table; their tree counts set the final fit)
@@ -107,13 +107,13 @@ def build(P, area, store, R, splits, out: Path, rounds: int | None = None) -> di
     np.savez_compressed(out / "tables.npz", station_id=P["ids"].astype("U"), habit=H.astype("float32"),
                         tier=tier.astype("int8"), chance=chance_u16, low_high=low_high)
     meta = {
-        "built": date.today().isoformat(),
+        "built": date.today().isoformat(), "count": count,
         "data": [str(P["days"][0].date()), str(P["days"][-1].date())],
         "trees": rounds, "features": v4_gbt.FEATURES,
         "trip_lengths": [int(h) for h in HORIZONS], "band_edges": v5_sim.BAND_EDGES,
         "grid": {"start": 0.0, "stop": float(v5_sim.APP_GRID[-1]), "step": 0.05},
         "open_at": v5_sim.OPEN_AT, "range": [0.1, 0.9],
-        "pool_errors": int(len(pt["err"])), "thanksgiving_left_out": [str(d.date()) for d in THANKSGIVING],
+        "pool_errors": int(len(pt["err"])), "holidays_left_out": [str(d.date()) for d in HOLIDAYS],
         "cells_by_merge_level": {"full": merged[0], "busyness_dropped": merged[1], "band_dropped": merged[2]},
         "stations": int(len(P["ids"])),
     }

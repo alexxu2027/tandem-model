@@ -47,7 +47,10 @@ MODELS = ([f"{c}{r}" for c in CONFIGS for r in ("", "_rounded")] + ["v1", "no_ch
 LABEL = {"areas": "v3, 30 areas", **{f"types{k}": f"v3, {k} traffic types" for k in TYPE_KS},
          "v2_setup": "v2 setup (10% sample, areas)", "v1": "v1 (as the app uses it)",
          "no_change": "Docks now", "train_average": "Training average"}
-THANKSGIVING = [pd.Timestamp("2026-11-26"), pd.Timestamp("2026-11-27")]
+# Days left out of scores and the error pool: travel is unusual. Thanksgiving Thu/Fri (seen in the
+# data) and, ahead of time, Christmas Eve/Day and New Year's Eve/Day.
+HOLIDAYS = [pd.Timestamp(d) for d in ("2026-11-26", "2026-11-27", "2026-12-24", "2026-12-25",
+                                      "2026-12-31", "2027-01-01")]
 STORE_KEYS = ["tot_all", "tot_sample", "cross_all", "cross_sample", "chg", "cnt", "chg_cross", "cnt_cross"]
 
 
@@ -264,7 +267,7 @@ def report(P, splits, fits, acc, store, area):
     days = P["days"]
     day_idx = [i for i, s in enumerate(splits) if s["kind"] == "days"]
     week_idx = [i for i, s in enumerate(splits) if s["kind"] == "weekly"]
-    holiday = np.isin(days, THANKSGIVING)
+    holiday = np.isin(days, HOLIDAYS)
     summary = {}
 
     # Day splits: per split, per model (all test days; Thanksgiving Thu/Fri reported apart)

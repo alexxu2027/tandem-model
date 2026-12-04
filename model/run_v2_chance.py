@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model.run_v2_experiments import DATA, GRID, INK, MUTED, OUT, SURF, THANKSGIVING_WEEK, style, week_label  # noqa: E402
+from model.run_v2_experiments import DATA, GRID, INK, MUTED, OUT, SURF, HOLIDAYS_WEEK, style, week_label  # noqa: E402
 from model.v2_chance import bell_curve_chance, brier, calibration, fit_bell_curve, fit_chance, predict_chance  # noqa: E402
 from model.v2_experiments import prepare  # noqa: E402
 from model.v2_model import fit, predict  # noqa: E402
@@ -66,7 +66,7 @@ def main():
     scores.round(4).to_csv(OUT / "chance_scores_10pct.csv", index=False)
     print(scores[scores["period"] == "Normal weeks"].round(4).to_string(index=False), flush=True)
 
-    normal = p[p["test_week"] != THANKSGIVING_WEEK]
+    normal = p[p["test_week"] != HOLIDAYS_WEEK]
     cal = []
     for which, part in (("all docks", normal), ("tight docks", normal[normal["n"] <= TIGHT])):
         for m in ("logistic", "bell_curve"):

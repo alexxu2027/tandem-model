@@ -25,7 +25,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import v2_chance, v3, v5_sim  # noqa: E402
-from model.run_v3 import THANKSGIVING, build_store  # noqa: E402
+from model.run_v3 import HOLIDAYS, build_store  # noqa: E402
 from model.run_v4_gbt import load, rows, split_predictions  # noqa: E402
 from model.v2_rows import HORIZONS  # noqa: E402
 
@@ -47,7 +47,7 @@ v2_chance.MAX_ROWS_PER_FIT = 300_000
 # ---------------------------------------------------------------- 1. predictions
 def predictions(P, area, store, R, splits):
     CACHE.mkdir(parents=True, exist_ok=True)
-    holiday_week = np.isin(P["week"], P["week"][np.isin(P["days"], THANKSGIVING)])
+    holiday_week = np.isin(P["week"], P["week"][np.isin(P["days"], HOLIDAYS)])
     out = []
     for i, s in enumerate(splits):
         path = CACHE / f"preds_{i}.npz"
@@ -235,7 +235,7 @@ def calibration_table(H):
 
 def report(P, splits, hist, brier, cover, merged):
     days = P["days"]
-    holiday = np.isin(days, THANKSGIVING)
+    holiday = np.isin(days, HOLIDAYS)
     tg_week = set(P["week"][holiday].tolist())
     weeks = P["week"].astype(int)
     W = int(weeks.max()) + 1
@@ -404,7 +404,7 @@ def main(report_only=False):
     store = build_store(P)
     R = rows(P)
     splits = v3.day_splits(P["week"], P["day_type"]) + v3.weekly_rounds(P["week"])
-    holiday = np.isin(P["days"], THANKSGIVING)
+    holiday = np.isin(P["days"], HOLIDAYS)
     print(f"loaded ({time.time() - t:.0f}s)", flush=True)
     saved = CACHE / "scores.npz"
     if report_only and saved.exists():

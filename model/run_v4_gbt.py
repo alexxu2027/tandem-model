@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import v3, v4_gbt  # noqa: E402
-from model.run_v3 import (CACHE as V3_CACHE, DATA, PANEL, THANKSGIVING, bootstrap_days,  # noqa: E402
+from model.run_v3 import (CACHE as V3_CACHE, DATA, PANEL, HOLIDAYS, bootstrap_days,  # noqa: E402
                           build_store, scores)
 from model.v2_data import load_stations  # noqa: E402
 from model.v2_rows import HORIZONS  # noqa: E402
@@ -100,7 +100,7 @@ def run_split(P, area, store, R, s, seed, not_valid):
 
 def report(P, splits, acc, infos):
     days = P["days"]
-    holiday = np.isin(days, THANKSGIVING)
+    holiday = np.isin(days, HOLIDAYS)
     tg_week = set(P["week"][holiday].tolist())
     day_idx = [i for i, s in enumerate(splits) if s["kind"] == "days"]
     week_idx = [i for i, s in enumerate(splits) if s["kind"] == "weekly" and s["week"] not in tg_week]
@@ -159,7 +159,7 @@ def main(only: int | None = None, report_only: bool = False):
         (len(splits), len(MODELS), len(P["days"]), len(HORIZONS), 2, len(v3.METRICS)))
     infos = json.loads(info_path.read_text()) if info_path.exists() else {}
     # Thanksgiving week is never held out for early stopping (first run: it stopped two splits early)
-    holiday_week = np.isin(P["week"], P["week"][np.isin(P["days"], THANKSGIVING)])
+    holiday_week = np.isin(P["week"], P["week"][np.isin(P["days"], HOLIDAYS)])
     todo = [] if report_only else [i for i, s in enumerate(splits) if s["name"] not in infos]
     if only:
         todo = todo[:only]

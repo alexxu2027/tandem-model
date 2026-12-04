@@ -22,7 +22,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from model import v3, v4_gbt, v5_docks as vd, v5_sim  # noqa: E402
-from model.run_v3 import DATA, THANKSGIVING, build_store  # noqa: E402
+from model.run_v3 import DATA, HOLIDAYS, build_store  # noqa: E402
 from model.run_v4_gbt import fit_split_models, load, rows  # noqa: E402
 from model.run_v5 import COUNTS, build_pools, predictions, row_levels  # noqa: E402
 from model.v2_data import load_stations  # noqa: E402
@@ -112,7 +112,7 @@ def chances(P, area, store, R, splits, trips, cand, ride):
     if path.exists():
         z = np.load(path)
         return {c: z[c] for c in COUNTS}, z["valid"]
-    holiday = np.isin(P["days"], THANKSGIVING)
+    holiday = np.isin(P["days"], HOLIDAYS)
     holiday_week = np.isin(P["week"], P["week"][holiday])
     preds = predictions(P, area, store, R, splits)
     tiers = [v5_sim.tiers(v5_sim.activity(P, s["train"])) for s in splits]

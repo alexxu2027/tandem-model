@@ -47,8 +47,17 @@ assert [FEATURES[i] for i in range(12)] == ["const", "n", "capacity", "trend15",
 
 
 # ---------------------------------------------------------------- the panel as dense arrays
-def dense_panel(panel: pd.DataFrame, stations: pd.DataFrame) -> dict:
-    """Stations with capacity > 0 as rows, every 5-minute slot as columns (missing slot = NaN)."""
+COUNTS = {"docks": ("docks", "returning"), "bikes": ("bikes", "renting")}
+
+
+def dense_panel(panel: pd.DataFrame, stations: pd.DataFrame, count: str = "docks") -> dict:
+    """Stations with capacity > 0 as rows, every 5-minute slot as columns (missing slot = NaN).
+
+    `count` picks what is predicted: "docks" (free docks; usable while the station is returning) or
+    "bikes" (bikes to rent; usable while it is renting). The arrays keep the names "docks" and "ret"
+    either way, so every later step runs unchanged on bikes.
+    """
+    value, usable = COUNTS[count]
     caps = stations.set_index(stations["station_id"].astype(str))["capacity"]
     caps = caps[caps > 0]
     sid = panel["station_id"].astype(str)
@@ -59,15 +68,16 @@ def dense_panel(panel: pd.DataFrame, stations: pd.DataFrame) -> dict:
     slot = ((p["slot"] - t0) // pd.Timedelta(minutes=5)).to_numpy().astype("int64")
     T = int(slot.max()) + 1
     docks = np.full((len(ids), T), np.nan, dtype="float32")
-    docks[code, slot] = p["docks"].to_numpy()
+    docks[code, slot] = p[value].to_numpy()
     ret = np.zeros((len(ids), T), dtype="int8")
-    ret[code, slot] = p["returning"].to_numpy()
+    ret[code, slot] = p[usable].to_numpy()
     times = pd.date_range(t0, periods=T, freq="5min")
     local = times.tz_convert(NEW_YORK)
     local_date = local.tz_localize(None).normalize()
     days = pd.DatetimeIndex(np.unique(local_date))
     return {
-        "ids": ids, "capacity": caps.reindex(ids).to_numpy("float64"), "docks": docks, "ret": ret, "t0": t0,
+        "ids": ids, "capacity": caps.reindex(ids).to_numpy("float64"), "docks": docks, "ret": ret,
+        "t0": t0, "count": count,
         "day": np.searchsorted(days, local_date).astype("int32"), "days": days,
         "day_type": day_type(days.day_of_week.to_numpy()),
         "week": ((days - days[0]).days // 7).to_numpy().astype("int16"),

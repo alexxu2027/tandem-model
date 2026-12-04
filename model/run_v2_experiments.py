@@ -25,7 +25,7 @@ from model.v2_situation import SITUATIONS  # noqa: E402
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO.parent / "tandem-data"
 OUT = REPO / "Visualizing_Models"
-THANKSGIVING_WEEK = 6
+HOLIDAYS_WEEK = 6
 MODELS = {"v2": "Model v2", "v1": "Model v1 (as the app uses it)", "no_change": "No change (docks now)",
           "train_average": "Training average"}
 CONFIGS = [
@@ -41,7 +41,7 @@ COLORS = {"v2": "#2a78d6", "v1": "#eb6834", "no_change": "#1baf7a", "train_avera
 
 
 def week_label(w: int) -> str:
-    return "Thanksgiving week" if w == THANKSGIVING_WEEK else "Normal weeks"
+    return "Thanksgiving week" if w == HOLIDAYS_WEEK else "Normal weeks"
 
 
 def summarize(preds: pd.DataFrame, models: list[str]) -> pd.DataFrame:
@@ -98,7 +98,7 @@ def chart_experiments(e: pd.DataFrame, path: Path):
 
 
 def chart_heatmap(preds: pd.DataFrame, path: Path, sample: str):
-    p = preds[preds["test_week"] != THANKSGIVING_WEEK]
+    p = preds[preds["test_week"] != HOLIDAYS_WEEK]
     err = p.assign(e2=(p["v2"] - p["n_future"]).abs(), e1=(p["v1"] - p["n_future"]).abs())
     g = err.groupby(["situation", "area"])[["e1", "e2"]].mean()
     gain = (g["e1"] - g["e2"]).unstack("area").reindex(index=range(len(SITUATIONS)))
@@ -133,7 +133,7 @@ def main(final: bool = False):
     overall.round(4).to_csv(OUT / f"results_overall_{tag}.csv", index=False)
     per_week = breakdown(preds, {MODELS[m]: preds[m].to_numpy() for m in models}, by="test_week")
     per_week.round(4).to_csv(OUT / f"results_by_test_week_{tag}.csv", index=False)
-    normal = preds[preds["test_week"] != THANKSGIVING_WEEK]
+    normal = preds[preds["test_week"] != HOLIDAYS_WEEK]
     by_h = breakdown(normal, {MODELS[m]: normal[m].to_numpy() for m in models}, by="h")
     by_h.round(4).to_csv(OUT / f"results_by_trip_length_{tag}.csv", index=False)
     rush = normal[(normal["day_of_week"] < 5) & (normal["hour_local"] >= 16) & (normal["hour_local"] < 19)]
@@ -152,8 +152,8 @@ def main(final: bool = False):
     for config in CONFIGS:
         t = time.time()
         p = preds_c = run_config(ctx, config)
-        n = p[p["test_week"] != THANKSGIVING_WEEK]
-        tg = p[p["test_week"] == THANKSGIVING_WEEK]
+        n = p[p["test_week"] != HOLIDAYS_WEEK]
+        tg = p[p["test_week"] == HOLIDAYS_WEEK]
         s_n, s_t = score(n["n_future"].to_numpy(), n["v2"].to_numpy()), score(tg["n_future"].to_numpy(), tg["v2"].to_numpy())
         short = n[n["h"] <= 25]; upto45 = n[n["h"] <= 45]
         rows.append({"config": config["name"], "mae_normal": s_n["mae"], "rmse_normal": s_n["rmse"],

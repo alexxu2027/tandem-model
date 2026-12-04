@@ -52,3 +52,28 @@ def test_end_to_end_on_the_synthetic_feed(tmp_path, monkeypatch):
     assert all(0 <= s["brier"] <= 1 and s["docks_error"] >= 0 for s in report["scores"])
     assert json.loads((out / "meta.json").read_text())["data"][0] == "2026-10-20"
     assert "Weekly retrain" in (out / "report.md").read_text()
+
+
+def test_bike_model_runs_on_bikes_and_renting(tmp_path, monkeypatch):
+    """count="bikes" predicts bikes to rent, usable while the station is renting."""
+    monkeypatch.setattr(rw.v4_gbt, "MAX_ROUNDS", 20)
+    monkeypatch.setattr(rw.v5_sim, "MIN_BUCKET", 50)
+    for mod in (rw.run_v3, rw.run_v4_gbt, rw.run_v5):
+        monkeypatch.setattr(mod, "CACHE", mod.CACHE)
+    monkeypatch.setattr(rw.run_v3, "PANEL", rw.run_v3.PANEL)
+    panel, stations, area_of = synthetic()
+    P = rw.v3.dense_panel(panel, stations, count="bikes")
+    row = panel[panel["station_id"].astype(str) == P["ids"][0]].iloc[0]
+    assert P["docks"][0, 0] == row["bikes"] and P["ret"][0, 0] == row["renting"]
+    area = np.array([area_of[s] for s in sorted(area_of)])
+    report = rw.run(panel, stations, tmp_path / "work", tmp_path / "bikes", area=area, count="bikes")
+    assert json.loads((tmp_path / "bikes" / "meta.json").read_text())["count"] == "bikes"
+    assert "bikes at the pick-up dock" in (tmp_path / "bikes" / "report.md").read_text()
+    assert report["calibration"] and all(0 <= c["happened"] <= 1 for c in report["calibration"])
+
+
+def test_calibration_pools_the_checked_weeks():
+    cal = {"rows": [0] * 9 + [4], "chance": [0] * 9 + [3.8], "opened": [0] * 9 + [3]}
+    scores = [{**week(3, 1, 0.1, 0.1), "calibration": cal}, {**week(4, 1, 0.1, 0.1), "calibration": cal}]
+    assert rw.calibration(scores) == [{"bin": "90-100%", "rows": 8, "said": pytest.approx(0.95),
+                                       "happened": pytest.approx(0.75)}]

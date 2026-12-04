@@ -18,7 +18,7 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | D1 | Which hours and days to train on | ✅ Decided |
 | D2 | Which arrival times to train on | ✅ Decided |
 | D3 | How to split training and test data | ✅ Decided (changed 2026-12-03: 70/30 by day + weekly check) |
-| D4 | Docks only, or docks and bikes | ✅ Decided |
+| D4 | Docks only, or docks and bikes | ✅ Decided (bikes added 2026-12-04) |
 | S1 | How many starting moments become training rows | ✅ Decided (changed 2026-12-03: all data) |
 | D5 | Time-of-day blocks | ✅ Decided |
 | D6 | Day types | ✅ Decided |
@@ -36,8 +36,11 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | v3 | Fit and score v3 on all data | ✅ Done (2026-12-03), results below |
 | v4 | Gradient boosted trees vs v3 | ✅ Done (2026-12-03): trees win on error, tie on minutes lost; both go into v5 |
 | v5 dock | How the app picks the drop-off dock | ✅ Decided (2026-12-03): expected time with the trees' % |
-| v5 app | Trees + % table in Tandem-App | ✅ Built (2026-12-03), not committed or deployed |
-| D14–D16 | Scoring, which version to ship, how the app decides | ⏳ Later tasks |
+| v5 app | Trees + % table in Tandem-App | ✅ Deployed on Railway (2026-12-04), with the drop-off dock picker |
+| D14–D16 | Scoring, which version to ship, how the app decides | ✅ Done: Brier + minutes lost (v5), trees ship, expected trip time |
+| D4b | Bikes at the pick-up dock | ✅ Built (2026-12-04): same pipeline, check passed, calibrated |
+| T1 | Near-ties between docks | ✅ Decided (2026-12-04): 0.5 min window, then higher %, then shorter walk |
+| H1 | Holidays left out of scores and the % table | ✅ Decided (2026-12-04): Thanksgiving Thu/Fri, Dec 24/25, Dec 31, Jan 1 |
 
 ---
 
@@ -135,7 +138,7 @@ rides, the month our recordings start) shows where ride lengths actually fall:
 
 ---
 
-## D3: How to split training and test data 🟡
+## D3: How to split training and test data ✅
 
 **Why not a random split:** neighbouring rows share the same answer. A training row at 5:00 PM
 asking about 35 minutes ahead and a test row at 5:05 PM asking about 30 minutes ahead are both
@@ -188,11 +191,32 @@ score, and it mixes Thanksgiving into it),
 
 ---
 
-## D4: Docks only ✅
+## D4: Docks, then bikes ✅
 
-v2 predicts **free docks** at the drop-off dock only, like v1.
-**Bikes at the pick-up dock are planned for v3**, together with the chance of a bike and
-expected trip time. The **% chance of a free dock** was moved into v2 on 2026-12-02.
+v2 predicts **free docks** at the drop-off dock only, like v1. The **% chance of a free dock** was
+moved into v2 on 2026-12-02.
+
+**Bikes at the pick-up dock (user, 2026-12-04): the same v5 pipeline on bike counts.** `dense_panel(...,
+count="bikes")` fills the count from `bikes` and "usable" from `renting`; trees, error pool and % table are
+unchanged. The rivals and v3-vs-trees were not re-run. On data Oct 14 - Dec 1 (109 trees), weekly check:
+
+| Week starting | Bikes error | Brier | Minutes lost |
+|---|---|---|---|
+| Nov 4 | 0.887 | 0.0191 | 0.146 |
+| Nov 11 | 0.757 | 0.0200 | 0.154 |
+| Nov 18 | 0.874 | 0.0243 | 0.185 |
+| Nov 25 (holiday) | 0.730 | 0.0180 | 0.137 |
+
+Calibration (checked weeks, holidays out): in every 10-point band of the %, what happened is within
+2.5 points of the average % said (e.g. said 24.5% -> 22.3%, said 75.5% -> 77.8%, said 99.5% -> 99.4%).
+The app picks the start dock by expected time too: walk there + (1 - chance of a bike) x the detour to
+the best other start, and shows the %, the 80% range and the backup.
+
+**Near-ties (user, 2026-12-04).** Expected time alone suggested a 25% dock over a 100% one next to it to
+save 6 seconds on average. Now options within **0.5 minutes** of the best expected time are tied; among
+them the higher % (nearest 5%) wins, then the shorter walk (a rider on a bike wants to walk least).
+Rejected: a 1-minute window (gives up more time), ties only within the same displayed minute (jumpy),
+walk-only tie-break (keeps the 25% dock).
 
 ---
 

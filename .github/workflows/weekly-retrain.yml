@@ -1,5 +1,6 @@
-# R1, the weekly retrain (decided 2026-12-04): rebuild model v5 on every recorded day, check it, and open a
-# pull request on Tandem-App with the new files. Merging that pull request deploys it on Railway.
+# R1, the weekly retrain (decided 2026-12-04): rebuild model v5 on every recorded day, for free docks at the
+# drop-off dock and for bikes at the pick-up dock, check both, and open a pull request on Tandem-App with the
+# new files. Merging that pull request deploys them on Railway.
 #
 # Needs one secret in this repo: TANDEM_APP_TOKEN, a fine-grained GitHub token for maxsondcook/Tandem-App
 # with "Contents: read and write" and "Pull requests: read and write".
@@ -91,6 +92,8 @@ jobs:
         working-directory: app
         run: |
           cp "$RUNNER_TEMP"/app_v5/{trees.txt,tables.npz,meta.json,check.json} app/model_v5/
+          mkdir -p app/model_v5_bikes
+          cp "$RUNNER_TEMP"/app_v5/bikes/{trees.txt,tables.npz,meta.json,check.json} app/model_v5_bikes/
           pip install -r requirements.txt pytest
           python -m pytest -q
 
@@ -104,9 +107,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add app/model_v5
+          git add app/model_v5 app/model_v5_bikes
           if git diff --cached --quiet; then echo "Nothing changed; no pull request."; exit 0; fi
-          git commit -q -m "Weekly retrain: model v5 on data through ${data_to}" \
+          git commit -q -m "Weekly retrain: model v5 (docks and bikes) on data through ${data_to}" \
             -m "Built by tandem-model's weekly-retrain workflow, run ${GITHUB_RUN_ID}."
           git push -q origin "$branch"
           {

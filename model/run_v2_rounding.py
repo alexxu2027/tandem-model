@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model.run_v2_experiments import DATA, OUT, SURF, INK, MUTED, THANKSGIVING_WEEK, style, week_label  # noqa: E402
+from model.run_v2_experiments import DATA, OUT, SURF, INK, MUTED, HOLIDAYS_WEEK, style, week_label  # noqa: E402
 from model.v2_evaluate import breakdown, round_down, round_nearest, round_toward_now, score  # noqa: E402
 from model.v2_experiments import BASE, prepare, run_config  # noqa: E402
 from model.v2_rows import EXPERIMENT_SAMPLE  # noqa: E402
@@ -46,8 +46,8 @@ def main():
     table.round(4).to_csv(OUT / "rounding_rules_10pct.csv", index=False)
     print(table[table["period"] == "Normal weeks"].round(4).to_string(index=False), flush=True)
 
-    normal = p[p["test_week"] != THANKSGIVING_WEEK]
-    keep = p["test_week"] != THANKSGIVING_WEEK
+    normal = p[p["test_week"] != HOLIDAYS_WEEK]
+    keep = p["test_week"] != HOLIDAYS_WEEK
     by_h = breakdown(normal, {k: v[keep.to_numpy()] for k, v in variants.items()}, by="h")
     by_h.round(4).to_csv(OUT / "rounding_by_trip_length_10pct.csv", index=False)
 
