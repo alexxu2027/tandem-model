@@ -8,9 +8,10 @@ Each decision below records what we chose, why, and what we looked at to decide.
 
 > **Version plan (2026-12-03):** the count model as first built here is **v2**. The tweaks decided
 > on 2026-12-03 (all data, 70/30 day splits with a weekly check, habit from training days,
-> traffic-type groups, rounding toward now) make **v3**. **v4** is the simulation that turns the
-> count into a **range and a % chance of an open dock**. Bikes at the pick-up dock, trip time and
-> "just walk" come after v4.
+> traffic-type groups, rounding toward now) make **v3**. **v4** is a **gradient boosted trees** count
+> model, scored against v3 on the same splits (decided 2026-12-03). **v5** is the simulation that turns
+> the winning count model's prediction into a **range and a % chance of an open dock**. Bikes at the
+> pick-up dock, trip time and "just walk" come after v5.
 
 | # | Decision | Status |
 |---|---|---|
@@ -33,6 +34,7 @@ Each decision below records what we chose, why, and what we looked at to decide.
 | R1 | Weekly retraining after shipping | ✅ Decided (Task 9) |
 | D14a | Round predictions toward docks now (v3) | ✅ Decided (2026-12-03) |
 | v3 | Fit and score v3 on all data | ✅ Done (2026-12-03), results below |
+| v4 | Gradient boosted trees vs v3 | ✅ Done (2026-12-03): trees win on error, tie on minutes lost; both go into v5 |
 | D14–D16 | Scoring, which version to ship, how the app decides | ⏳ Later tasks |
 
 ---
@@ -441,7 +443,7 @@ weeks:
 | **v2 rounded toward now** | **0.832** | **91.1%** | **0.354** |
 | Docks now | 0.874 | 90.8% | 0.362 |
 
-With it, v2 beats "docks now" overall. The % chance (v4) still uses the **unrounded** prediction.
+With it, v2 beats "docks now" overall. The % chance (v5) still uses the **unrounded** prediction.
 
 ---
 
@@ -520,7 +522,7 @@ v1 1.061 (0.376). v3 wins weeks 3, 4 and 5; docks now wins Thanksgiving week (0.
 6. **Short trips:** docks now is slightly better at 5 and 10 minutes (0.266 vs 0.281 at 5); v3
    wins from 20 minutes and by 0.10 at 60.
 7. **Nearly all minutes lost come from tight docks** (3 or fewer free now): 1.46 per trip there vs
-   0.03 elsewhere (v3 still best: docks now 1.49, v1 1.54). This is what v4's % chance is for.
+   0.03 elsewhere (v3 still best: docks now 1.49, v1 1.54). This is what v5's % chance is for.
 8. **The day splits were not optimistic:** they scored harder than the weekly check (0.868 vs 0.830).
 9. **Holidays break the patterns:** on Thanksgiving Thu/Fri docks now wins (0.37 vs 0.52).
 10. **With 396M rows nearly every coefficient has p < 0.001**, so coefficient p-values can't tell
@@ -528,9 +530,76 @@ v1 1.061 (0.376). v3 wins weeks 3, 4 and 5; docks now wins Thanksgiving week (0.
 
 ---
 
-## v4 plan: the simulation (decided 2026-12-03)
+## v4 plan: gradient boosted trees (decided 2026-12-03)
 
-v4 turns v3's count into a **% chance of an open dock and a range**, then uses them to decide
+The user moved gradient boosted trees ahead of the simulation. v4 is a GBT model that predicts the
+same thing as v3 (free docks at arrival) and is scored on the **same 10 day splits + weekly check**,
+so the two can be compared directly. Why: v3's straight lines struggle with the full/empty walls
+(rounding toward now is v3's biggest gain), with inputs that change each other's effect, and with
+tight docks, where almost all minutes are lost. Trees handle these on their own.
+Known costs: it needs a sample instead of running totals (all data only helped v3 by 0.0015),
+it's explained with feature importance / SHAP instead of coefficients, and the app needs a model file.
+The v4 details (inputs, sample size, tuning, rounding, what counts as a win) were decided for a first test (below).
+
+**v4 test setup (decided 2026-12-03):** LightGBM on v3's raw inputs (docks now, capacity, 15/5-minute
+trends, missing flag, habit, minutes until arrival, time of day, day type), predicting the **change from
+docks now**, standard settings + early stopping on 15% of the training days. Rows: v3's 10% sample
+(13.2M rows); v3 and the trees are scored on the **identical test rows** of the 10 day splits + weekly
+check. Bar (user): keep the trees only if they beat v3 and the bootstrap 95% range is below 0, else scrap.
+Code: `model/v4_gbt.py`, `model/run_v4_gbt.py`, tests in `tests/test_v4_gbt.py`;
+results in `model/output/v4_gbt_summary.json`.
+
+**Results (2026-12-03, after fixing early stopping):** the first run let early stopping hold out
+Thanksgiving week, whose unusual days stopped two splits after 7 and 16 trees (those were the only two
+splits the trees lost; first run: −0.0054 docks, saved in `model/cache/v4/first_run/`). Thanksgiving week
+is now never held out (it still trains the trees); every split uses 72–199 trees.
+
+| 10 day splits (Thanksgiving Thu/Fri apart) | Avg docks off | Within 2 | Minutes lost | RMSE |
+|---|---|---|---|---|
+| Trees, rounded toward now | **0.856** | **90.9%** | 0.3846 | **1.871** |
+| v3, rounded toward now | 0.865 | 90.7% | **0.3841** | 1.894 |
+| Docks now | 0.899 | 90.4% | 0.3903 | 2.084 |
+
+- Trees minus v3: **−0.0088 docks** (95% range −0.0109 to −0.0068): **passes the bar**. Trees win
+  **10 of 10** splits on error, but **lose 10 of 10 on minutes lost** (by about 0.0005 minutes per trip).
+- The gain grows with trip length: about even at 5 minutes, 1.268 vs 1.288 at 60 minutes.
+- Weekly check, normal weeks: trees 0.820 vs v3 0.827; minutes lost 0.3560 vs 0.3557.
+- Tight docks (3 or fewer free): trees 0.538 vs v3 0.544 docks off; minutes lost 1.466 vs 1.463.
+- Thanksgiving Thu/Fri: trees 0.512, v3 0.534, docks now still best at 0.373.
+- What the trees use (share of gain): habit 57%, minutes until arrival 14%, docks now 13%, capacity 5%,
+  time of day 5%, trends 6%, day type 0.5%.
+- Why error improves but minutes lost doesn't: minutes lost depends only on which side of "3 docks" the
+  prediction falls (go or reroute), and the trees were trained to get the count close, not to get that
+  call right. v5's % chance and cutoff replace that rule.
+
+**Decided (2026-12-03): carry both into v5.** The trees passed the bar on count error, but the question
+that matters (better go/reroute calls) is answered by v5's % chance. v5 builds an error pool for **both**
+v3 and the trees and ships whichever scores better on its scores (Brier, calibration, minutes lost with
+the chosen cutoff, tight docks).
+
+---|---|---|---|
+| Trees, rounded toward now | **0.859** | 90.8% | 0.385 |
+| v3, rounded toward now | 0.865 | 90.7% | **0.384** |
+| Docks now | 0.899 | 90.4% | 0.390 |
+
+- Trees minus v3: **−0.0054 docks** (95% range −0.0078 to −0.0031), so it passes the bar on paper. The trees
+  win 8 of 10 splits on error but **lose 9 of 10 on minutes lost** (by about 0.001 minutes).
+- Weekly check, normal weeks: trees 0.820 vs v3 0.827; minutes lost tie (0.3560 vs 0.3557).
+- Tight docks (3 or fewer free): trees 0.540 vs v3 0.544 docks off; minutes lost 1.468 vs 1.463.
+- Habit does 59% of the trees' work, then minutes until arrival (14%) and docks now (13%).
+- **Flaw found:** the two splits the trees lost (5 and 8) are the ones where early stopping quit after
+  7 and 16 trees (others: 70–165). Split 5's held-out days included Thanksgiving, and split 8's included
+  the day before it. So the trees in those splits were barely trained.
+
+---
+
+## v5 plan: the simulation (decided 2026-12-03, was v4)
+
+The simulation moved from v4 to v5. It is built on **both** count models, v3 and the v4 trees (decided
+2026-12-03), and v5's scores pick which one ships. Where the table below says "v3", read it as "each
+count model".
+
+v5 turns v3's count into a **% chance of an open dock and a range**, then uses them to decide
 (simulation feeding an optimization). Choices made by the user, factor by factor:
 
 | # | Factor | Choice |
@@ -566,6 +635,6 @@ v4 turns v3's count into a **% chance of an open dock and a range**, then uses t
 | Idea | Where it belongs | Why |
 |---|---|---|
 | **"Just walk" option.** If walking the whole way is about as fast as walk → bike → walk (for example 6 minutes on foot vs 2 + 3 + 2), suggest walking instead. 21% of rides are under 5 minutes, so this comes up a lot. | The app's trip planner (v3) | It's a routing choice, not a dock prediction: the planner compares Google's walking time against the bike trip's total. Today the planner always plans walk → bike → walk. |
-| **Bikes at the pick-up dock** | After v4 | Decided at D4. |
-| **Weather (rain, temperature) and a holiday flag as inputs** | A later version (after v4) | Decided 2026-12-03. Needs historical weather to train on and a forecast at ride time; 7 weeks of data has few rainy days and one holiday, so more history is needed. |
+| **Bikes at the pick-up dock** | After v5 | Decided at D4. |
+| **Weather (rain, temperature) and a holiday flag as inputs** | A later version (after v5) | Decided 2026-12-03. Needs historical weather to train on and a forecast at ride time; 7 weeks of data has few rainy days and one holiday, so more history is needed. |
 | **Expected trip time** | Model v3 | Decided when v2 was scoped to the count model. (The % chance of a free dock moved into v2 on 2026-12-02.) |
