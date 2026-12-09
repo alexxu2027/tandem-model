@@ -23,7 +23,7 @@ Write-Host "Working in $Root"
 
 # 1. the two repos
 if (Test-Path "tandem-data\.git") { git -C tandem-data pull --ff-only } else { git clone https://github.com/alexxu2027/tandem-data.git }
-if (-not (Test-Path "tandem-model\.git")) { git clone https://github.com/maxsondcook/tandem-model.git }
+if (-not (Test-Path "tandem-model\.git")) { git clone https://github.com/alexxu2027/tandem-model.git }
 git -C tandem-model fetch origin
 git -C tandem-model switch feat/v6-inputs
 git -C tandem-model pull --ff-only origin feat/v6-inputs
