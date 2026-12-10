@@ -128,6 +128,8 @@ def prepare(count: str, smoke: bool) -> dict:
                   & (R["n"] <= v3.LOW_DOCKS))
     print(f"{count}: {len(P['ids'])} docks, {len(P['days'])} days, {len(R['y']):,} rows, "
           f"neighbours for {int((nb >= 0).any(1).sum())} docks ({time.time() - t:.0f}s)", flush=True)
+    print("  missing share of rows: " + ", ".join(f"{k} {np.isnan(v).mean():.1%}" for k, v in X.items()),
+          flush=True)
     return {"count": count, "P": P, "area": area, "store": store, "R": R, "X": X, "splits": splits,
             "holiday_week": holiday_week, "rush_tight": rush_tight, "n_days": len(P["days"])}
 
@@ -226,8 +228,10 @@ def summarize(count: str, results: dict) -> dict:
         if vi != today:
             per_split = A[:, vi, :, 0, ai].sum(1) / A[:, vi, :, 0, ri].sum(1)
             base_split = A[:, today, :, 0, ai].sum(1) / A[:, today, :, 0, ri].sum(1)
-            diff = (A[:, vi, :, 0, ai] - A[:, today, :, 0, ai]).ravel()
-            rows = A[:, today, :, 0, ri].ravel()
+            # The 10 splits reuse test days, so add up each day over its splits and resample days
+            # (as run_v3.bootstrap_days); resampling (split, day) cells would count a day several times.
+            diff = (A[:, vi, :, 0, ai] - A[:, today, :, 0, ai]).sum(0)
+            rows = A[:, today, :, 0, ri].sum(0)
             keep = rows > 0
             lo, hi = bootstrap(diff[keep], rows[keep])
             rush = v["rush_tight"]["abs"] - float(A[:, today, :, 1, ai].sum() / A[:, today, :, 1, ri].sum())

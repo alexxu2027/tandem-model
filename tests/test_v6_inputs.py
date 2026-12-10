@@ -24,10 +24,22 @@ def test_neighbour_fill_and_15_minute_change():
     nb = np.array([[1, 2], [0, -1], [-1, -1]])
     a = v6.neighbour_arrays(count, cap, nb)
     assert a["nbr_fill"][0, 0] == np.float32(3 / 20)
-    assert np.isnan(a["nbr_fill"][0, 4])               # a neighbour not recorded -> missing
+    assert a["nbr_fill"][0, 4] == np.float32(10 / 10)  # a neighbour not recorded -> use the others
     assert a["nbr_t15"][0, 3] == np.float32((8 + 1) - (2 + 1))
+    assert a["nbr_t15"][0, 4] == np.float32(10 - 4)    # only the neighbour recorded both times
     assert np.isnan(a["nbr_t15"][0, 2])                # no 15-minute history yet
     assert np.isnan(a["nbr_fill"][2]).all()            # no neighbours at all
+
+
+def test_neighbour_never_recorded_is_skipped_and_all_missing_is_nan():
+    count = np.array([[0, 0, 0, 0],
+                      [np.nan] * 4,
+                      [5, 5, 5, np.nan]], dtype="float32")
+    cap = np.array([10.0, 20.0, 10.0])
+    a = v6.neighbour_arrays(count, cap, np.array([[1, 2], [-1, -1], [-1, -1]]))
+    assert a["nbr_fill"][0, :3].tolist() == [0.5, 0.5, 0.5]   # the dead neighbour's spaces don't count
+    assert np.isnan(a["nbr_fill"][0, 3])                       # nobody recorded -> missing
+    assert np.isnan(a["nbr_t15"][0, 3])
 
 
 def test_row_slots_and_features():
@@ -59,3 +71,20 @@ def test_dense_extra_lines_up_with_panel():
                           "docks_disabled": [2.0, 9.0], "bikes_disabled": [1.0, 9.0], "ebikes": [3.0, 9.0]})
     d = v6.dense_extra(extra, P)
     assert d["docks_disabled"][1, 2] == 2 and np.isnan(d["docks_disabled"][0]).all()
+
+
+def test_range_resamples_days_not_split_day_cells():
+    """A day repeated across splits is one piece of evidence: 10 identical splits give the same 95%
+    range as one split, not a narrower one."""
+    from model import run_v6_inputs as run
+
+    rng = np.random.default_rng(1)
+    days, M = 30, len(run.METRIC_NAMES)
+    one = np.zeros((2, days, len(run.GROUP_NAMES), M))
+    one[:, :, :, 0] = 100                                         # rows per day
+    one[0, :, :, 1] = 50 + rng.normal(0, 5, days)[:, None]        # "today" error sums
+    one[1, :, :, 1] = one[0, :, :, 1] - 1 + rng.normal(0, 5, days)[:, None]
+    res = lambda n: {f"s{i}": {"names": ["today", "x"], "acc": one, "kind": "days"} for i in range(n)}
+    r1 = run.summarize("docks", res(1))["variants"]["x"]["vs_today"]["range_95"]
+    r10 = run.summarize("docks", res(10))["variants"]["x"]["vs_today"]["range_95"]
+    assert np.allclose(r1, r10)

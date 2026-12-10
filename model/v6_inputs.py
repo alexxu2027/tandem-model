@@ -6,6 +6,8 @@ feed so the app can compute it at plan time:
   neighbours  nbr_fill   share of the 5 nearest docks' (within 600 m) spaces that hold the count now
                          (free docks for the docks model, bikes for the bikes model)
               nbr_t15    change in those neighbours' total count over the last 15 minutes
+                         (both over the neighbours recorded at that moment; one missing neighbour
+                         doesn't blank the input)
               Same neighbours as the app's "Filling fast nearby" note (Tandem-App app/nearby.py).
   broken      docks_disabled, bikes_disabled   out of service / broken at this dock now
   ebikes      ebikes     e-bikes at this dock now (bikes model only; they are part of the bike count)
@@ -120,22 +122,32 @@ def neighbours(lat: np.ndarray, lon: np.ndarray, k: int = NEIGHBOURS, max_m: flo
 
 
 def neighbour_arrays(count: np.ndarray, capacity: np.ndarray, nb: np.ndarray) -> dict[str, np.ndarray]:
-    """nbr_fill and nbr_t15 as (stations, slots). A slot where any neighbour wasn't recorded is NaN,
-    as is a station with no neighbour within range (LightGBM treats NaN as missing)."""
+    """nbr_fill and nbr_t15 as (stations, slots), from the neighbours that were recorded at that moment
+    (as the app would: it uses whichever neighbours the live feed reports).
+
+    nbr_fill  their count / their spaces, over the neighbours recorded now
+    nbr_t15   sum of their 15-minute changes, over the neighbours recorded now and 15 minutes ago
+    NaN when no neighbour qualifies, or the station has none within range (LightGBM: missing)."""
     N, T = count.shape
     total = np.zeros((N, T), dtype="float32")
-    cap = np.zeros(N, dtype="float64")
-    has = (nb >= 0).any(axis=1)
+    cap = np.zeros((N, T), dtype="float32")
+    t15 = np.zeros((N, T), dtype="float32")
+    n15 = np.zeros((N, T), dtype="int8")
     for j in range(nb.shape[1]):
         col = nb[:, j]
-        on = col >= 0
-        total[on] += count[col[on]]          # NaN propagates: a missing neighbour makes the slot NaN
-        cap[on] += capacity[col[on]]
-    total[~has] = np.nan
+        on = np.flatnonzero(col >= 0)
+        c = count[col[on]]
+        seen = ~np.isnan(c)
+        total[on] += np.where(seen, c, 0)
+        cap[on] += np.where(seen, capacity[col[on]][:, None], 0).astype("float32")
+        d = np.full_like(c, np.nan)
+        d[:, 3:] = c[:, 3:] - c[:, :-3]
+        both = ~np.isnan(d)
+        t15[on] += np.where(both, d, 0)
+        n15[on] += both
     with np.errstate(invalid="ignore", divide="ignore"):
-        fill = (total / np.where(cap > 0, cap, np.nan)[:, None]).astype("float32")
-    t15 = np.full_like(total, np.nan)
-    t15[:, 3:] = total[:, 3:] - total[:, :-3]
+        fill = np.where(cap > 0, total / cap, np.nan).astype("float32")
+    t15[n15 == 0] = np.nan
     return {"nbr_fill": fill, "nbr_t15": t15}
 
 
