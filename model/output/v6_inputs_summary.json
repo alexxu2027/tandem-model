@@ -1,0 +1,2502 @@
+{
+ "summaries": [
+  {
+   "count": "docks",
+   "day_splits_done": 10,
+   "weekly_rounds_done": 4,
+   "variants": {
+    "today": {
+     "all": {
+      "abs": 0.8301722190365685,
+      "abs_unrounded": 0.898897128036402,
+      "within_2": 0.9116013819958544,
+      "false_yes": 0.004214382044460824,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8188617697437248,
+      "abs_unrounded": 0.8975704833141558,
+      "within_2": 0.9251740769346387,
+      "false_yes": 0.014768450518101174,
+      "rows": 671973
+     }
+    },
+    "neighbours": {
+     "all": {
+      "abs": 0.8233286782955179,
+      "abs_unrounded": 0.8927251104609689,
+      "within_2": 0.9125701886538031,
+      "false_yes": 0.004033376910808691,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8109046047981094,
+      "abs_unrounded": 0.8903976524810122,
+      "within_2": 0.9266354451741364,
+      "false_yes": 0.01404223086344243,
+      "rows": 671973
+     },
+     "vs_today": {
+      "error_change": -0.0068435407410505356,
+      "range_95": [
+       -0.008039616747811408,
+       -0.005835626763047214
+      ],
+      "splits_won": 10,
+      "of": 10,
+      "rush_tight_error_change": -0.00795716494561538,
+      "passes": true,
+      "weekly_error_change": -0.006773954882943967
+     }
+    },
+    "broken": {
+     "all": {
+      "abs": 0.8297694952375133,
+      "abs_unrounded": 0.898803320759188,
+      "within_2": 0.9116779191834801,
+      "false_yes": 0.004225251388120159,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8182278157009285,
+      "abs_unrounded": 0.8967986946930653,
+      "within_2": 0.9255535564672985,
+      "false_yes": 0.014665767821028523,
+      "rows": 671973
+     },
+     "vs_today": {
+      "error_change": -0.0004027237990551491,
+      "range_95": [
+       -0.0007230405562191206,
+       -9.088072436026808e-05
+      ],
+      "splits_won": 8,
+      "of": 10,
+      "rush_tight_error_change": -0.0006339540427963142,
+      "passes": true,
+      "weekly_error_change": 0.00016575660337136977
+     }
+    },
+    "all": {
+     "all": {
+      "abs": 0.8228088366541482,
+      "abs_unrounded": 0.8923744431372043,
+      "within_2": 0.9126672952106031,
+      "false_yes": 0.004054318335756258,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8102408876547124,
+      "abs_unrounded": 0.8874548896157648,
+      "within_2": 0.9265922886782654,
+      "false_yes": 0.014101757064643967,
+      "rows": 671973
+     },
+     "vs_today": {
+      "error_change": -0.0073633823824202915,
+      "range_95": [
+       -0.008465087802806373,
+       -0.00641114749296116
+      ],
+      "splits_won": 10,
+      "of": 10,
+      "rush_tight_error_change": -0.00862088208901246,
+      "passes": true,
+      "weekly_error_change": -0.00695941314281745
+     }
+    },
+    "docks_now": {
+     "all": {
+      "abs": 0.875397219366768,
+      "abs_unrounded": 0.875397219366768,
+      "within_2": 0.9072025134387209,
+      "false_yes": 0.004012408910448753,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8362240744791829,
+      "abs_unrounded": 0.8362240744791829,
+      "within_2": 0.9222245536651026,
+      "false_yes": 0.010506374512071169,
+      "rows": 671973
+     },
+     "vs_today": {
+      "error_change": 0.045225000330199494,
+      "range_95": [
+       0.023219332992323722,
+       0.06503015101011228
+      ],
+      "splits_won": 1,
+      "of": 10,
+      "rush_tight_error_change": 0.01736230473545808,
+      "passes": false,
+      "weekly_error_change": 0.03178179285862237
+     }
+    }
+   }
+  },
+  {
+   "count": "bikes",
+   "day_splits_done": 10,
+   "weekly_rounds_done": 4,
+   "variants": {
+    "today": {
+     "all": {
+      "abs": 0.8476706132837145,
+      "abs_unrounded": 0.9152552278563665,
+      "within_2": 0.908819122348601,
+      "false_yes": 0.0023846914781980497,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8227048876470456,
+      "abs_unrounded": 0.8943692213049174,
+      "within_2": 0.9312742657447828,
+      "false_yes": 0.009183219812852814,
+      "rows": 758013
+     }
+    },
+    "neighbours": {
+     "all": {
+      "abs": 0.8409495851936897,
+      "abs_unrounded": 0.9102611960498663,
+      "within_2": 0.9097595464661385,
+      "false_yes": 0.0023432604103132055,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8197392393006453,
+      "abs_unrounded": 0.8911077407837903,
+      "within_2": 0.9320381048873831,
+      "false_yes": 0.009085596157321841,
+      "rows": 758013
+     },
+     "vs_today": {
+      "error_change": -0.006721028090024839,
+      "range_95": [
+       -0.007825799192402507,
+       -0.005797590892070271
+      ],
+      "splits_won": 10,
+      "of": 10,
+      "rush_tight_error_change": -0.0029656483464003403,
+      "passes": true,
+      "weekly_error_change": -0.0066021564382452436
+     }
+    },
+    "broken": {
+     "all": {
+      "abs": 0.8476523559754163,
+      "abs_unrounded": 0.9157895850809715,
+      "within_2": 0.9087903677524166,
+      "false_yes": 0.002453096589638454,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8248644812160214,
+      "abs_unrounded": 0.8967775207559054,
+      "within_2": 0.9307901051828926,
+      "false_yes": 0.009410128850032916,
+      "rows": 758013
+     },
+     "vs_today": {
+      "error_change": -1.825730829818628e-05,
+      "range_95": [
+       -0.0005226731090378937,
+       0.00048101187985241114
+      ],
+      "splits_won": 4,
+      "of": 10,
+      "rush_tight_error_change": 0.0021595935689757706,
+      "passes": false,
+      "weekly_error_change": -0.00019806732003491145
+     }
+    },
+    "ebikes": {
+     "all": {
+      "abs": 0.8455456964614334,
+      "abs_unrounded": 0.9138645868525856,
+      "within_2": 0.9092876202932719,
+      "false_yes": 0.0023149575961391453,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8220505453072705,
+      "abs_unrounded": 0.8944376004594732,
+      "within_2": 0.9315882445287877,
+      "false_yes": 0.008881114176142098,
+      "rows": 758013
+     },
+     "vs_today": {
+      "error_change": -0.002124916822281109,
+      "range_95": [
+       -0.002689034236799441,
+       -0.0014829278561611769
+      ],
+      "splits_won": 10,
+      "of": 10,
+      "rush_tight_error_change": -0.0006543423397751269,
+      "passes": true,
+      "weekly_error_change": -0.0004390842512445037
+     }
+    },
+    "all": {
+     "all": {
+      "abs": 0.8385357936389465,
+      "abs_unrounded": 0.9085525386618756,
+      "within_2": 0.9102301172929743,
+      "false_yes": 0.0023242058396439084,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8194120681307576,
+      "abs_unrounded": 0.8920916737378827,
+      "within_2": 0.9320790012836192,
+      "false_yes": 0.009049976715438918,
+      "rows": 758013
+     },
+     "vs_today": {
+      "error_change": -0.009134819644768033,
+      "range_95": [
+       -0.010067185716212085,
+       -0.008262905398619498
+      ],
+      "splits_won": 10,
+      "of": 10,
+      "rush_tight_error_change": -0.0032928195162880147,
+      "passes": true,
+      "weekly_error_change": -0.00805548196622008
+     }
+    },
+    "docks_now": {
+     "all": {
+      "abs": 0.8939471495305706,
+      "abs_unrounded": 0.8939471495305706,
+      "within_2": 0.9046870975070749,
+      "false_yes": 0.00212892970954908,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8715800388647688,
+      "abs_unrounded": 0.8715800388647688,
+      "within_2": 0.9233865382255977,
+      "false_yes": 0.006786163297990932,
+      "rows": 758013
+     },
+     "vs_today": {
+      "error_change": 0.046276536246856126,
+      "range_95": [
+       0.025429350963952293,
+       0.0655934263340703
+      ],
+      "splits_won": 1,
+      "of": 10,
+      "rush_tight_error_change": 0.04887515121772312,
+      "passes": false,
+      "weekly_error_change": 0.03273824260961311
+     }
+    }
+   }
+  }
+ ],
+ "fits": {
+  "docks/split 1": {
+   "today": {
+    "rounds": 78,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 10131291.9,
+     "capacity": 3606071.6,
+     "trend15": 3683241.3,
+     "trend5": 1507069.7,
+     "missing_history": 0.0,
+     "habit": 48043928.7,
+     "h": 11651249.8,
+     "hour_dec": 3396724.2,
+     "day_type": 267877.4
+    }
+   },
+   "neighbours": {
+    "rounds": 115,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 10698985.3,
+     "capacity": 4026870.6,
+     "trend15": 3281561.8,
+     "trend5": 1389781.7,
+     "missing_history": 0.0,
+     "habit": 48264900.1,
+     "h": 11747961.6,
+     "hour_dec": 3506597.2,
+     "day_type": 265540.0,
+     "nbr_fill": 2901845.8,
+     "nbr_t15": 3357740.8
+    }
+   },
+   "broken": {
+    "rounds": 95,
+    "seconds": 24,
+    "importance_gain": {
+     "n": 10258928.0,
+     "capacity": 3783482.8,
+     "trend15": 3754596.5,
+     "trend5": 1529680.7,
+     "missing_history": 0.0,
+     "habit": 48196000.9,
+     "h": 11667947.3,
+     "hour_dec": 3633362.6,
+     "day_type": 280397.5,
+     "docks_disabled": 369385.6,
+     "bikes_disabled": 586198.2
+    }
+   },
+   "all": {
+    "rounds": 115,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 10567704.2,
+     "capacity": 3937323.3,
+     "trend15": 3267826.1,
+     "trend5": 1387727.1,
+     "missing_history": 0.0,
+     "habit": 48266410.2,
+     "h": 11773412.0,
+     "hour_dec": 3576300.8,
+     "day_type": 242935.7,
+     "nbr_fill": 2919750.3,
+     "nbr_t15": 3381419.4,
+     "docks_disabled": 350855.0,
+     "bikes_disabled": 573293.0
+    }
+   }
+  },
+  "docks/split 2": {
+   "today": {
+    "rounds": 240,
+    "seconds": 44,
+    "importance_gain": {
+     "n": 11174144.5,
+     "capacity": 4766692.7,
+     "trend15": 3276962.2,
+     "trend5": 1668174.0,
+     "missing_history": 25947.7,
+     "habit": 45402669.7,
+     "h": 11228000.3,
+     "hour_dec": 4606009.8,
+     "day_type": 459721.1
+    }
+   },
+   "neighbours": {
+    "rounds": 167,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 10371139.5,
+     "capacity": 3957180.0,
+     "trend15": 2745003.7,
+     "trend5": 1345327.7,
+     "missing_history": 280.0,
+     "habit": 44724808.4,
+     "h": 11178128.4,
+     "hour_dec": 3471851.8,
+     "day_type": 250982.0,
+     "nbr_fill": 3144326.1,
+     "nbr_t15": 2800055.4
+    }
+   },
+   "broken": {
+    "rounds": 261,
+    "seconds": 53,
+    "importance_gain": {
+     "n": 11300589.5,
+     "capacity": 4776559.3,
+     "trend15": 3344323.3,
+     "trend5": 1687065.3,
+     "missing_history": 22956.0,
+     "habit": 45602105.2,
+     "h": 11265772.8,
+     "hour_dec": 4760899.7,
+     "day_type": 416276.4,
+     "docks_disabled": 442085.2,
+     "bikes_disabled": 1131781.2
+    }
+   },
+   "all": {
+    "rounds": 180,
+    "seconds": 40,
+    "importance_gain": {
+     "n": 10524904.9,
+     "capacity": 3999568.2,
+     "trend15": 2746600.9,
+     "trend5": 1321629.4,
+     "missing_history": 0.0,
+     "habit": 44792305.2,
+     "h": 11171237.1,
+     "hour_dec": 3665696.3,
+     "day_type": 245326.7,
+     "nbr_fill": 3176002.0,
+     "nbr_t15": 2875356.7,
+     "docks_disabled": 386461.8,
+     "bikes_disabled": 611707.6
+    }
+   }
+  },
+  "docks/split 3": {
+   "today": {
+    "rounds": 87,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 9453636.6,
+     "capacity": 3477757.9,
+     "trend15": 3659444.5,
+     "trend5": 1741301.3,
+     "missing_history": 14280.1,
+     "habit": 43952470.9,
+     "h": 10768746.1,
+     "hour_dec": 3623625.5,
+     "day_type": 221316.0
+    }
+   },
+   "neighbours": {
+    "rounds": 117,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 9684868.1,
+     "capacity": 3791361.7,
+     "trend15": 3209265.8,
+     "trend5": 1519882.6,
+     "missing_history": 0.0,
+     "habit": 44120927.8,
+     "h": 11025711.8,
+     "hour_dec": 3480048.2,
+     "day_type": 205162.8,
+     "nbr_fill": 2815426.4,
+     "nbr_t15": 3689442.4
+    }
+   },
+   "broken": {
+    "rounds": 165,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 10098707.4,
+     "capacity": 4234068.5,
+     "trend15": 4008382.0,
+     "trend5": 1919143.8,
+     "missing_history": 18837.3,
+     "habit": 44701520.7,
+     "h": 10884922.0,
+     "hour_dec": 4446550.2,
+     "day_type": 315228.5,
+     "docks_disabled": 440424.3,
+     "bikes_disabled": 836495.1
+    }
+   },
+   "all": {
+    "rounds": 214,
+    "seconds": 47,
+    "importance_gain": {
+     "n": 10291661.4,
+     "capacity": 4438320.5,
+     "trend15": 3545791.3,
+     "trend5": 1770896.6,
+     "missing_history": 0.0,
+     "habit": 44738712.5,
+     "h": 11139555.9,
+     "hour_dec": 4396068.5,
+     "day_type": 255593.8,
+     "nbr_fill": 3519428.9,
+     "nbr_t15": 4170218.2,
+     "docks_disabled": 441345.8,
+     "bikes_disabled": 728260.7
+    }
+   }
+  },
+  "bikes/split 1": {
+   "today": {
+    "rounds": 64,
+    "seconds": 18,
+    "importance_gain": {
+     "n": 9093868.9,
+     "capacity": 3647477.7,
+     "trend15": 4339176.5,
+     "trend5": 2014266.8,
+     "missing_history": 0.0,
+     "habit": 46561961.7,
+     "h": 11156649.8,
+     "hour_dec": 3058689.9,
+     "day_type": 237099.8
+    }
+   },
+   "neighbours": {
+    "rounds": 124,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 9719391.9,
+     "capacity": 4258304.7,
+     "trend15": 4516262.6,
+     "trend5": 1975752.5,
+     "missing_history": 0.0,
+     "habit": 47124344.3,
+     "h": 11296137.7,
+     "hour_dec": 3470323.3,
+     "day_type": 272531.2,
+     "nbr_fill": 2526896.1,
+     "nbr_t15": 3556611.7
+    }
+   },
+   "broken": {
+    "rounds": 131,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 9794527.6,
+     "capacity": 4278850.1,
+     "trend15": 4794481.2,
+     "trend5": 2203102.6,
+     "missing_history": 409.0,
+     "habit": 47176407.0,
+     "h": 11310642.7,
+     "hour_dec": 3829275.7,
+     "day_type": 292488.3,
+     "docks_disabled": 245170.4,
+     "bikes_disabled": 1757972.4
+    }
+   },
+   "ebikes": {
+    "rounds": 87,
+    "seconds": 21,
+    "importance_gain": {
+     "n": 6021729.6,
+     "capacity": 3958655.2,
+     "trend15": 4553165.6,
+     "trend5": 2030519.9,
+     "missing_history": 0.0,
+     "habit": 46963917.2,
+     "h": 11329183.6,
+     "hour_dec": 3296812.5,
+     "day_type": 267228.4,
+     "ebikes": 5230579.7
+    }
+   },
+   "all": {
+    "rounds": 210,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 6655915.6,
+     "capacity": 4634839.2,
+     "trend15": 4513543.9,
+     "trend5": 1985873.9,
+     "missing_history": 543.6,
+     "habit": 47717716.7,
+     "h": 11576952.2,
+     "hour_dec": 3764084.6,
+     "day_type": 256861.0,
+     "nbr_fill": 3098108.1,
+     "nbr_t15": 3988906.3,
+     "docks_disabled": 256761.9,
+     "bikes_disabled": 1804889.1,
+     "ebikes": 5607675.8
+    }
+   }
+  },
+  "bikes/split 2": {
+   "today": {
+    "rounds": 141,
+    "seconds": 28,
+    "importance_gain": {
+     "n": 10025205.5,
+     "capacity": 4435210.4,
+     "trend15": 3650514.9,
+     "trend5": 1963665.9,
+     "missing_history": 22936.1,
+     "habit": 43573039.6,
+     "h": 10300728.5,
+     "hour_dec": 3695887.6,
+     "day_type": 288880.7
+    }
+   },
+   "neighbours": {
+    "rounds": 138,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 9864922.9,
+     "capacity": 4158717.2,
+     "trend15": 3511157.2,
+     "trend5": 1791671.2,
+     "missing_history": 1256.5,
+     "habit": 43532633.2,
+     "h": 10342795.6,
+     "hour_dec": 3212027.0,
+     "day_type": 159145.1,
+     "nbr_fill": 2729970.8,
+     "nbr_t15": 2646817.1
+    }
+   },
+   "broken": {
+    "rounds": 218,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 10487516.4,
+     "capacity": 4890438.6,
+     "trend15": 3782265.8,
+     "trend5": 2012513.4,
+     "missing_history": 26280.3,
+     "habit": 44062983.5,
+     "h": 10406307.8,
+     "hour_dec": 4121076.8,
+     "day_type": 395334.0,
+     "docks_disabled": 446255.0,
+     "bikes_disabled": 2176419.7
+    }
+   },
+   "ebikes": {
+    "rounds": 126,
+    "seconds": 28,
+    "importance_gain": {
+     "n": 6072800.6,
+     "capacity": 4167465.6,
+     "trend15": 3539104.2,
+     "trend5": 1837229.2,
+     "missing_history": 18165.4,
+     "habit": 43533133.8,
+     "h": 10452179.2,
+     "hour_dec": 3320360.3,
+     "day_type": 268147.0,
+     "ebikes": 5931956.0
+    }
+   },
+   "all": {
+    "rounds": 224,
+    "seconds": 47,
+    "importance_gain": {
+     "n": 6566707.9,
+     "capacity": 4482202.8,
+     "trend15": 3488646.0,
+     "trend5": 1796063.6,
+     "missing_history": 155.6,
+     "habit": 44040127.5,
+     "h": 10622503.5,
+     "hour_dec": 3530642.9,
+     "day_type": 244642.6,
+     "nbr_fill": 3163802.7,
+     "nbr_t15": 3068214.9,
+     "docks_disabled": 385050.2,
+     "bikes_disabled": 1896381.0,
+     "ebikes": 6017545.4
+    }
+   }
+  },
+  "bikes/split 3": {
+   "today": {
+    "rounds": 135,
+    "seconds": 28,
+    "importance_gain": {
+     "n": 9494980.8,
+     "capacity": 4359042.0,
+     "trend15": 4861797.9,
+     "trend5": 2227684.4,
+     "missing_history": 25122.5,
+     "habit": 42978767.2,
+     "h": 10114503.7,
+     "hour_dec": 4156652.5,
+     "day_type": 284746.8
+    }
+   },
+   "neighbours": {
+    "rounds": 172,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 9808210.2,
+     "capacity": 4405815.0,
+     "trend15": 4569329.7,
+     "trend5": 1956793.4,
+     "missing_history": 0.0,
+     "habit": 43108191.4,
+     "h": 10187230.4,
+     "hour_dec": 4062332.1,
+     "day_type": 257828.3,
+     "nbr_fill": 2854554.9,
+     "nbr_t15": 4126801.4
+    }
+   },
+   "broken": {
+    "rounds": 135,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 9331996.1,
+     "capacity": 4103653.0,
+     "trend15": 4718036.4,
+     "trend5": 2117570.0,
+     "missing_history": 17300.2,
+     "habit": 42875664.8,
+     "h": 10127817.7,
+     "hour_dec": 4015470.9,
+     "day_type": 284865.0,
+     "docks_disabled": 226023.3,
+     "bikes_disabled": 1581826.2
+    }
+   },
+   "ebikes": {
+    "rounds": 72,
+    "seconds": 19,
+    "importance_gain": {
+     "n": 5728293.5,
+     "capacity": 3514865.4,
+     "trend15": 4342972.1,
+     "trend5": 1822014.5,
+     "missing_history": 16025.6,
+     "habit": 42363267.9,
+     "h": 10089559.0,
+     "hour_dec": 3113894.8,
+     "day_type": 193975.6,
+     "ebikes": 4798057.9
+    }
+   },
+   "all": {
+    "rounds": 125,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 6219910.9,
+     "capacity": 3805042.5,
+     "trend15": 4136882.3,
+     "trend5": 1611967.2,
+     "missing_history": 0.0,
+     "habit": 42659626.3,
+     "h": 10246420.0,
+     "hour_dec": 3444895.1,
+     "day_type": 187293.7,
+     "nbr_fill": 2387599.7,
+     "nbr_t15": 3870113.8,
+     "docks_disabled": 207421.1,
+     "bikes_disabled": 1352692.1,
+     "ebikes": 4815732.6
+    }
+   }
+  },
+  "docks/split 4": {
+   "today": {
+    "rounds": 197,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 11500598.0,
+     "capacity": 4641912.2,
+     "trend15": 3297142.9,
+     "trend5": 1627118.6,
+     "missing_history": 4100.0,
+     "habit": 48516904.8,
+     "h": 12172523.0,
+     "hour_dec": 4654019.4,
+     "day_type": 846283.3
+    }
+   },
+   "neighbours": {
+    "rounds": 206,
+    "seconds": 41,
+    "importance_gain": {
+     "n": 11462377.0,
+     "capacity": 4445790.0,
+     "trend15": 3056907.1,
+     "trend5": 1477448.8,
+     "missing_history": 0.0,
+     "habit": 48328120.2,
+     "h": 12329182.5,
+     "hour_dec": 4028895.8,
+     "day_type": 736045.4,
+     "nbr_fill": 3537618.5,
+     "nbr_t15": 3407379.1
+    }
+   },
+   "broken": {
+    "rounds": 192,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 11390334.1,
+     "capacity": 4617945.4,
+     "trend15": 3226539.4,
+     "trend5": 1623742.6,
+     "missing_history": 1864.3,
+     "habit": 48482212.8,
+     "h": 12186718.8,
+     "hour_dec": 4644326.4,
+     "day_type": 839758.2,
+     "docks_disabled": 400303.1,
+     "bikes_disabled": 1040806.4
+    }
+   },
+   "all": {
+    "rounds": 147,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 11081623.2,
+     "capacity": 4019260.7,
+     "trend15": 2883310.9,
+     "trend5": 1281588.9,
+     "missing_history": 0.0,
+     "habit": 47932160.3,
+     "h": 12199343.2,
+     "hour_dec": 3688625.3,
+     "day_type": 679001.6,
+     "nbr_fill": 3000214.8,
+     "nbr_t15": 3096438.2,
+     "docks_disabled": 405494.9,
+     "bikes_disabled": 598929.9
+    }
+   }
+  },
+  "docks/split 5": {
+   "today": {
+    "rounds": 139,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 9811876.4,
+     "capacity": 3764736.9,
+     "trend15": 3777818.9,
+     "trend5": 1539384.9,
+     "missing_history": 9385.4,
+     "habit": 41385940.9,
+     "h": 10245950.1,
+     "hour_dec": 4053320.4,
+     "day_type": 369503.5
+    }
+   },
+   "neighbours": {
+    "rounds": 181,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 10087234.2,
+     "capacity": 4001910.8,
+     "trend15": 3312293.1,
+     "trend5": 1393265.5,
+     "missing_history": 0.0,
+     "habit": 41558070.7,
+     "h": 10368726.9,
+     "hour_dec": 3742993.4,
+     "day_type": 336422.0,
+     "nbr_fill": 3299354.0,
+     "nbr_t15": 3886981.8
+    }
+   },
+   "broken": {
+    "rounds": 132,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 9628426.7,
+     "capacity": 3641591.7,
+     "trend15": 3748973.3,
+     "trend5": 1522609.5,
+     "missing_history": 6214.7,
+     "habit": 41323050.6,
+     "h": 10235115.7,
+     "hour_dec": 3962396.4,
+     "day_type": 338332.9,
+     "docks_disabled": 390654.8,
+     "bikes_disabled": 689921.3
+    }
+   },
+   "all": {
+    "rounds": 152,
+    "seconds": 35,
+    "importance_gain": {
+     "n": 9732650.6,
+     "capacity": 3740696.1,
+     "trend15": 3272354.4,
+     "trend5": 1328718.6,
+     "missing_history": 0.0,
+     "habit": 41292364.4,
+     "h": 10322217.6,
+     "hour_dec": 3527318.1,
+     "day_type": 252588.1,
+     "nbr_fill": 3053462.6,
+     "nbr_t15": 3686311.5,
+     "docks_disabled": 391151.0,
+     "bikes_disabled": 607316.8
+    }
+   }
+  },
+  "docks/split 6": {
+   "today": {
+    "rounds": 113,
+    "seconds": 25,
+    "importance_gain": {
+     "n": 10596775.9,
+     "capacity": 3947123.4,
+     "trend15": 3739883.5,
+     "trend5": 1530187.0,
+     "missing_history": 18501.3,
+     "habit": 48438434.0,
+     "h": 12050923.2,
+     "hour_dec": 4134803.2,
+     "day_type": 305229.7
+    }
+   },
+   "neighbours": {
+    "rounds": 136,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 10968507.2,
+     "capacity": 4048819.0,
+     "trend15": 3357258.0,
+     "trend5": 1367574.0,
+     "missing_history": 0.0,
+     "habit": 48404228.0,
+     "h": 12135236.7,
+     "hour_dec": 3864332.3,
+     "day_type": 230301.6,
+     "nbr_fill": 3079692.9,
+     "nbr_t15": 3614401.6
+    }
+   },
+   "broken": {
+    "rounds": 241,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 11757153.5,
+     "capacity": 4994155.4,
+     "trend15": 4303619.2,
+     "trend5": 1882711.6,
+     "missing_history": 27618.1,
+     "habit": 49481374.7,
+     "h": 12210947.8,
+     "hour_dec": 5286824.2,
+     "day_type": 399378.3,
+     "docks_disabled": 559240.3,
+     "bikes_disabled": 1177928.7
+    }
+   },
+   "all": {
+    "rounds": 217,
+    "seconds": 46,
+    "importance_gain": {
+     "n": 11462432.7,
+     "capacity": 4583465.7,
+     "trend15": 3655949.6,
+     "trend5": 1569232.0,
+     "missing_history": 0.0,
+     "habit": 48905886.3,
+     "h": 12319345.6,
+     "hour_dec": 4592707.3,
+     "day_type": 301846.0,
+     "nbr_fill": 3605838.2,
+     "nbr_t15": 3984175.5,
+     "docks_disabled": 470053.6,
+     "bikes_disabled": 836594.2
+    }
+   }
+  },
+  "docks/split 7": {
+   "today": {
+    "rounds": 80,
+    "seconds": 21,
+    "importance_gain": {
+     "n": 8927734.2,
+     "capacity": 3274923.5,
+     "trend15": 3543060.2,
+     "trend5": 1352996.1,
+     "missing_history": 16864.9,
+     "habit": 39988725.0,
+     "h": 9816921.6,
+     "hour_dec": 3146086.4,
+     "day_type": 293092.9
+    }
+   },
+   "neighbours": {
+    "rounds": 152,
+    "seconds": 32,
+    "importance_gain": {
+     "n": 9435631.9,
+     "capacity": 3728100.1,
+     "trend15": 3503671.5,
+     "trend5": 1425735.0,
+     "missing_history": 0.0,
+     "habit": 40465958.8,
+     "h": 10090410.7,
+     "hour_dec": 3610185.7,
+     "day_type": 298361.5,
+     "nbr_fill": 2935843.1,
+     "nbr_t15": 3368632.4
+    }
+   },
+   "broken": {
+    "rounds": 163,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 9725247.7,
+     "capacity": 4041957.7,
+     "trend15": 3950815.0,
+     "trend5": 1577663.8,
+     "missing_history": 22779.8,
+     "habit": 40764425.9,
+     "h": 9949138.0,
+     "hour_dec": 4089054.6,
+     "day_type": 408936.7,
+     "docks_disabled": 416654.5,
+     "bikes_disabled": 835881.6
+    }
+   },
+   "all": {
+    "rounds": 227,
+    "seconds": 43,
+    "importance_gain": {
+     "n": 9923790.4,
+     "capacity": 4223879.9,
+     "trend15": 3691752.8,
+     "trend5": 1513589.7,
+     "missing_history": 0.0,
+     "habit": 40941358.7,
+     "h": 10144301.3,
+     "hour_dec": 4107967.3,
+     "day_type": 382312.3,
+     "nbr_fill": 3300827.7,
+     "nbr_t15": 3660159.7,
+     "docks_disabled": 521484.6,
+     "bikes_disabled": 729433.4
+    }
+   }
+  },
+  "docks/split 8": {
+   "today": {
+    "rounds": 212,
+    "seconds": 39,
+    "importance_gain": {
+     "n": 9666083.0,
+     "capacity": 4122539.0,
+     "trend15": 4254368.5,
+     "trend5": 1847588.7,
+     "missing_history": 15418.2,
+     "habit": 37955439.2,
+     "h": 9403092.6,
+     "hour_dec": 4282710.8,
+     "day_type": 511972.0
+    }
+   },
+   "neighbours": {
+    "rounds": 126,
+    "seconds": 32,
+    "importance_gain": {
+     "n": 8959113.4,
+     "capacity": 3328970.0,
+     "trend15": 3528439.4,
+     "trend5": 1323137.1,
+     "missing_history": 0.0,
+     "habit": 37178996.0,
+     "h": 9453871.5,
+     "hour_dec": 3258651.0,
+     "day_type": 336473.9,
+     "nbr_fill": 2706050.7,
+     "nbr_t15": 3589535.1
+    }
+   },
+   "broken": {
+    "rounds": 197,
+    "seconds": 39,
+    "importance_gain": {
+     "n": 9708577.8,
+     "capacity": 3917931.2,
+     "trend15": 4301566.3,
+     "trend5": 1874627.7,
+     "missing_history": 12993.3,
+     "habit": 37803767.2,
+     "h": 9407957.7,
+     "hour_dec": 4275688.5,
+     "day_type": 513012.5,
+     "docks_disabled": 509231.8,
+     "bikes_disabled": 944256.8
+    }
+   },
+   "all": {
+    "rounds": 136,
+    "seconds": 53,
+    "importance_gain": {
+     "n": 8955393.4,
+     "capacity": 3326744.4,
+     "trend15": 3563151.6,
+     "trend5": 1396118.0,
+     "missing_history": 0.0,
+     "habit": 37341318.4,
+     "h": 9425548.1,
+     "hour_dec": 3435840.4,
+     "day_type": 330644.0,
+     "nbr_fill": 2739659.6,
+     "nbr_t15": 3691510.2,
+     "docks_disabled": 434915.4,
+     "bikes_disabled": 527735.9
+    }
+   }
+  },
+  "docks/split 9": {
+   "today": {
+    "rounds": 159,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 10289871.6,
+     "capacity": 4227206.5,
+     "trend15": 3773858.8,
+     "trend5": 1637266.0,
+     "missing_history": 1303.0,
+     "habit": 44571830.1,
+     "h": 11165475.9,
+     "hour_dec": 3961504.9,
+     "day_type": 354659.0
+    }
+   },
+   "neighbours": {
+    "rounds": 224,
+    "seconds": 49,
+    "importance_gain": {
+     "n": 10697404.7,
+     "capacity": 4456818.2,
+     "trend15": 3392066.4,
+     "trend5": 1524378.9,
+     "missing_history": 312.4,
+     "habit": 44770053.9,
+     "h": 11309559.2,
+     "hour_dec": 3920544.9,
+     "day_type": 302070.0,
+     "nbr_fill": 3606056.2,
+     "nbr_t15": 3668841.7
+    }
+   },
+   "broken": {
+    "rounds": 145,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 10162602.7,
+     "capacity": 4015286.3,
+     "trend15": 3754466.1,
+     "trend5": 1540020.5,
+     "missing_history": 0.0,
+     "habit": 44503703.2,
+     "h": 11133162.1,
+     "hour_dec": 3703061.3,
+     "day_type": 316314.8,
+     "docks_disabled": 286922.2,
+     "bikes_disabled": 759343.5
+    }
+   },
+   "all": {
+    "rounds": 278,
+    "seconds": 57,
+    "importance_gain": {
+     "n": 11013841.6,
+     "capacity": 4637889.4,
+     "trend15": 3547739.3,
+     "trend5": 1566471.2,
+     "missing_history": 0.0,
+     "habit": 45024653.2,
+     "h": 11388812.1,
+     "hour_dec": 4185962.2,
+     "day_type": 344713.5,
+     "nbr_fill": 3915963.1,
+     "nbr_t15": 3860399.8,
+     "docks_disabled": 318451.6,
+     "bikes_disabled": 941273.3
+    }
+   }
+  },
+  "docks/split 10": {
+   "today": {
+    "rounds": 122,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 9727697.6,
+     "capacity": 4084265.3,
+     "trend15": 2993963.2,
+     "trend5": 1305756.3,
+     "missing_history": 2819.9,
+     "habit": 44521480.1,
+     "h": 10605731.3,
+     "hour_dec": 3810749.3,
+     "day_type": 323754.5
+    }
+   },
+   "neighbours": {
+    "rounds": 114,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 9875268.3,
+     "capacity": 3576356.1,
+     "trend15": 2678825.2,
+     "trend5": 1066139.5,
+     "missing_history": 0.0,
+     "habit": 44294491.7,
+     "h": 10651700.1,
+     "hour_dec": 3433886.6,
+     "day_type": 273624.7,
+     "nbr_fill": 2926489.0,
+     "nbr_t15": 2795775.7
+    }
+   },
+   "broken": {
+    "rounds": 140,
+    "seconds": 35,
+    "importance_gain": {
+     "n": 9860713.8,
+     "capacity": 4118563.8,
+     "trend15": 3004009.7,
+     "trend5": 1362634.6,
+     "missing_history": 1413.1,
+     "habit": 44776920.6,
+     "h": 10604852.0,
+     "hour_dec": 4022624.9,
+     "day_type": 316396.6,
+     "docks_disabled": 483555.6,
+     "bikes_disabled": 879263.3
+    }
+   },
+   "all": {
+    "rounds": 113,
+    "seconds": 32,
+    "importance_gain": {
+     "n": 9791649.6,
+     "capacity": 3565474.2,
+     "trend15": 2592349.4,
+     "trend5": 1025170.6,
+     "missing_history": 0.0,
+     "habit": 44381924.1,
+     "h": 10653783.0,
+     "hour_dec": 3471796.0,
+     "day_type": 263228.8,
+     "nbr_fill": 2715369.3,
+     "nbr_t15": 2781027.2,
+     "docks_disabled": 484356.4,
+     "bikes_disabled": 531033.9
+    }
+   }
+  },
+  "docks/week 3": {
+   "today": {
+    "rounds": 101,
+    "seconds": 16,
+    "importance_gain": {
+     "n": 6968411.5,
+     "capacity": 3020640.4,
+     "trend15": 1515622.2,
+     "trend5": 605366.0,
+     "missing_history": 0.0,
+     "habit": 33446844.1,
+     "h": 8010671.0,
+     "hour_dec": 2602982.2,
+     "day_type": 406133.3
+    }
+   },
+   "neighbours": {
+    "rounds": 169,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 7404246.8,
+     "capacity": 3351396.8,
+     "trend15": 1701800.6,
+     "trend5": 684303.4,
+     "missing_history": 0.0,
+     "habit": 33873511.9,
+     "h": 8107953.7,
+     "hour_dec": 2543321.0,
+     "day_type": 402790.5,
+     "nbr_fill": 2598530.6,
+     "nbr_t15": 1810166.6
+    }
+   },
+   "broken": {
+    "rounds": 161,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 7296460.1,
+     "capacity": 3490821.5,
+     "trend15": 1768962.4,
+     "trend5": 742166.2,
+     "missing_history": 451.2,
+     "habit": 33822310.5,
+     "h": 8063312.3,
+     "hour_dec": 2963917.7,
+     "day_type": 476399.6,
+     "docks_disabled": 384895.5,
+     "bikes_disabled": 673469.1
+    }
+   },
+   "all": {
+    "rounds": 139,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 7105049.4,
+     "capacity": 3066980.4,
+     "trend15": 1615406.1,
+     "trend5": 633212.3,
+     "missing_history": 399.2,
+     "habit": 33668245.6,
+     "h": 8088623.4,
+     "hour_dec": 2343360.6,
+     "day_type": 331633.2,
+     "nbr_fill": 2189624.9,
+     "nbr_t15": 1667306.7,
+     "docks_disabled": 356605.1,
+     "bikes_disabled": 492014.2
+    }
+   }
+  },
+  "docks/week 4": {
+   "today": {
+    "rounds": 120,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 9642814.7,
+     "capacity": 4268911.3,
+     "trend15": 2235759.6,
+     "trend5": 954017.6,
+     "missing_history": 1244.8,
+     "habit": 44736732.9,
+     "h": 10705944.3,
+     "hour_dec": 3465404.1,
+     "day_type": 422769.5
+    }
+   },
+   "neighbours": {
+    "rounds": 116,
+    "seconds": 24,
+    "importance_gain": {
+     "n": 9486637.3,
+     "capacity": 4030624.7,
+     "trend15": 2028360.4,
+     "trend5": 896138.7,
+     "missing_history": 0.0,
+     "habit": 44561434.1,
+     "h": 10862484.5,
+     "hour_dec": 2939437.3,
+     "day_type": 307965.0,
+     "nbr_fill": 2652408.6,
+     "nbr_t15": 1987458.8
+    }
+   },
+   "broken": {
+    "rounds": 139,
+    "seconds": 26,
+    "importance_gain": {
+     "n": 9652961.5,
+     "capacity": 4349956.3,
+     "trend15": 2323625.0,
+     "trend5": 1055393.6,
+     "missing_history": 1460.0,
+     "habit": 44876892.2,
+     "h": 10776870.7,
+     "hour_dec": 3682460.2,
+     "day_type": 450481.4,
+     "docks_disabled": 410813.9,
+     "bikes_disabled": 794538.1
+    }
+   },
+   "all": {
+    "rounds": 111,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 9380865.0,
+     "capacity": 3978068.7,
+     "trend15": 2045598.2,
+     "trend5": 879346.5,
+     "missing_history": 395.0,
+     "habit": 44597243.0,
+     "h": 10855240.3,
+     "hour_dec": 2896987.7,
+     "day_type": 313036.8,
+     "nbr_fill": 2590796.1,
+     "nbr_t15": 1970793.5,
+     "docks_disabled": 375274.1,
+     "bikes_disabled": 555925.8
+    }
+   }
+  },
+  "docks/week 5": {
+   "today": {
+    "rounds": 123,
+    "seconds": 26,
+    "importance_gain": {
+     "n": 10840933.2,
+     "capacity": 4533643.4,
+     "trend15": 2715681.2,
+     "trend5": 1296047.3,
+     "missing_history": 2626.2,
+     "habit": 50246917.8,
+     "h": 11958514.2,
+     "hour_dec": 4210527.7,
+     "day_type": 312542.3
+    }
+   },
+   "neighbours": {
+    "rounds": 158,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 10907727.4,
+     "capacity": 4815284.9,
+     "trend15": 2558647.3,
+     "trend5": 1223757.0,
+     "missing_history": 0.0,
+     "habit": 50396704.1,
+     "h": 12002029.1,
+     "hour_dec": 3980485.5,
+     "day_type": 249317.1,
+     "nbr_fill": 3414301.0,
+     "nbr_t15": 2719682.9
+    }
+   },
+   "broken": {
+    "rounds": 164,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 11119213.8,
+     "capacity": 4826195.3,
+     "trend15": 3011900.1,
+     "trend5": 1381094.3,
+     "missing_history": 1832.8,
+     "habit": 50581730.2,
+     "h": 12013935.8,
+     "hour_dec": 4649982.4,
+     "day_type": 349311.5,
+     "docks_disabled": 337238.5,
+     "bikes_disabled": 932707.7
+    }
+   },
+   "all": {
+    "rounds": 176,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 11008342.9,
+     "capacity": 4847724.1,
+     "trend15": 2720069.3,
+     "trend5": 1238499.9,
+     "missing_history": 0.0,
+     "habit": 50503612.5,
+     "h": 12070243.3,
+     "hour_dec": 4140996.0,
+     "day_type": 274981.8,
+     "nbr_fill": 3513827.1,
+     "nbr_t15": 2809819.4,
+     "docks_disabled": 330641.6,
+     "bikes_disabled": 704291.6
+    }
+   }
+  },
+  "docks/week 6": {
+   "today": {
+    "rounds": 162,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 13325917.8,
+     "capacity": 5739125.5,
+     "trend15": 3406029.1,
+     "trend5": 1567419.3,
+     "missing_history": 5241.7,
+     "habit": 60366582.1,
+     "h": 14346269.6,
+     "hour_dec": 5043479.3,
+     "day_type": 441465.0
+    }
+   },
+   "neighbours": {
+    "rounds": 200,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 13728922.5,
+     "capacity": 5703161.8,
+     "trend15": 3260368.6,
+     "trend5": 1505295.9,
+     "missing_history": 0.0,
+     "habit": 60330842.1,
+     "h": 14513197.1,
+     "hour_dec": 4718538.6,
+     "day_type": 355613.5,
+     "nbr_fill": 4277734.2,
+     "nbr_t15": 3458446.9
+    }
+   },
+   "broken": {
+    "rounds": 138,
+    "seconds": 35,
+    "importance_gain": {
+     "n": 13055743.0,
+     "capacity": 5427361.8,
+     "trend15": 3289437.5,
+     "trend5": 1447760.2,
+     "missing_history": 5084.0,
+     "habit": 60122447.0,
+     "h": 14317519.0,
+     "hour_dec": 4833353.9,
+     "day_type": 367395.3,
+     "docks_disabled": 345054.4,
+     "bikes_disabled": 876111.3
+    }
+   },
+   "all": {
+    "rounds": 251,
+    "seconds": 54,
+    "importance_gain": {
+     "n": 14084199.0,
+     "capacity": 5919331.5,
+     "trend15": 3467723.1,
+     "trend5": 1658755.8,
+     "missing_history": 507.8,
+     "habit": 60647382.1,
+     "h": 14626897.7,
+     "hour_dec": 5121688.5,
+     "day_type": 356279.2,
+     "nbr_fill": 4578285.1,
+     "nbr_t15": 3611403.4,
+     "docks_disabled": 447933.5,
+     "bikes_disabled": 1024314.8
+    }
+   }
+  },
+  "bikes/split 4": {
+   "today": {
+    "rounds": 132,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 10332233.1,
+     "capacity": 4744903.2,
+     "trend15": 3517742.8,
+     "trend5": 1664494.3,
+     "missing_history": 0.0,
+     "habit": 46799438.0,
+     "h": 11272316.4,
+     "hour_dec": 3883521.0,
+     "day_type": 765549.5
+    }
+   },
+   "neighbours": {
+    "rounds": 165,
+    "seconds": 40,
+    "importance_gain": {
+     "n": 10604123.6,
+     "capacity": 4732154.1,
+     "trend15": 3683990.6,
+     "trend5": 1690509.6,
+     "missing_history": 0.0,
+     "habit": 46997525.6,
+     "h": 11337047.0,
+     "hour_dec": 3679667.7,
+     "day_type": 656198.9,
+     "nbr_fill": 2857689.6,
+     "nbr_t15": 2941999.1
+    }
+   },
+   "broken": {
+    "rounds": 202,
+    "seconds": 48,
+    "importance_gain": {
+     "n": 10919696.0,
+     "capacity": 5171709.3,
+     "trend15": 3862814.7,
+     "trend5": 1771025.0,
+     "missing_history": 4755.8,
+     "habit": 47373294.0,
+     "h": 11383249.6,
+     "hour_dec": 4337007.3,
+     "day_type": 853046.1,
+     "docks_disabled": 355290.8,
+     "bikes_disabled": 1626590.2
+    }
+   },
+   "ebikes": {
+    "rounds": 92,
+    "seconds": 25,
+    "importance_gain": {
+     "n": 6103106.3,
+     "capacity": 4136365.4,
+     "trend15": 3247253.9,
+     "trend5": 1463007.7,
+     "missing_history": 2985.0,
+     "habit": 46511366.3,
+     "h": 11344058.3,
+     "hour_dec": 3302243.7,
+     "day_type": 712521.7,
+     "ebikes": 5733805.9
+    }
+   },
+   "all": {
+    "rounds": 282,
+    "seconds": 68,
+    "importance_gain": {
+     "n": 7145945.2,
+     "capacity": 5217253.8,
+     "trend15": 3733496.8,
+     "trend5": 1712259.2,
+     "missing_history": 726.6,
+     "habit": 47656337.8,
+     "h": 11662351.4,
+     "hour_dec": 4051492.9,
+     "day_type": 706635.8,
+     "nbr_fill": 3706543.1,
+     "nbr_t15": 3584488.0,
+     "docks_disabled": 367737.8,
+     "bikes_disabled": 1645858.6,
+     "ebikes": 6465978.3
+    }
+   }
+  },
+  "bikes/split 5": {
+   "today": {
+    "rounds": 181,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 9394316.8,
+     "capacity": 4456431.8,
+     "trend15": 4427556.9,
+     "trend5": 2033997.8,
+     "missing_history": 14046.1,
+     "habit": 40331254.3,
+     "h": 9708703.1,
+     "hour_dec": 4259414.5,
+     "day_type": 423713.4
+    }
+   },
+   "neighbours": {
+    "rounds": 143,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 9059450.2,
+     "capacity": 3924883.5,
+     "trend15": 3834907.1,
+     "trend5": 1626187.5,
+     "missing_history": 0.0,
+     "habit": 40105328.5,
+     "h": 9666383.7,
+     "hour_dec": 3470599.6,
+     "day_type": 245360.6,
+     "nbr_fill": 2674348.9,
+     "nbr_t15": 3618883.9
+    }
+   },
+   "broken": {
+    "rounds": 159,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 9010015.3,
+     "capacity": 4150367.5,
+     "trend15": 4158391.9,
+     "trend5": 1872330.6,
+     "missing_history": 13312.2,
+     "habit": 40145694.9,
+     "h": 9699016.2,
+     "hour_dec": 3864715.0,
+     "day_type": 375186.9,
+     "docks_disabled": 358230.9,
+     "bikes_disabled": 1678422.1
+    }
+   },
+   "ebikes": {
+    "rounds": 104,
+    "seconds": 26,
+    "importance_gain": {
+     "n": 5966525.7,
+     "capacity": 3804897.7,
+     "trend15": 3887604.1,
+     "trend5": 1676602.2,
+     "missing_history": 9198.1,
+     "habit": 39822057.3,
+     "h": 9687092.0,
+     "hour_dec": 3309190.0,
+     "day_type": 305701.2,
+     "ebikes": 4571670.3
+    }
+   },
+   "all": {
+    "rounds": 160,
+    "seconds": 39,
+    "importance_gain": {
+     "n": 6008346.2,
+     "capacity": 3895637.9,
+     "trend15": 3618766.5,
+     "trend5": 1510985.1,
+     "missing_history": 645.2,
+     "habit": 40139367.2,
+     "h": 9830497.9,
+     "hour_dec": 3153447.5,
+     "day_type": 256202.1,
+     "nbr_fill": 2686853.3,
+     "nbr_t15": 3713387.6,
+     "docks_disabled": 330151.3,
+     "bikes_disabled": 1496764.0,
+     "ebikes": 4739071.8
+    }
+   }
+  },
+  "bikes/split 6": {
+   "today": {
+    "rounds": 90,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 9789054.1,
+     "capacity": 4181934.5,
+     "trend15": 4571350.6,
+     "trend5": 2034217.7,
+     "missing_history": 13208.5,
+     "habit": 47026517.2,
+     "h": 11311390.1,
+     "hour_dec": 3693159.0,
+     "day_type": 252272.8
+    }
+   },
+   "neighbours": {
+    "rounds": 160,
+    "seconds": 37,
+    "importance_gain": {
+     "n": 10324407.9,
+     "capacity": 4590925.0,
+     "trend15": 4787944.2,
+     "trend5": 1987284.1,
+     "missing_history": 0.0,
+     "habit": 47617949.9,
+     "h": 11485208.7,
+     "hour_dec": 3985385.1,
+     "day_type": 241141.3,
+     "nbr_fill": 2979800.0,
+     "nbr_t15": 3643659.2
+    }
+   },
+   "broken": {
+    "rounds": 116,
+    "seconds": 28,
+    "importance_gain": {
+     "n": 9968864.7,
+     "capacity": 4363330.1,
+     "trend15": 4585439.6,
+     "trend5": 2116923.6,
+     "missing_history": 18366.6,
+     "habit": 47272765.3,
+     "h": 11327786.4,
+     "hour_dec": 3892139.2,
+     "day_type": 239563.7,
+     "docks_disabled": 281466.1,
+     "bikes_disabled": 1759358.7
+    }
+   },
+   "ebikes": {
+    "rounds": 60,
+    "seconds": 18,
+    "importance_gain": {
+     "n": 5998012.9,
+     "capacity": 3665669.0,
+     "trend15": 4236571.2,
+     "trend5": 1768657.9,
+     "missing_history": 14424.1,
+     "habit": 46586866.8,
+     "h": 11362701.3,
+     "hour_dec": 3051417.3,
+     "day_type": 195326.1,
+     "ebikes": 5079148.0
+    }
+   },
+   "all": {
+    "rounds": 137,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 6660099.8,
+     "capacity": 4289706.7,
+     "trend15": 4269122.1,
+     "trend5": 1778808.4,
+     "missing_history": 0.0,
+     "habit": 47376495.3,
+     "h": 11586377.0,
+     "hour_dec": 3500653.7,
+     "day_type": 203484.7,
+     "nbr_fill": 2669271.5,
+     "nbr_t15": 3463522.1,
+     "docks_disabled": 269269.8,
+     "bikes_disabled": 1577249.5,
+     "ebikes": 5419513.7
+    }
+   }
+  },
+  "bikes/split 7": {
+   "today": {
+    "rounds": 64,
+    "seconds": 18,
+    "importance_gain": {
+     "n": 7994778.5,
+     "capacity": 3211224.7,
+     "trend15": 4607785.6,
+     "trend5": 1979695.7,
+     "missing_history": 18506.2,
+     "habit": 38676354.8,
+     "h": 9147869.1,
+     "hour_dec": 2788507.0,
+     "day_type": 225872.8
+    }
+   },
+   "neighbours": {
+    "rounds": 120,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 8392396.6,
+     "capacity": 3834437.5,
+     "trend15": 4963109.1,
+     "trend5": 1978109.3,
+     "missing_history": 0.0,
+     "habit": 39315864.4,
+     "h": 9242663.2,
+     "hour_dec": 3170521.7,
+     "day_type": 199893.4,
+     "nbr_fill": 2392324.3,
+     "nbr_t15": 3322256.5
+    }
+   },
+   "broken": {
+    "rounds": 90,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 8275860.1,
+     "capacity": 3402864.1,
+     "trend15": 4725923.8,
+     "trend5": 2001171.9,
+     "missing_history": 20421.0,
+     "habit": 39006170.8,
+     "h": 9163144.8,
+     "hour_dec": 3043865.9,
+     "day_type": 243177.7,
+     "docks_disabled": 237376.3,
+     "bikes_disabled": 1661624.3
+    }
+   },
+   "ebikes": {
+    "rounds": 114,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 5578415.3,
+     "capacity": 3748040.7,
+     "trend15": 5119170.8,
+     "trend5": 2199229.5,
+     "missing_history": 17183.5,
+     "habit": 39254706.7,
+     "h": 9312380.8,
+     "hour_dec": 3319276.5,
+     "day_type": 266702.8,
+     "ebikes": 4888196.5
+    }
+   },
+   "all": {
+    "rounds": 128,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 5441682.8,
+     "capacity": 3686928.6,
+     "trend15": 4628493.4,
+     "trend5": 1825279.4,
+     "missing_history": 0.0,
+     "habit": 39305323.5,
+     "h": 9424928.4,
+     "hour_dec": 3097383.9,
+     "day_type": 175450.5,
+     "nbr_fill": 2415226.3,
+     "nbr_t15": 3285329.5,
+     "docks_disabled": 258844.1,
+     "bikes_disabled": 1638480.1,
+     "ebikes": 4620887.9
+    }
+   }
+  },
+  "bikes/split 8": {
+   "today": {
+    "rounds": 168,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 8719280.5,
+     "capacity": 3908070.6,
+     "trend15": 5320705.0,
+     "trend5": 2331489.6,
+     "missing_history": 15466.1,
+     "habit": 36571069.3,
+     "h": 8707248.8,
+     "hour_dec": 3667822.0,
+     "day_type": 418205.6
+    }
+   },
+   "neighbours": {
+    "rounds": 141,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 8470334.7,
+     "capacity": 3471057.1,
+     "trend15": 4913055.6,
+     "trend5": 1905489.8,
+     "missing_history": 0.0,
+     "habit": 36314823.4,
+     "h": 8670288.6,
+     "hour_dec": 3261596.3,
+     "day_type": 307172.7,
+     "nbr_fill": 2581991.1,
+     "nbr_t15": 3537653.8
+    }
+   },
+   "broken": {
+    "rounds": 294,
+    "seconds": 57,
+    "importance_gain": {
+     "n": 9430413.9,
+     "capacity": 4637000.2,
+     "trend15": 5687866.5,
+     "trend5": 2565639.5,
+     "missing_history": 22093.8,
+     "habit": 37340708.1,
+     "h": 8877856.8,
+     "hour_dec": 4322913.6,
+     "day_type": 557797.7,
+     "docks_disabled": 392094.7,
+     "bikes_disabled": 2405572.0
+    }
+   },
+   "ebikes": {
+    "rounds": 213,
+    "seconds": 39,
+    "importance_gain": {
+     "n": 6496173.1,
+     "capacity": 4101011.1,
+     "trend15": 5325261.4,
+     "trend5": 2470025.9,
+     "missing_history": 21366.7,
+     "habit": 36944512.3,
+     "h": 8765766.3,
+     "hour_dec": 3885215.4,
+     "day_type": 433751.7,
+     "ebikes": 4892068.7
+    }
+   },
+   "all": {
+    "rounds": 181,
+    "seconds": 41,
+    "importance_gain": {
+     "n": 5940576.5,
+     "capacity": 3476910.4,
+     "trend15": 4660869.0,
+     "trend5": 1952227.4,
+     "missing_history": 0.0,
+     "habit": 36612825.9,
+     "h": 8847583.1,
+     "hour_dec": 3230377.0,
+     "day_type": 324778.7,
+     "nbr_fill": 2810754.2,
+     "nbr_t15": 3746584.6,
+     "docks_disabled": 274381.6,
+     "bikes_disabled": 1839808.4,
+     "ebikes": 4410288.5
+    }
+   }
+  },
+  "bikes/split 9": {
+   "today": {
+    "rounds": 122,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 9670804.8,
+     "capacity": 4315292.1,
+     "trend15": 4364665.5,
+     "trend5": 1971389.9,
+     "missing_history": 0.0,
+     "habit": 43379692.6,
+     "h": 10446630.2,
+     "hour_dec": 3653317.0,
+     "day_type": 272629.0
+    }
+   },
+   "neighbours": {
+    "rounds": 162,
+    "seconds": 33,
+    "importance_gain": {
+     "n": 9837519.8,
+     "capacity": 4331407.8,
+     "trend15": 4242393.3,
+     "trend5": 1943250.2,
+     "missing_history": 210.8,
+     "habit": 43641808.7,
+     "h": 10484962.7,
+     "hour_dec": 3669123.8,
+     "day_type": 220814.5,
+     "nbr_fill": 2910159.8,
+     "nbr_t15": 3435878.8
+    }
+   },
+   "broken": {
+    "rounds": 130,
+    "seconds": 32,
+    "importance_gain": {
+     "n": 9538170.2,
+     "capacity": 4041745.6,
+     "trend15": 4343105.7,
+     "trend5": 1843333.8,
+     "missing_history": 470.5,
+     "habit": 43321359.3,
+     "h": 10440177.4,
+     "hour_dec": 3585051.6,
+     "day_type": 248004.0,
+     "docks_disabled": 270320.2,
+     "bikes_disabled": 1550347.2
+    }
+   },
+   "ebikes": {
+    "rounds": 137,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 6161737.3,
+     "capacity": 4406124.4,
+     "trend15": 4406800.6,
+     "trend5": 1993743.0,
+     "missing_history": 600.7,
+     "habit": 43570948.7,
+     "h": 10574442.5,
+     "hour_dec": 3517418.2,
+     "day_type": 297388.2,
+     "ebikes": 5716021.2
+    }
+   },
+   "all": {
+    "rounds": 208,
+    "seconds": 49,
+    "importance_gain": {
+     "n": 6361472.3,
+     "capacity": 4314446.2,
+     "trend15": 4076760.5,
+     "trend5": 1803765.9,
+     "missing_history": 583.7,
+     "habit": 43776102.2,
+     "h": 10713229.5,
+     "hour_dec": 3526254.2,
+     "day_type": 240026.4,
+     "nbr_fill": 2993814.3,
+     "nbr_t15": 3674264.5,
+     "docks_disabled": 305629.1,
+     "bikes_disabled": 1700036.8,
+     "ebikes": 5774191.4
+    }
+   }
+  },
+  "bikes/split 10": {
+   "today": {
+    "rounds": 113,
+    "seconds": 25,
+    "importance_gain": {
+     "n": 8970990.2,
+     "capacity": 4139877.4,
+     "trend15": 3638698.3,
+     "trend5": 1752555.9,
+     "missing_history": 4745.6,
+     "habit": 42985388.2,
+     "h": 10204348.2,
+     "hour_dec": 3635817.6,
+     "day_type": 301859.3
+    }
+   },
+   "neighbours": {
+    "rounds": 153,
+    "seconds": 37,
+    "importance_gain": {
+     "n": 9152786.8,
+     "capacity": 4287955.7,
+     "trend15": 3639089.8,
+     "trend5": 1773748.8,
+     "missing_history": 1372.8,
+     "habit": 43360017.9,
+     "h": 10220558.5,
+     "hour_dec": 3630297.1,
+     "day_type": 269038.3,
+     "nbr_fill": 2687393.5,
+     "nbr_t15": 3073154.7
+    }
+   },
+   "broken": {
+    "rounds": 209,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 9549221.7,
+     "capacity": 4892574.6,
+     "trend15": 3991269.7,
+     "trend5": 1948046.4,
+     "missing_history": 7944.5,
+     "habit": 43772914.5,
+     "h": 10377967.4,
+     "hour_dec": 4456653.9,
+     "day_type": 386325.6,
+     "docks_disabled": 302364.7,
+     "bikes_disabled": 2241901.0
+    }
+   },
+   "ebikes": {
+    "rounds": 88,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 5802289.0,
+     "capacity": 3836351.1,
+     "trend15": 3330471.6,
+     "trend5": 1635152.1,
+     "missing_history": 2376.6,
+     "habit": 42810983.6,
+     "h": 10247922.4,
+     "hour_dec": 3137892.4,
+     "day_type": 242760.0,
+     "ebikes": 4659842.2
+    }
+   },
+   "all": {
+    "rounds": 198,
+    "seconds": 46,
+    "importance_gain": {
+     "n": 6455373.4,
+     "capacity": 4336464.6,
+     "trend15": 3451382.4,
+     "trend5": 1617557.4,
+     "missing_history": 569.1,
+     "habit": 43533840.4,
+     "h": 10454306.8,
+     "hour_dec": 3801622.4,
+     "day_type": 271338.6,
+     "nbr_fill": 2898197.1,
+     "nbr_t15": 3240250.9,
+     "docks_disabled": 261298.4,
+     "bikes_disabled": 1919060.8,
+     "ebikes": 5019183.4
+    }
+   }
+  },
+  "bikes/week 3": {
+   "today": {
+    "rounds": 85,
+    "seconds": 13,
+    "importance_gain": {
+     "n": 6690803.1,
+     "capacity": 2685250.5,
+     "trend15": 1728124.5,
+     "trend5": 685555.0,
+     "missing_history": 1185.3,
+     "habit": 32352863.6,
+     "h": 7567723.3,
+     "hour_dec": 2398369.6,
+     "day_type": 382826.9
+    }
+   },
+   "neighbours": {
+    "rounds": 119,
+    "seconds": 17,
+    "importance_gain": {
+     "n": 6906167.7,
+     "capacity": 2862509.1,
+     "trend15": 1900970.7,
+     "trend5": 801989.8,
+     "missing_history": 0.0,
+     "habit": 32671896.5,
+     "h": 7607140.5,
+     "hour_dec": 2344266.7,
+     "day_type": 354472.7,
+     "nbr_fill": 1981703.8,
+     "nbr_t15": 1607296.7
+    }
+   },
+   "broken": {
+    "rounds": 153,
+    "seconds": 20,
+    "importance_gain": {
+     "n": 7205296.3,
+     "capacity": 3178174.0,
+     "trend15": 1983609.1,
+     "trend5": 847310.4,
+     "missing_history": 1643.2,
+     "habit": 32928909.8,
+     "h": 7664799.2,
+     "hour_dec": 2957084.4,
+     "day_type": 499302.1,
+     "docks_disabled": 216834.0,
+     "bikes_disabled": 1235922.1
+    }
+   },
+   "ebikes": {
+    "rounds": 190,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 4668068.7,
+     "capacity": 3428336.0,
+     "trend15": 2088057.8,
+     "trend5": 973464.5,
+     "missing_history": 1377.7,
+     "habit": 33201225.8,
+     "h": 7806625.3,
+     "hour_dec": 3081251.3,
+     "day_type": 501585.3,
+     "ebikes": 4844641.6
+    }
+   },
+   "all": {
+    "rounds": 263,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 4446890.0,
+     "capacity": 3477610.8,
+     "trend15": 2127896.4,
+     "trend5": 906290.4,
+     "missing_history": 90.5,
+     "habit": 33424179.9,
+     "h": 7903052.8,
+     "hour_dec": 2767980.5,
+     "day_type": 504858.0,
+     "nbr_fill": 2620041.9,
+     "nbr_t15": 2074670.5,
+     "docks_disabled": 201641.7,
+     "bikes_disabled": 1262995.2,
+     "ebikes": 4744637.0
+    }
+   }
+  },
+  "bikes/week 4": {
+   "today": {
+    "rounds": 97,
+    "seconds": 17,
+    "importance_gain": {
+     "n": 9248454.5,
+     "capacity": 3720898.2,
+     "trend15": 2392517.4,
+     "trend5": 1202659.8,
+     "missing_history": 823.0,
+     "habit": 43495793.3,
+     "h": 10432878.4,
+     "hour_dec": 3185744.6,
+     "day_type": 377512.1
+    }
+   },
+   "neighbours": {
+    "rounds": 133,
+    "seconds": 23,
+    "importance_gain": {
+     "n": 9639490.4,
+     "capacity": 3764767.5,
+     "trend15": 2639208.5,
+     "trend5": 1228922.9,
+     "missing_history": 0.0,
+     "habit": 43798974.2,
+     "h": 10450862.6,
+     "hour_dec": 3078074.1,
+     "day_type": 363675.2,
+     "nbr_fill": 2568971.0,
+     "nbr_t15": 2100098.9
+    }
+   },
+   "broken": {
+    "rounds": 162,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 9776375.2,
+     "capacity": 4185618.9,
+     "trend15": 2596857.1,
+     "trend5": 1289720.7,
+     "missing_history": 323.5,
+     "habit": 43941226.3,
+     "h": 10473594.8,
+     "hour_dec": 3681418.1,
+     "day_type": 426309.5,
+     "docks_disabled": 358836.7,
+     "bikes_disabled": 1804995.7
+    }
+   },
+   "ebikes": {
+    "rounds": 104,
+    "seconds": 20,
+    "importance_gain": {
+     "n": 5320470.1,
+     "capacity": 3740151.3,
+     "trend15": 2237092.6,
+     "trend5": 1151163.8,
+     "missing_history": 0.0,
+     "habit": 43762389.7,
+     "h": 10478419.2,
+     "hour_dec": 3090863.7,
+     "day_type": 380788.9,
+     "ebikes": 6015053.8
+    }
+   },
+   "all": {
+    "rounds": 123,
+    "seconds": 26,
+    "importance_gain": {
+     "n": 5559903.1,
+     "capacity": 3657332.0,
+     "trend15": 2237019.3,
+     "trend5": 1077528.0,
+     "missing_history": 0.0,
+     "habit": 43607984.6,
+     "h": 10619510.0,
+     "hour_dec": 2527694.0,
+     "day_type": 237612.4,
+     "nbr_fill": 2415638.8,
+     "nbr_t15": 1950952.9,
+     "docks_disabled": 253828.3,
+     "bikes_disabled": 1407482.7,
+     "ebikes": 5848306.4
+    }
+   }
+  },
+  "bikes/week 5": {
+   "today": {
+    "rounds": 98,
+    "seconds": 22,
+    "importance_gain": {
+     "n": 10267306.7,
+     "capacity": 4214149.1,
+     "trend15": 3175920.1,
+     "trend5": 1592986.1,
+     "missing_history": 2844.7,
+     "habit": 48047028.1,
+     "h": 11522982.6,
+     "hour_dec": 4104399.7,
+     "day_type": 257989.6
+    }
+   },
+   "neighbours": {
+    "rounds": 106,
+    "seconds": 25,
+    "importance_gain": {
+     "n": 10244339.0,
+     "capacity": 4120594.5,
+     "trend15": 3052820.5,
+     "trend5": 1470754.0,
+     "missing_history": 0.0,
+     "habit": 48106036.7,
+     "h": 11557659.3,
+     "hour_dec": 3845626.4,
+     "day_type": 191429.5,
+     "nbr_fill": 2687245.7,
+     "nbr_t15": 2434803.9
+    }
+   },
+   "broken": {
+    "rounds": 59,
+    "seconds": 18,
+    "importance_gain": {
+     "n": 9454610.4,
+     "capacity": 3521065.4,
+     "trend15": 2768463.5,
+     "trend5": 1221136.2,
+     "missing_history": 1985.2,
+     "habit": 47490601.2,
+     "h": 11459340.1,
+     "hour_dec": 3283536.8,
+     "day_type": 143813.1,
+     "docks_disabled": 247972.0,
+     "bikes_disabled": 1420876.5
+    }
+   },
+   "ebikes": {
+    "rounds": 84,
+    "seconds": 21,
+    "importance_gain": {
+     "n": 6198124.1,
+     "capacity": 4059944.9,
+     "trend15": 2990336.0,
+     "trend5": 1481275.5,
+     "missing_history": 1672.8,
+     "habit": 47975083.7,
+     "h": 11610796.7,
+     "hour_dec": 3656393.0,
+     "day_type": 246693.3,
+     "ebikes": 5864621.9
+    }
+   },
+   "all": {
+    "rounds": 112,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 6260783.4,
+     "capacity": 4060368.4,
+     "trend15": 2858580.2,
+     "trend5": 1305530.8,
+     "missing_history": 312.3,
+     "habit": 47976018.2,
+     "h": 11779445.3,
+     "hour_dec": 3494869.5,
+     "day_type": 148050.7,
+     "nbr_fill": 2579852.2,
+     "nbr_t15": 2529218.1,
+     "docks_disabled": 256833.3,
+     "bikes_disabled": 1699211.8,
+     "ebikes": 5820461.5
+    }
+   }
+  },
+  "bikes/week 6": {
+   "today": {
+    "rounds": 115,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 12335462.0,
+     "capacity": 5364774.1,
+     "trend15": 4009601.2,
+     "trend5": 1812092.1,
+     "missing_history": 2764.6,
+     "habit": 58057887.5,
+     "h": 13740501.3,
+     "hour_dec": 4361066.1,
+     "day_type": 299341.0
+    }
+   },
+   "neighbours": {
+    "rounds": 105,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 12135286.9,
+     "capacity": 5074960.7,
+     "trend15": 3886965.6,
+     "trend5": 1633538.3,
+     "missing_history": 0.0,
+     "habit": 57715205.8,
+     "h": 13814167.0,
+     "hour_dec": 3929768.5,
+     "day_type": 202410.2,
+     "nbr_fill": 2979980.2,
+     "nbr_t15": 2777866.2
+    }
+   },
+   "broken": {
+    "rounds": 144,
+    "seconds": 147,
+    "importance_gain": {
+     "n": 12445125.9,
+     "capacity": 5441620.6,
+     "trend15": 4133793.5,
+     "trend5": 1778116.8,
+     "missing_history": 2390.5,
+     "habit": 58242705.3,
+     "h": 13825238.8,
+     "hour_dec": 4525675.2,
+     "day_type": 337678.8,
+     "docks_disabled": 366065.4,
+     "bikes_disabled": 2201574.1
+    }
+   },
+   "ebikes": {
+    "rounds": 88,
+    "seconds": 140,
+    "importance_gain": {
+     "n": 7156104.8,
+     "capacity": 5041089.3,
+     "trend15": 3635357.9,
+     "trend5": 1625160.3,
+     "missing_history": 3873.1,
+     "habit": 57776671.0,
+     "h": 13871702.1,
+     "hour_dec": 3972873.9,
+     "day_type": 297192.5,
+     "ebikes": 7192752.9
+    }
+   },
+   "all": {
+    "rounds": 102,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 7150771.3,
+     "capacity": 4901491.4,
+     "trend15": 3573312.2,
+     "trend5": 1454617.0,
+     "missing_history": 1053.2,
+     "habit": 57798805.2,
+     "h": 13973271.3,
+     "hour_dec": 3651367.9,
+     "day_type": 154106.4,
+     "nbr_fill": 2917523.5,
+     "nbr_t15": 2749402.4,
+     "docks_disabled": 261059.7,
+     "bikes_disabled": 1752155.4,
+     "ebikes": 6998404.5
+    }
+   }
+  }
+ }
+}
