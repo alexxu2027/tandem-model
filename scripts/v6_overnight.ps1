@@ -38,7 +38,7 @@ else { .venv\Scripts\python.exe -m pip install -q -r requirements-v2.txt }
 
 # 4. stay awake while this window runs (ES_CONTINUOUS | ES_SYSTEM_REQUIRED); ends with the script
 Add-Type -Namespace Tandem -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);'
-[Tandem.Power]::SetThreadExecutionState(0x80000001) | Out-Null
+[Tandem.Power]::SetThreadExecutionState(2147483649) | Out-Null   # 0x80000001, in decimal: PowerShell 5.1 reads the hex as negative
 
 # 3. tests, then the run
 New-Item -ItemType Directory -Force "model\output" | Out-Null
@@ -60,4 +60,4 @@ if ($ok -and (Test-Path "model\output\v6_inputs_report.md")) {
     git push origin feat/v6-inputs
     if ($LASTEXITCODE -ne 0) { Write-Host "Couldn't push; the report is in model\output\v6_inputs_report.md" }
 }
-[Tandem.Power]::SetThreadExecutionState(0x80000000) | Out-Null
+[Tandem.Power]::SetThreadExecutionState(2147483648) | Out-Null   # 0x80000000
