@@ -57,3 +57,14 @@ A challenger replaces the champion only if all of these hold, for each model it 
 ## Deadline
 
 Decision on Wednesday 2026-12-16 at noon. After that, no model change before the Thursday demo.
+
+## Notes added after the rules were written
+
+- **2026-12-13, challenger B cannot be tested.** Checked before any event data was joined to the docks.
+  The historical dataset (`bkfu-528j`) has no "Full Street Closure" records after August 2026 (its
+  Sep-Dec rows are almost all Parks events with closure type "N/A"), and the current dataset
+  (`tvpp-9vvx`) drops past events, so its earliest full closure is 2026-12-13. Neither covers
+  Oct 14 - Dec 12, the same problem as subway alerts. No rule changed; B is skipped.
+- **2026-12-13, challenger A (weather) result.** Passed the splits for bikes, narrowly failed for docks
+  (`model/output/v7_weather_report.md`). Alex decided not to ship it (a best-case ~0.3% gain that needs
+  live forecast code two days before the freeze), so the champion stays v6 for any later challenger.
