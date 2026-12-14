@@ -1,6 +1,6 @@
 # HANDOFF: start here (Tandem model challengers, week of the Dec 17 demo)
 
-_Last updated: 2026-12-13 evening. Branch `feat/v6-calibration` of Alex's fork `alexxu2027/tandem-model`._
+_Last updated: 2026-12-13 late evening. Branch `feat/v6-calibration` of Alex's fork `alexxu2027/tandem-model`._
 
 ## Where things stand
 
@@ -15,7 +15,18 @@ _Last updated: 2026-12-13 evening. Branch `feat/v6-calibration` of Alex's fork `
   predicts, pass = 8+ of 10 splits + 95% range below 0 + rush-hour tight not worse + weekly rounds not
   worse + calibration, then a once-only final exam on Dec 2-12. Freeze: Wed Dec 16 noon.
 
-## Next: challenger A, weather
+## Now: challenger A, weather (code done, full run started 2026-12-13 late evening)
+
+- Code: `model/v7_weather.py` (Open-Meteo archive, 30 areas, UTC, cached in `model/cache/weather.parquet`,
+  Oct 13 - Dec 13, no gaps) and `model/run_v7_weather.py` (variants `champion` and `weather`).
+- Hour rule: arrival time rounded down to the hour, the same as the app's `hours_covering`.
+  Checked: temperature peaks at 19:00 UTC (2-3 PM in New York), so times line up.
+- Smoke run passed (`model/output/v7_weather_smoke.log`). Full run log: `model/output/v7_weather.log`,
+  scores in `model/cache/v7_weather/`; rerun the same command to resume, `--report` to rebuild the report.
+- Still to do: read `model/output/v7_weather_report.md`; if it passes the splits, run calibration
+  (copy `run_v6_calibration.py`); then challenger B (events).
+
+## Original plan for challenger A (for reference)
 
 Inputs (exactly these three): rain in the arrival hour (mm), temperature (F), wind (mph).
 
