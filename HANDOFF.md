@@ -67,5 +67,9 @@ app computing the same inputs live (Tandem-App `app/weather.py` already fetches 
 
 ## Not done / not checked
 
-- The live Railway site hasn't been checked since the Dec 13 merges (v6, Share my ETA, Saved trips).
+- Live Railway site checked 2026-12-13 night: runs main 73e7110 (v6), Google on, feed fresh; three real
+  plans OK (cobblestone/safer picks a different bike route with notes); full app check and 65 ride tests pass.
+  Google budget is $0.50/day: about 7 route-matrix + 2 route calls per plan, so roughly 50 plans a day
+  before the app falls back to straight lines. Worth raising for demo day (Alex/Maxson's call).
+- Challengers stopped (Alex, Dec 13): C not built; v6 is final for the demo.
 - The weekly retrain still builds v5 only (Maxson's repo).
