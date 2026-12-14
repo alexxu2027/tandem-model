@@ -23,7 +23,8 @@ _Last updated: 2026-12-13 late evening. Branch `feat/v6-calibration` of Alex's f
   Checked: temperature peaks at 19:00 UTC (2-3 PM in New York), so times line up.
 - Smoke run passed (`model/output/v7_weather_smoke.log`). Full run log: `model/output/v7_weather.log`,
   scores in `model/cache/v7_weather/`; rerun the same command to resume, `--report` to rebuild the report.
-- Still to do: read `model/output/v7_weather_report.md`; if it passes the splits, run calibration
+- **Result (full run, 2026-12-13, ~25 min):** bikes model passes the splits (9 of 10, range -0.0073 to -0.0001, weekly better); docks model fails narrowly (9 of 10 but range -0.0071 to +0.0003). Gains are about 0.3% of error, on observed weather. Waiting on Alex: calibration for bikes only, or stop here.
+- Was to do: read `model/output/v7_weather_report.md`; if it passes the splits, run calibration
   (copy `run_v6_calibration.py`); then challenger B (events).
 
 ## Original plan for challenger A (for reference)

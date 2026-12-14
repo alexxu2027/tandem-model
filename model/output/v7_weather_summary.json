@@ -1,0 +1,1284 @@
+{
+ "summaries": [
+  {
+   "count": "docks",
+   "day_splits_done": 10,
+   "weekly_rounds_done": 4,
+   "variants": {
+    "champion": {
+     "all": {
+      "abs": 0.8233286782955179,
+      "abs_unrounded": 0.8927251104609689,
+      "within_2": 0.9125701886538031,
+      "false_yes": 0.004033376910808691,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8109046047981094,
+      "abs_unrounded": 0.8903976524810122,
+      "within_2": 0.9266354451741364,
+      "false_yes": 0.01404223086344243,
+      "rows": 671973
+     }
+    },
+    "weather": {
+     "all": {
+      "abs": 0.820627473655993,
+      "abs_unrounded": 0.8911186972200864,
+      "within_2": 0.9129315079603857,
+      "false_yes": 0.00403313773209736,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8005083537582611,
+      "abs_unrounded": 0.8783601162295941,
+      "within_2": 0.9279718083911109,
+      "false_yes": 0.013949965251580048,
+      "rows": 671973
+     },
+     "vs_champion": {
+      "error_change": -0.0027012046395249456,
+      "range_95": [
+       -0.0070877200694128275,
+       0.0002661463351564368
+      ],
+      "splits_won": 9,
+      "of": 10,
+      "rush_tight_error_change": -0.010396251039848314,
+      "weekly_error_change": -0.00481153855095362,
+      "passes_splits": false
+     }
+    },
+    "docks_now": {
+     "all": {
+      "abs": 0.875397219366768,
+      "abs_unrounded": 0.875397219366768,
+      "within_2": 0.9072025134387209,
+      "false_yes": 0.004012408910448753,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8362240744791829,
+      "abs_unrounded": 0.8362240744791829,
+      "within_2": 0.9222245536651026,
+      "false_yes": 0.010506374512071169,
+      "rows": 671973
+     },
+     "vs_champion": {
+      "error_change": 0.05206854107125003,
+      "range_95": [
+       0.031058462311255478,
+       0.07121426017253159
+      ],
+      "splits_won": 0,
+      "of": 10,
+      "rush_tight_error_change": 0.02531946968107346,
+      "weekly_error_change": 0.03855574774156634,
+      "passes_splits": false
+     }
+    }
+   }
+  },
+  {
+   "count": "bikes",
+   "day_splits_done": 10,
+   "weekly_rounds_done": 4,
+   "variants": {
+    "champion": {
+     "all": {
+      "abs": 0.8388368930610987,
+      "abs_unrounded": 0.9091112597751889,
+      "within_2": 0.9102509524162724,
+      "false_yes": 0.002280595587944723,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8183579964987407,
+      "abs_unrounded": 0.8919913851643946,
+      "within_2": 0.932556565652568,
+      "false_yes": 0.00892860676531933,
+      "rows": 758013
+     }
+    },
+    "weather": {
+     "all": {
+      "abs": 0.8358585334459671,
+      "abs_unrounded": 0.9065194781612854,
+      "within_2": 0.9106281372440399,
+      "false_yes": 0.0022757588628933814,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8147789022088011,
+      "abs_unrounded": 0.8868287103984099,
+      "within_2": 0.9327953478370423,
+      "false_yes": 0.008914095140848509,
+      "rows": 758013
+     },
+     "vs_champion": {
+      "error_change": -0.0029783596151315983,
+      "range_95": [
+       -0.007322301810489414,
+       -5.721921627444847e-05
+      ],
+      "splits_won": 9,
+      "of": 10,
+      "rush_tight_error_change": -0.0035790942899396327,
+      "weekly_error_change": -0.004827693909285502,
+      "passes_splits": true
+     }
+    },
+    "docks_now": {
+     "all": {
+      "abs": 0.8939471495305706,
+      "abs_unrounded": 0.8939471495305706,
+      "within_2": 0.9046870975070749,
+      "false_yes": 0.00212892970954908,
+      "rows": 37628767
+     },
+     "rush_tight": {
+      "abs": 0.8715800388647688,
+      "abs_unrounded": 0.8715800388647688,
+      "within_2": 0.9233865382255977,
+      "false_yes": 0.006786163297990932,
+      "rows": 758013
+     },
+     "vs_champion": {
+      "error_change": 0.055110256469471985,
+      "range_95": [
+       0.034245504012915415,
+       0.0743932986416344
+      ],
+      "splits_won": 0,
+      "of": 10,
+      "rush_tight_error_change": 0.05322204236602801,
+      "weekly_error_change": 0.0403283714492525,
+      "passes_splits": false
+     }
+    }
+   }
+  }
+ ],
+ "fits": {
+  "docks/split 1": {
+   "champion": {
+    "rounds": 115,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 10698985.3,
+     "capacity": 4026870.6,
+     "trend15": 3281561.8,
+     "trend5": 1389781.7,
+     "missing_history": 0.0,
+     "habit": 48264900.1,
+     "h": 11747961.6,
+     "hour_dec": 3506597.2,
+     "day_type": 265540.0,
+     "nbr_fill": 2901845.8,
+     "nbr_t15": 3357740.8
+    }
+   },
+   "weather": {
+    "rounds": 171,
+    "seconds": 46,
+    "importance_gain": {
+     "n": 11079942.2,
+     "capacity": 4152006.4,
+     "trend15": 2926891.7,
+     "trend5": 1102151.3,
+     "missing_history": 0.0,
+     "habit": 48708015.7,
+     "h": 12001110.5,
+     "hour_dec": 3549472.7,
+     "day_type": 295686.1,
+     "nbr_fill": 2902892.9,
+     "nbr_t15": 2710687.4,
+     "rain_mm": 653972.0,
+     "temp_f": 3039090.5,
+     "wind_mph": 3153157.8
+    }
+   }
+  },
+  "docks/split 2": {
+   "champion": {
+    "rounds": 167,
+    "seconds": 47,
+    "importance_gain": {
+     "n": 10371139.5,
+     "capacity": 3957180.0,
+     "trend15": 2745003.7,
+     "trend5": 1345327.7,
+     "missing_history": 280.0,
+     "habit": 44724808.4,
+     "h": 11178128.4,
+     "hour_dec": 3471851.8,
+     "day_type": 250982.0,
+     "nbr_fill": 3144326.1,
+     "nbr_t15": 2800055.4
+    }
+   },
+   "weather": {
+    "rounds": 115,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 9890494.5,
+     "capacity": 3493938.7,
+     "trend15": 2386812.3,
+     "trend5": 1038771.3,
+     "missing_history": 0.0,
+     "habit": 44365105.0,
+     "h": 11112930.8,
+     "hour_dec": 2872938.9,
+     "day_type": 267435.1,
+     "nbr_fill": 2501509.5,
+     "nbr_t15": 2084208.5,
+     "rain_mm": 207740.1,
+     "temp_f": 2281194.4,
+     "wind_mph": 963247.4
+    }
+   }
+  },
+  "docks/split 3": {
+   "champion": {
+    "rounds": 117,
+    "seconds": 37,
+    "importance_gain": {
+     "n": 9684868.1,
+     "capacity": 3791361.7,
+     "trend15": 3209265.8,
+     "trend5": 1519882.6,
+     "missing_history": 0.0,
+     "habit": 44120927.8,
+     "h": 11025711.8,
+     "hour_dec": 3480048.2,
+     "day_type": 205162.8,
+     "nbr_fill": 2815426.4,
+     "nbr_t15": 3689442.4
+    }
+   },
+   "weather": {
+    "rounds": 124,
+    "seconds": 38,
+    "importance_gain": {
+     "n": 9783925.9,
+     "capacity": 3663851.1,
+     "trend15": 2521504.7,
+     "trend5": 949169.5,
+     "missing_history": 0.0,
+     "habit": 44163001.5,
+     "h": 10990884.5,
+     "hour_dec": 3325354.3,
+     "day_type": 225351.5,
+     "nbr_fill": 2567226.3,
+     "nbr_t15": 2389554.6,
+     "rain_mm": 1251163.1,
+     "temp_f": 2858411.3,
+     "wind_mph": 2469348.5
+    }
+   }
+  },
+  "bikes/split 1": {
+   "champion": {
+    "rounds": 158,
+    "seconds": 44,
+    "importance_gain": {
+     "n": 6468197.6,
+     "capacity": 4468796.8,
+     "trend15": 4646103.4,
+     "trend5": 1977653.6,
+     "missing_history": 280.8,
+     "habit": 47376450.7,
+     "h": 11469951.9,
+     "hour_dec": 3574035.5,
+     "day_type": 242162.1,
+     "nbr_fill": 2903213.7,
+     "nbr_t15": 3775715.0,
+     "ebikes": 5508639.0
+    }
+   },
+   "weather": {
+    "rounds": 84,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 5836159.7,
+     "capacity": 3772407.6,
+     "trend15": 3383701.5,
+     "trend5": 1289492.2,
+     "missing_history": 0.0,
+     "habit": 46743097.1,
+     "h": 11420790.2,
+     "hour_dec": 2689801.9,
+     "day_type": 177844.3,
+     "nbr_fill": 2071423.9,
+     "nbr_t15": 2330418.9,
+     "ebikes": 4984606.7,
+     "rain_mm": 701745.8,
+     "temp_f": 2400298.4,
+     "wind_mph": 2630754.8
+    }
+   }
+  },
+  "bikes/split 2": {
+   "champion": {
+    "rounds": 221,
+    "seconds": 53,
+    "importance_gain": {
+     "n": 6660639.7,
+     "capacity": 4597432.4,
+     "trend15": 3758789.7,
+     "trend5": 1970387.4,
+     "missing_history": 0.0,
+     "habit": 44172289.6,
+     "h": 10522033.0,
+     "hour_dec": 3620158.2,
+     "day_type": 258657.7,
+     "nbr_fill": 3468760.9,
+     "nbr_t15": 3170065.1,
+     "ebikes": 6033471.1
+    }
+   },
+   "weather": {
+    "rounds": 120,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 5729766.3,
+     "capacity": 3813622.0,
+     "trend15": 3168580.3,
+     "trend5": 1512182.0,
+     "missing_history": 0.0,
+     "habit": 43442908.3,
+     "h": 10457781.6,
+     "hour_dec": 2669219.1,
+     "day_type": 258846.5,
+     "nbr_fill": 2403151.0,
+     "nbr_t15": 2259136.3,
+     "ebikes": 5629560.7,
+     "rain_mm": 252617.1,
+     "temp_f": 2216606.9,
+     "wind_mph": 938123.8
+    }
+   }
+  },
+  "bikes/split 3": {
+   "champion": {
+    "rounds": 171,
+    "seconds": 47,
+    "importance_gain": {
+     "n": 6399309.0,
+     "capacity": 4353147.6,
+     "trend15": 4455988.8,
+     "trend5": 1872170.0,
+     "missing_history": 0.0,
+     "habit": 42954023.7,
+     "h": 10304001.8,
+     "hour_dec": 3786571.4,
+     "day_type": 243015.0,
+     "nbr_fill": 2906103.2,
+     "nbr_t15": 4144113.0,
+     "ebikes": 5143587.8
+    }
+   },
+   "weather": {
+    "rounds": 145,
+    "seconds": 42,
+    "importance_gain": {
+     "n": 6073621.8,
+     "capacity": 4163273.3,
+     "trend15": 3499756.8,
+     "trend5": 1311234.3,
+     "missing_history": 0.0,
+     "habit": 42955869.3,
+     "h": 10306246.4,
+     "hour_dec": 3331104.6,
+     "day_type": 215370.6,
+     "nbr_fill": 2342142.0,
+     "nbr_t15": 2701032.0,
+     "ebikes": 4993815.6,
+     "rain_mm": 1131995.9,
+     "temp_f": 3034050.0,
+     "wind_mph": 2492485.2
+    }
+   }
+  },
+  "docks/split 4": {
+   "champion": {
+    "rounds": 206,
+    "seconds": 52,
+    "importance_gain": {
+     "n": 11462377.0,
+     "capacity": 4445790.0,
+     "trend15": 3056907.1,
+     "trend5": 1477448.8,
+     "missing_history": 0.0,
+     "habit": 48328120.2,
+     "h": 12329182.5,
+     "hour_dec": 4028895.8,
+     "day_type": 736045.4,
+     "nbr_fill": 3537618.5,
+     "nbr_t15": 3407379.1
+    }
+   },
+   "weather": {
+    "rounds": 217,
+    "seconds": 54,
+    "importance_gain": {
+     "n": 11281345.9,
+     "capacity": 4167894.9,
+     "trend15": 2886670.5,
+     "trend5": 1326789.2,
+     "missing_history": 478.7,
+     "habit": 48288332.2,
+     "h": 12350339.2,
+     "hour_dec": 3880641.8,
+     "day_type": 684696.4,
+     "nbr_fill": 3200443.2,
+     "nbr_t15": 3110796.6,
+     "rain_mm": 127650.5,
+     "temp_f": 2802724.1,
+     "wind_mph": 1222542.6
+    }
+   }
+  },
+  "docks/split 5": {
+   "champion": {
+    "rounds": 181,
+    "seconds": 50,
+    "importance_gain": {
+     "n": 10087234.2,
+     "capacity": 4001910.8,
+     "trend15": 3312293.1,
+     "trend5": 1393265.5,
+     "missing_history": 0.0,
+     "habit": 41558070.7,
+     "h": 10368726.9,
+     "hour_dec": 3742993.4,
+     "day_type": 336422.0,
+     "nbr_fill": 3299354.0,
+     "nbr_t15": 3886981.8
+    }
+   },
+   "weather": {
+    "rounds": 176,
+    "seconds": 48,
+    "importance_gain": {
+     "n": 9704821.0,
+     "capacity": 3825981.8,
+     "trend15": 2600326.9,
+     "trend5": 1044156.9,
+     "missing_history": 0.0,
+     "habit": 41449424.4,
+     "h": 10435332.6,
+     "hour_dec": 3421880.0,
+     "day_type": 299529.2,
+     "nbr_fill": 3029639.2,
+     "nbr_t15": 2703553.2,
+     "rain_mm": 263867.5,
+     "temp_f": 1972136.1,
+     "wind_mph": 3371078.3
+    }
+   }
+  },
+  "docks/split 6": {
+   "champion": {
+    "rounds": 136,
+    "seconds": 41,
+    "importance_gain": {
+     "n": 10968507.2,
+     "capacity": 4048819.0,
+     "trend15": 3357258.0,
+     "trend5": 1367574.0,
+     "missing_history": 0.0,
+     "habit": 48404228.0,
+     "h": 12135236.7,
+     "hour_dec": 3864332.3,
+     "day_type": 230301.6,
+     "nbr_fill": 3079692.9,
+     "nbr_t15": 3614401.6
+    }
+   },
+   "weather": {
+    "rounds": 334,
+    "seconds": 75,
+    "importance_gain": {
+     "n": 12048210.2,
+     "capacity": 5160126.0,
+     "trend15": 3305835.8,
+     "trend5": 1310903.0,
+     "missing_history": 0.0,
+     "habit": 49424649.6,
+     "h": 12466932.7,
+     "hour_dec": 4561691.1,
+     "day_type": 340262.4,
+     "nbr_fill": 3890564.0,
+     "nbr_t15": 3247514.6,
+     "rain_mm": 165119.9,
+     "temp_f": 3877257.7,
+     "wind_mph": 3168728.6
+    }
+   }
+  },
+  "docks/split 7": {
+   "champion": {
+    "rounds": 152,
+    "seconds": 40,
+    "importance_gain": {
+     "n": 9435631.9,
+     "capacity": 3728100.1,
+     "trend15": 3503671.5,
+     "trend5": 1425735.0,
+     "missing_history": 0.0,
+     "habit": 40465958.8,
+     "h": 10090410.7,
+     "hour_dec": 3610185.7,
+     "day_type": 298361.5,
+     "nbr_fill": 2935843.1,
+     "nbr_t15": 3368632.4
+    }
+   },
+   "weather": {
+    "rounds": 132,
+    "seconds": 37,
+    "importance_gain": {
+     "n": 9277001.2,
+     "capacity": 3523596.5,
+     "trend15": 2585330.4,
+     "trend5": 843685.2,
+     "missing_history": 0.0,
+     "habit": 40286292.1,
+     "h": 10096019.6,
+     "hour_dec": 3037360.9,
+     "day_type": 242680.9,
+     "nbr_fill": 2453085.3,
+     "nbr_t15": 2207075.8,
+     "rain_mm": 1311471.5,
+     "temp_f": 2521596.3,
+     "wind_mph": 2242901.3
+    }
+   }
+  },
+  "docks/split 8": {
+   "champion": {
+    "rounds": 126,
+    "seconds": 40,
+    "importance_gain": {
+     "n": 8959113.4,
+     "capacity": 3328970.0,
+     "trend15": 3528439.4,
+     "trend5": 1323137.1,
+     "missing_history": 0.0,
+     "habit": 37178996.0,
+     "h": 9453871.5,
+     "hour_dec": 3258651.0,
+     "day_type": 336473.9,
+     "nbr_fill": 2706050.7,
+     "nbr_t15": 3589535.1
+    }
+   },
+   "weather": {
+    "rounds": 175,
+    "seconds": 48,
+    "importance_gain": {
+     "n": 9183659.4,
+     "capacity": 3483920.3,
+     "trend15": 3032817.0,
+     "trend5": 992331.4,
+     "missing_history": 0.0,
+     "habit": 37476881.5,
+     "h": 9527885.6,
+     "hour_dec": 3265403.8,
+     "day_type": 385600.1,
+     "nbr_fill": 2750346.7,
+     "nbr_t15": 2836030.2,
+     "rain_mm": 974852.7,
+     "temp_f": 2841005.3,
+     "wind_mph": 2185502.0
+    }
+   }
+  },
+  "docks/split 9": {
+   "champion": {
+    "rounds": 224,
+    "seconds": 54,
+    "importance_gain": {
+     "n": 10697404.7,
+     "capacity": 4456818.2,
+     "trend15": 3392066.4,
+     "trend5": 1524378.9,
+     "missing_history": 312.4,
+     "habit": 44770053.9,
+     "h": 11309559.2,
+     "hour_dec": 3920544.9,
+     "day_type": 302070.0,
+     "nbr_fill": 3606056.2,
+     "nbr_t15": 3668841.7
+    }
+   },
+   "weather": {
+    "rounds": 234,
+    "seconds": 56,
+    "importance_gain": {
+     "n": 10577816.5,
+     "capacity": 4278751.8,
+     "trend15": 2798118.4,
+     "trend5": 1155401.1,
+     "missing_history": 0.0,
+     "habit": 44676735.6,
+     "h": 11411218.5,
+     "hour_dec": 3478713.8,
+     "day_type": 301104.8,
+     "nbr_fill": 3324162.6,
+     "nbr_t15": 2818204.7,
+     "rain_mm": 833167.0,
+     "temp_f": 2080889.6,
+     "wind_mph": 2729427.7
+    }
+   }
+  },
+  "docks/split 10": {
+   "champion": {
+    "rounds": 114,
+    "seconds": 35,
+    "importance_gain": {
+     "n": 9875268.3,
+     "capacity": 3576356.1,
+     "trend15": 2678825.2,
+     "trend5": 1066139.5,
+     "missing_history": 0.0,
+     "habit": 44294491.7,
+     "h": 10651700.1,
+     "hour_dec": 3433886.6,
+     "day_type": 273624.7,
+     "nbr_fill": 2926489.0,
+     "nbr_t15": 2795775.7
+    }
+   },
+   "weather": {
+    "rounds": 118,
+    "seconds": 37,
+    "importance_gain": {
+     "n": 9726087.3,
+     "capacity": 3677335.4,
+     "trend15": 2495118.2,
+     "trend5": 933626.7,
+     "missing_history": 0.0,
+     "habit": 44371199.5,
+     "h": 10714302.9,
+     "hour_dec": 3264939.7,
+     "day_type": 340082.5,
+     "nbr_fill": 2552388.0,
+     "nbr_t15": 2292893.5,
+     "rain_mm": 271835.8,
+     "temp_f": 2711381.8,
+     "wind_mph": 711749.9
+    }
+   }
+  },
+  "docks/week 3": {
+   "champion": {
+    "rounds": 169,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 7404246.8,
+     "capacity": 3351396.8,
+     "trend15": 1701800.6,
+     "trend5": 684303.4,
+     "missing_history": 0.0,
+     "habit": 33873511.9,
+     "h": 8107953.7,
+     "hour_dec": 2543321.0,
+     "day_type": 402790.5,
+     "nbr_fill": 2598530.6,
+     "nbr_t15": 1810166.6
+    }
+   },
+   "weather": {
+    "rounds": 158,
+    "seconds": 29,
+    "importance_gain": {
+     "n": 7150081.0,
+     "capacity": 3119639.0,
+     "trend15": 1629552.8,
+     "trend5": 646440.4,
+     "missing_history": 0.0,
+     "habit": 33800950.8,
+     "h": 8081590.7,
+     "hour_dec": 2218640.9,
+     "day_type": 329104.5,
+     "nbr_fill": 2257277.7,
+     "nbr_t15": 1652044.3,
+     "rain_mm": 49916.2,
+     "temp_f": 878084.0,
+     "wind_mph": 735906.7
+    }
+   }
+  },
+  "docks/week 4": {
+   "champion": {
+    "rounds": 116,
+    "seconds": 27,
+    "importance_gain": {
+     "n": 9486637.3,
+     "capacity": 4030624.7,
+     "trend15": 2028360.4,
+     "trend5": 896138.7,
+     "missing_history": 0.0,
+     "habit": 44561434.1,
+     "h": 10862484.5,
+     "hour_dec": 2939437.3,
+     "day_type": 307965.0,
+     "nbr_fill": 2652408.6,
+     "nbr_t15": 1987458.8
+    }
+   },
+   "weather": {
+    "rounds": 136,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 9474803.8,
+     "capacity": 4080750.5,
+     "trend15": 1951436.4,
+     "trend5": 885153.8,
+     "missing_history": 0.0,
+     "habit": 44655803.4,
+     "h": 10882750.3,
+     "hour_dec": 2864246.1,
+     "day_type": 363408.0,
+     "nbr_fill": 2566100.2,
+     "nbr_t15": 2036268.0,
+     "rain_mm": 172373.3,
+     "temp_f": 940341.7,
+     "wind_mph": 839565.4
+    }
+   }
+  },
+  "docks/week 5": {
+   "champion": {
+    "rounds": 158,
+    "seconds": 41,
+    "importance_gain": {
+     "n": 10907727.4,
+     "capacity": 4815284.9,
+     "trend15": 2558647.3,
+     "trend5": 1223757.0,
+     "missing_history": 0.0,
+     "habit": 50396704.1,
+     "h": 12002029.1,
+     "hour_dec": 3980485.5,
+     "day_type": 249317.1,
+     "nbr_fill": 3414301.0,
+     "nbr_t15": 2719682.9
+    }
+   },
+   "weather": {
+    "rounds": 128,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 10631428.4,
+     "capacity": 4366568.9,
+     "trend15": 2274925.1,
+     "trend5": 965424.6,
+     "missing_history": 0.0,
+     "habit": 50131364.8,
+     "h": 12016460.0,
+     "hour_dec": 3445745.4,
+     "day_type": 252149.8,
+     "nbr_fill": 2869309.5,
+     "nbr_t15": 2220570.5,
+     "rain_mm": 818692.8,
+     "temp_f": 1450533.5,
+     "wind_mph": 757852.1
+    }
+   }
+  },
+  "docks/week 6": {
+   "champion": {
+    "rounds": 200,
+    "seconds": 53,
+    "importance_gain": {
+     "n": 13728922.5,
+     "capacity": 5703161.8,
+     "trend15": 3260368.6,
+     "trend5": 1505295.9,
+     "missing_history": 0.0,
+     "habit": 60330842.1,
+     "h": 14513197.1,
+     "hour_dec": 4718538.6,
+     "day_type": 355613.5,
+     "nbr_fill": 4277734.2,
+     "nbr_t15": 3458446.9
+    }
+   },
+   "weather": {
+    "rounds": 221,
+    "seconds": 55,
+    "importance_gain": {
+     "n": 13703991.3,
+     "capacity": 5670516.9,
+     "trend15": 3087457.7,
+     "trend5": 1429944.8,
+     "missing_history": 1103.8,
+     "habit": 60373000.6,
+     "h": 14555112.4,
+     "hour_dec": 4382003.1,
+     "day_type": 389161.8,
+     "nbr_fill": 3909625.2,
+     "nbr_t15": 3121374.1,
+     "rain_mm": 871662.8,
+     "temp_f": 1991521.2,
+     "wind_mph": 1176378.9
+    }
+   }
+  },
+  "bikes/split 4": {
+   "champion": {
+    "rounds": 165,
+    "seconds": 49,
+    "importance_gain": {
+     "n": 6570043.6,
+     "capacity": 4606062.0,
+     "trend15": 3476119.7,
+     "trend5": 1690870.5,
+     "missing_history": 0.0,
+     "habit": 46882284.6,
+     "h": 11491537.1,
+     "hour_dec": 3512276.4,
+     "day_type": 623168.6,
+     "nbr_fill": 3053342.1,
+     "nbr_t15": 3049950.9,
+     "ebikes": 6002547.8
+    }
+   },
+   "weather": {
+    "rounds": 156,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 6268040.0,
+     "capacity": 4432784.0,
+     "trend15": 3295291.5,
+     "trend5": 1461600.0,
+     "missing_history": 0.0,
+     "habit": 46895937.0,
+     "h": 11506651.6,
+     "hour_dec": 3096574.6,
+     "day_type": 598569.2,
+     "nbr_fill": 2681007.4,
+     "nbr_t15": 2645538.8,
+     "ebikes": 5892609.0,
+     "rain_mm": 142355.4,
+     "temp_f": 2497597.1,
+     "wind_mph": 951771.8
+    }
+   }
+  },
+  "bikes/split 5": {
+   "champion": {
+    "rounds": 283,
+    "seconds": 67,
+    "importance_gain": {
+     "n": 6700416.1,
+     "capacity": 4729123.1,
+     "trend15": 4222239.2,
+     "trend5": 1915502.2,
+     "missing_history": 0.0,
+     "habit": 40877327.6,
+     "h": 9925032.0,
+     "hour_dec": 4014107.7,
+     "day_type": 377816.7,
+     "nbr_fill": 3566729.8,
+     "nbr_t15": 4422760.4,
+     "ebikes": 5357454.2
+    }
+   },
+   "weather": {
+    "rounds": 221,
+    "seconds": 55,
+    "importance_gain": {
+     "n": 6081579.4,
+     "capacity": 4290873.3,
+     "trend15": 3238821.5,
+     "trend5": 1433914.5,
+     "missing_history": 0.0,
+     "habit": 40390206.8,
+     "h": 10004886.1,
+     "hour_dec": 3587863.3,
+     "day_type": 292459.4,
+     "nbr_fill": 2968424.7,
+     "nbr_t15": 3055728.1,
+     "ebikes": 5042647.5,
+     "rain_mm": 298368.1,
+     "temp_f": 2380904.2,
+     "wind_mph": 3344767.3
+    }
+   }
+  },
+  "bikes/split 6": {
+   "champion": {
+    "rounds": 187,
+    "seconds": 50,
+    "importance_gain": {
+     "n": 7072461.5,
+     "capacity": 4818526.2,
+     "trend15": 4804862.4,
+     "trend5": 1941172.0,
+     "missing_history": 0.0,
+     "habit": 47619250.3,
+     "h": 11659801.7,
+     "hour_dec": 3965886.5,
+     "day_type": 240264.8,
+     "nbr_fill": 3401923.9,
+     "nbr_t15": 3737662.2,
+     "ebikes": 5746535.7
+    }
+   },
+   "weather": {
+    "rounds": 167,
+    "seconds": 49,
+    "importance_gain": {
+     "n": 6579768.0,
+     "capacity": 4468481.9,
+     "trend15": 4122342.4,
+     "trend5": 1472764.8,
+     "missing_history": 0.0,
+     "habit": 47607758.2,
+     "h": 11603009.7,
+     "hour_dec": 3684535.4,
+     "day_type": 205051.3,
+     "nbr_fill": 2881704.2,
+     "nbr_t15": 2629801.4,
+     "ebikes": 5567906.4,
+     "rain_mm": 133909.1,
+     "temp_f": 3260390.8,
+     "wind_mph": 2346488.3
+    }
+   }
+  },
+  "bikes/split 7": {
+   "champion": {
+    "rounds": 182,
+    "seconds": 50,
+    "importance_gain": {
+     "n": 5815700.9,
+     "capacity": 4240311.1,
+     "trend15": 5126811.4,
+     "trend5": 2074213.7,
+     "missing_history": 0.0,
+     "habit": 39645496.6,
+     "h": 9482504.3,
+     "hour_dec": 3462850.8,
+     "day_type": 248518.5,
+     "nbr_fill": 3006394.9,
+     "nbr_t15": 3583300.7,
+     "ebikes": 4944737.4
+    }
+   },
+   "weather": {
+    "rounds": 91,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 5353835.5,
+     "capacity": 3461374.4,
+     "trend15": 3901405.4,
+     "trend5": 1374955.5,
+     "missing_history": 0.0,
+     "habit": 38974427.4,
+     "h": 9381182.4,
+     "hour_dec": 2510441.0,
+     "day_type": 166258.2,
+     "nbr_fill": 2084138.3,
+     "nbr_t15": 2159282.0,
+     "ebikes": 4419231.4,
+     "rain_mm": 1357676.7,
+     "temp_f": 2226302.3,
+     "wind_mph": 1906997.8
+    }
+   }
+  },
+  "bikes/split 8": {
+   "champion": {
+    "rounds": 315,
+    "seconds": 73,
+    "importance_gain": {
+     "n": 6836159.5,
+     "capacity": 4369716.5,
+     "trend15": 5428325.8,
+     "trend5": 2291114.3,
+     "missing_history": 0.0,
+     "habit": 37244998.7,
+     "h": 8995894.1,
+     "hour_dec": 4106197.3,
+     "day_type": 473029.2,
+     "nbr_fill": 3894113.9,
+     "nbr_t15": 4374430.3,
+     "ebikes": 5164916.5
+    }
+   },
+   "weather": {
+    "rounds": 336,
+    "seconds": 76,
+    "importance_gain": {
+     "n": 6637943.1,
+     "capacity": 4349633.9,
+     "trend15": 4797138.7,
+     "trend5": 1792727.7,
+     "missing_history": 0.0,
+     "habit": 37190339.3,
+     "h": 9097860.5,
+     "hour_dec": 3744367.5,
+     "day_type": 449702.2,
+     "nbr_fill": 3494314.2,
+     "nbr_t15": 3418580.5,
+     "ebikes": 4955133.8,
+     "rain_mm": 1044138.3,
+     "temp_f": 3547412.1,
+     "wind_mph": 2411622.1
+    }
+   }
+  },
+  "bikes/split 9": {
+   "champion": {
+    "rounds": 160,
+    "seconds": 45,
+    "importance_gain": {
+     "n": 6306115.7,
+     "capacity": 4218795.2,
+     "trend15": 3968027.2,
+     "trend5": 1929988.1,
+     "missing_history": 270.6,
+     "habit": 43487384.7,
+     "h": 10622411.6,
+     "hour_dec": 3345217.1,
+     "day_type": 193682.3,
+     "nbr_fill": 2842495.9,
+     "nbr_t15": 3592093.0,
+     "ebikes": 5644911.8
+    }
+   },
+   "weather": {
+    "rounds": 288,
+    "seconds": 70,
+    "importance_gain": {
+     "n": 6542162.7,
+     "capacity": 4829203.5,
+     "trend15": 3942713.0,
+     "trend5": 1732895.0,
+     "missing_history": 566.2,
+     "habit": 44041604.0,
+     "h": 10885139.8,
+     "hour_dec": 3695446.8,
+     "day_type": 272269.4,
+     "nbr_fill": 3306210.8,
+     "nbr_t15": 3108368.8,
+     "ebikes": 6022951.8,
+     "rain_mm": 835308.5,
+     "temp_f": 2305259.5,
+     "wind_mph": 3062226.4
+    }
+   }
+  },
+  "bikes/split 10": {
+   "champion": {
+    "rounds": 153,
+    "seconds": 44,
+    "importance_gain": {
+     "n": 6302431.2,
+     "capacity": 4097175.8,
+     "trend15": 3492450.9,
+     "trend5": 1677395.4,
+     "missing_history": 0.0,
+     "habit": 43363385.7,
+     "h": 10385496.3,
+     "hour_dec": 3414391.8,
+     "day_type": 251644.6,
+     "nbr_fill": 2780489.2,
+     "nbr_t15": 3176661.1,
+     "ebikes": 4793582.0
+    }
+   },
+   "weather": {
+    "rounds": 108,
+    "seconds": 36,
+    "importance_gain": {
+     "n": 5946258.7,
+     "capacity": 3701294.6,
+     "trend15": 3036325.3,
+     "trend5": 1360045.4,
+     "missing_history": 0.0,
+     "habit": 43029584.2,
+     "h": 10310125.5,
+     "hour_dec": 3020413.9,
+     "day_type": 275971.3,
+     "nbr_fill": 2162726.0,
+     "nbr_t15": 2328609.2,
+     "ebikes": 4564947.2,
+     "rain_mm": 281452.8,
+     "temp_f": 2566535.8,
+     "wind_mph": 699664.2
+    }
+   }
+  },
+  "bikes/week 3": {
+   "champion": {
+    "rounds": 111,
+    "seconds": 24,
+    "importance_gain": {
+     "n": 3986663.8,
+     "capacity": 2826005.3,
+     "trend15": 1757554.5,
+     "trend5": 761027.2,
+     "missing_history": 0.0,
+     "habit": 32613581.4,
+     "h": 7730312.8,
+     "hour_dec": 2068327.5,
+     "day_type": 327416.4,
+     "nbr_fill": 1905919.8,
+     "nbr_t15": 1552260.0,
+     "ebikes": 4265151.2
+    }
+   },
+   "weather": {
+    "rounds": 134,
+    "seconds": 24,
+    "importance_gain": {
+     "n": 4014192.1,
+     "capacity": 2915362.3,
+     "trend15": 1792587.8,
+     "trend5": 770750.0,
+     "missing_history": 0.0,
+     "habit": 32716635.4,
+     "h": 7720561.8,
+     "hour_dec": 1934497.8,
+     "day_type": 307555.3,
+     "nbr_fill": 1934785.3,
+     "nbr_t15": 1516274.7,
+     "ebikes": 4258918.8,
+     "rain_mm": 26729.9,
+     "temp_f": 680034.0,
+     "wind_mph": 636627.7
+    }
+   }
+  },
+  "bikes/week 4": {
+   "champion": {
+    "rounds": 124,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 5629670.0,
+     "capacity": 3740141.6,
+     "trend15": 2418965.0,
+     "trend5": 1167739.7,
+     "missing_history": 0.0,
+     "habit": 43774594.7,
+     "h": 10558976.7,
+     "hour_dec": 2754675.6,
+     "day_type": 290433.3,
+     "nbr_fill": 2605373.4,
+     "nbr_t15": 1993982.5,
+     "ebikes": 5837287.0
+    }
+   },
+   "weather": {
+    "rounds": 126,
+    "seconds": 31,
+    "importance_gain": {
+     "n": 5510144.0,
+     "capacity": 3602675.2,
+     "trend15": 2410616.4,
+     "trend5": 1125195.9,
+     "missing_history": 0.0,
+     "habit": 43775672.8,
+     "h": 10535567.7,
+     "hour_dec": 2477468.5,
+     "day_type": 293738.6,
+     "nbr_fill": 2452460.0,
+     "nbr_t15": 1908763.9,
+     "ebikes": 5780519.0,
+     "rain_mm": 144733.8,
+     "temp_f": 808936.8,
+     "wind_mph": 701672.7
+    }
+   }
+  },
+  "bikes/week 5": {
+   "champion": {
+    "rounds": 100,
+    "seconds": 30,
+    "importance_gain": {
+     "n": 6367676.2,
+     "capacity": 4127409.6,
+     "trend15": 2886297.2,
+     "trend5": 1400676.2,
+     "missing_history": 0.0,
+     "habit": 47988167.2,
+     "h": 11632141.5,
+     "hour_dec": 3544012.2,
+     "day_type": 160351.2,
+     "nbr_fill": 2730815.9,
+     "nbr_t15": 2402426.2,
+     "ebikes": 5755659.0
+    }
+   },
+   "weather": {
+    "rounds": 114,
+    "seconds": 34,
+    "importance_gain": {
+     "n": 6333104.3,
+     "capacity": 4083977.2,
+     "trend15": 2854907.3,
+     "trend5": 1332370.1,
+     "missing_history": 0.0,
+     "habit": 48070470.8,
+     "h": 11750143.8,
+     "hour_dec": 3317485.2,
+     "day_type": 264384.4,
+     "nbr_fill": 2535468.8,
+     "nbr_t15": 2142164.4,
+     "ebikes": 5870468.6,
+     "rain_mm": 929065.7,
+     "temp_f": 1310640.0,
+     "wind_mph": 624651.4
+    }
+   }
+  },
+  "bikes/week 6": {
+   "champion": {
+    "rounds": 111,
+    "seconds": 39,
+    "importance_gain": {
+     "n": 7330026.8,
+     "capacity": 5111903.8,
+     "trend15": 3782769.9,
+     "trend5": 1633895.5,
+     "missing_history": 0.0,
+     "habit": 57832437.7,
+     "h": 13958290.0,
+     "hour_dec": 3764470.9,
+     "day_type": 188374.8,
+     "nbr_fill": 3126217.8,
+     "nbr_t15": 2842822.6,
+     "ebikes": 7145512.0
+    }
+   },
+   "weather": {
+    "rounds": 138,
+    "seconds": 47,
+    "importance_gain": {
+     "n": 7365350.0,
+     "capacity": 5212273.2,
+     "trend15": 3726343.8,
+     "trend5": 1575708.8,
+     "missing_history": 1472.3,
+     "habit": 58079849.2,
+     "h": 14076641.4,
+     "hour_dec": 3702242.5,
+     "day_type": 282425.8,
+     "nbr_fill": 3084165.9,
+     "nbr_t15": 2685161.6,
+     "ebikes": 7270820.0,
+     "rain_mm": 958462.8,
+     "temp_f": 1515029.6,
+     "wind_mph": 776475.1
+    }
+   }
+  }
+ }
+}

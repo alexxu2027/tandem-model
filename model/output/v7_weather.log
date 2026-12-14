@@ -1,0 +1,73 @@
+docks: 2490 docks, 49 days, 13,200,063 rows, neighbours for 2485 docks (45s)
+  missing share of rows: nbr_fill 0.2%, nbr_t15 0.4%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  weather: rain_mm missing 0.00%, mean 0.08, temp_f missing 0.00%, mean 52.38, wind_mph missing 0.00%, mean 6.19
+  docks split 1: 83s (champion 115 trees, weather 171 trees); 2 min so far
+  docks split 2: 83s (champion 167 trees, weather 115 trees); 4 min so far
+  docks split 3: 76s (champion 117 trees, weather 124 trees); 5 min so far
+bikes: 2490 docks, 49 days, 13,200,063 rows, neighbours for 2485 docks (42s)
+  missing share of rows: nbr_fill 0.2%, nbr_t15 0.4%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  weather: rain_mm missing 0.00%, mean 0.08, temp_f missing 0.00%, mean 52.38, wind_mph missing 0.00%, mean 6.19
+  bikes split 1: 74s (champion 158 trees, weather 84 trees); 7 min so far
+  bikes split 2: 89s (champion 221 trees, weather 120 trees); 8 min so far
+  bikes split 3: 90s (champion 171 trees, weather 145 trees); 10 min so far
+docks: 2490 docks, 49 days, 13,200,063 rows, neighbours for 2485 docks (42s)
+  missing share of rows: nbr_fill 0.2%, nbr_t15 0.4%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  weather: rain_mm missing 0.00%, mean 0.08, temp_f missing 0.00%, mean 52.38, wind_mph missing 0.00%, mean 6.19
+  docks split 4: 107s (champion 206 trees, weather 217 trees); 12 min so far
+  docks split 5: 99s (champion 181 trees, weather 176 trees); 14 min so far
+  docks split 6: 118s (champion 136 trees, weather 334 trees); 16 min so far
+  docks split 7: 78s (champion 152 trees, weather 132 trees); 17 min so far
+  docks split 8: 89s (champion 126 trees, weather 175 trees); 19 min so far
+  docks split 9: 111s (champion 224 trees, weather 234 trees); 21 min so far
+  docks split 10: 73s (champion 114 trees, weather 118 trees); 22 min so far
+  docks week 3: 60s (champion 169 trees, weather 158 trees); 23 min so far
+  docks week 4: 57s (champion 116 trees, weather 136 trees); 24 min so far
+  docks week 5: 76s (champion 158 trees, weather 128 trees); 25 min so far
+  docks week 6: 109s (champion 200 trees, weather 221 trees); 27 min so far
+bikes: 2490 docks, 49 days, 13,200,063 rows, neighbours for 2485 docks (41s)
+  missing share of rows: nbr_fill 0.2%, nbr_t15 0.4%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  weather: rain_mm missing 0.00%, mean 0.08, temp_f missing 0.00%, mean 52.38, wind_mph missing 0.00%, mean 6.19
+  bikes split 4: 95s (champion 165 trees, weather 156 trees); 29 min so far
+  bikes split 5: 123s (champion 283 trees, weather 221 trees); 31 min so far
+  bikes split 6: 100s (champion 187 trees, weather 167 trees); 33 min so far
+  bikes split 7: 82s (champion 182 trees, weather 91 trees); 34 min so far
+  bikes split 8: 150s (champion 315 trees, weather 336 trees); 37 min so far
+  bikes split 9: 116s (champion 160 trees, weather 288 trees); 39 min so far
+  bikes split 10: 81s (champion 153 trees, weather 108 trees); 40 min so far
+  bikes week 3: 49s (champion 111 trees, weather 134 trees); 41 min so far
+  bikes week 4: 62s (champion 124 trees, weather 126 trees); 42 min so far
+  bikes week 5: 65s (champion 100 trees, weather 114 trees); 43 min so far
+  bikes week 6: 87s (champion 111 trees, weather 138 trees); 44 min so far
+# Challenger A: weather at the arrival hour
+
+Made by `model/run_v7_weather.py` under the rules in `docs/model-challengers-protocol.md`. Same rows, splits, seeds and tree settings as the v6 test; scores on the prediction as shipped (rounded toward now). Lower error is better. The baseline is the v6 champion.
+
+**Best case, not a forecast test.** Training and scoring use the weather that was observed in the arrival hour. The app would use a forecast, which is less exact, so a real gain would be smaller than shown here.
+
+## Docks model (free docks at the drop-off)
+
+Day splits done: 10 of 10; weekly rounds done: 4 of 4.
+
+| Inputs | Error (all) | Change vs champion | 95% range | Splits won | Rush-hour tight error | Change | Within 2 | Said yes, wasn't there | Weekly change | Passes the splits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| champion | 0.8233 |  |  |  | 0.811 |  | 91.3% | 0.40% |  |  |
+| weather | 0.8206 | -0.0027 | -0.0071 to +0.0003 | 9 of 10 | 0.801 | -0.010 | 91.3% | 0.40% | -0.0048 | no |
+| docks_now | 0.8754 | +0.0521 | +0.0311 to +0.0712 | 0 of 10 | 0.836 | +0.025 | 90.7% | 0.40% | +0.0386 |  |
+
+Share of the weather trees' gain: habit 51.3%, h 12.7%, n 11.6%, capacity 4.6%, hour_dec 3.8%, nbr_fill 3.3%, trend15 3.0%, nbr_t15 2.9%, temp_f 2.6%, wind_mph 2.1%, trend5 1.2%, rain_mm 0.6%, day_type 0.4%, missing_history 0.0%
+
+## Bikes model (bikes at the pick-up)
+
+Day splits done: 10 of 10; weekly rounds done: 4 of 4.
+
+| Inputs | Error (all) | Change vs champion | 95% range | Splits won | Rush-hour tight error | Change | Within 2 | Said yes, wasn't there | Weekly change | Passes the splits |
+|---|---|---|---|---|---|---|---|---|---|---|
+| champion | 0.8388 |  |  |  | 0.818 |  | 91.0% | 0.23% |  |  |
+| weather | 0.8359 | -0.0030 | -0.0073 to -0.0001 | 9 of 10 | 0.815 | -0.004 | 91.1% | 0.23% | -0.0048 | yes |
+| docks_now | 0.8939 | +0.0551 | +0.0342 to +0.0744 | 0 of 10 | 0.872 | +0.053 | 90.5% | 0.21% | +0.0403 |  |
+
+Share of the weather trees' gain: habit 50.1%, h 12.1%, n 6.9%, ebikes 6.1%, capacity 4.6%, trend15 3.8%, hour_dec 3.5%, nbr_fill 3.0%, nbr_t15 2.8%, temp_f 2.5%, wind_mph 1.9%, trend5 1.6%, rain_mm 0.7%, day_type 0.3%, missing_history 0.0%
+
+`docks_now` is the count right now (what the Citi Bike app shows).
+Passes the splits = beats the champion in 8+ of 10 day splits, 95% range below 0, rush-hour tight not worse, weekly rounds not worse. Still to come if it passes: calibration, then the once-only final exam on Dec 2-12.
+
