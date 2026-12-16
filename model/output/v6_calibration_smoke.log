@@ -1,0 +1,64 @@
+docks: 198 docks, 49 days, 1,048,250 rows, neighbours for 198 docks (58s)
+  missing share of rows: nbr_fill 0.0%, nbr_t15 0.2%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  docks split 1: 289,770 rows (3s)
+  docks split 2: 282,795 rows (3s)
+  docks split 3: 296,184 rows (4s)
+  docks split 4: 257,702 rows (4s)
+  docks split 5: 307,336 rows (5s)
+  docks split 6: 285,299 rows (2s)
+  docks split 7: 287,514 rows (4s)
+  docks split 8: 277,768 rows (5s)
+  docks split 9: 262,155 rows (3s)
+  docks split 10: 288,465 rows (3s)
+docks: passes=True (103s)
+bikes: 198 docks, 49 days, 1,048,250 rows, neighbours for 198 docks (17s)
+  missing share of rows: nbr_fill 0.0%, nbr_t15 0.2%, docks_disabled 0.0%, bikes_disabled 0.0%, ebikes 0.0%
+  bikes split 1: 289,770 rows (4s)
+  bikes split 2: 282,795 rows (4s)
+  bikes split 3: 296,184 rows (5s)
+  bikes split 4: 257,702 rows (3s)
+  bikes split 5: 307,336 rows (5s)
+  bikes split 6: 285,299 rows (3s)
+  bikes split 7: 287,514 rows (4s)
+  bikes split 8: 277,768 rows (4s)
+  bikes split 9: 262,155 rows (3s)
+  bikes split 10: 288,465 rows (5s)
+bikes: passes=False (65s)
+# Model v6 calibration check (v6 vs v5)
+
+Made by `model/run_v6_calibration.py`. Same day splits, seeds and fit as the v6 input test. Each % uses only other weeks' errors. Holidays left out. Lower Brier and ECE are better.
+
+## Docks model
+
+Rows scored: 2,834,988. Brier v5 0.04160, v6 0.04116 (change -0.00044, 95% range -0.00062 to -0.00026); v6 no worse in 10 of 10 splits. ECE v5 0.0057, v6 0.0054. Said 90%+ but wasn't there: v5 0.99%, v6 0.97%. **Passes: yes**
+
+| Band | Rows | v5 said | v5 came true | v6 said | v6 came true |
+|---|---|---|---|---|---|
+| 0-10% | 3,891 | 0.066 | 0.070 | 0.064 | 0.070 |
+| 10-20% | 11,524 | 0.150 | 0.145 | 0.151 | 0.145 |
+| 20-30% | 15,172 | 0.251 | 0.244 | 0.253 | 0.244 |
+| 30-40% | 26,060 | 0.355 | 0.336 | 0.356 | 0.336 |
+| 40-50% | 53,378 | 0.453 | 0.436 | 0.453 | 0.435 |
+| 50-60% | 80,651 | 0.552 | 0.555 | 0.550 | 0.553 |
+| 60-70% | 85,692 | 0.649 | 0.674 | 0.651 | 0.664 |
+| 70-80% | 96,216 | 0.752 | 0.755 | 0.752 | 0.750 |
+| 80-90% | 116,640 | 0.853 | 0.830 | 0.853 | 0.828 |
+| 90-100% | 2,345,764 | 0.994 | 0.990 | 0.994 | 0.990 |
+
+## Bikes model
+
+Rows scored: 2,834,988. Brier v5 0.01740, v6 0.01734 (change -0.00007, 95% range -0.00019 to +0.00004); v6 no worse in 5 of 10 splits. ECE v5 0.0039, v6 0.0035. Said 90%+ but wasn't there: v5 0.36%, v6 0.36%. **Passes: no**
+
+| Band | Rows | v5 said | v5 came true | v6 said | v6 came true |
+|---|---|---|---|---|---|
+| 0-10% | 2,953 | 0.062 | 0.060 | 0.064 | 0.064 |
+| 10-20% | 8,397 | 0.153 | 0.143 | 0.156 | 0.136 |
+| 20-30% | 7,471 | 0.244 | 0.214 | 0.246 | 0.212 |
+| 30-40% | 8,653 | 0.356 | 0.292 | 0.356 | 0.300 |
+| 40-50% | 14,092 | 0.451 | 0.423 | 0.452 | 0.433 |
+| 50-60% | 24,432 | 0.556 | 0.550 | 0.554 | 0.550 |
+| 60-70% | 40,854 | 0.654 | 0.695 | 0.653 | 0.692 |
+| 70-80% | 59,268 | 0.752 | 0.803 | 0.752 | 0.800 |
+| 80-90% | 82,479 | 0.855 | 0.887 | 0.855 | 0.883 |
+| 90-100% | 2,586,389 | 0.995 | 0.996 | 0.996 | 0.996 |
+
